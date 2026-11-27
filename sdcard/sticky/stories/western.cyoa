@@ -1,0 +1,410 @@
+TITLE: Sundown at Bitterroot Flats
+BLURB: An outlaw gang rides in at sundown for a prisoner. You wear the only badge.
+START: start
+
+// Flags: truth (heard Eli's alibi), wire (telegraphed the fort),
+// posse (rallied the townsfolk), proof (found the strongbox),
+// caught (arrested the banker Pettibone)
+
+# start
+Bitterroot Flats, Montana Territory, 1876. The sun hangs white over a town of forty buildings and one dusty street.
+
+You are the deputy. Sheriff Abel Garza has been flat on his back with fever for three days, which makes you the law. At noon a rider drops a folded note at the jail door and gallops off before you can reach your gun.
+
+The note is written in a careful hand: "Release Eli Voss by sundown or we come take him. Nobody needs to die. -- C. Voss."
+
+Cutter Voss and his riders. Everyone in the Territory knows that name. His little brother Eli sits in your cell, accused of robbing the Helena stage of four thousand dollars.
+
+You have six hours.
+* Visit the sick sheriff for advice -> sheriff
+* Go talk to the prisoner -> jail
+* Step out onto Main Street -> main_street
+
+# sheriff
+Garza lies in the back room of the boarding house, gray and sweating. He squints at the note and gives a dry laugh that turns into a cough.
+
+"Cutter Voss. He keeps his word, I'll say that. If he says nobody needs to die, he means it, right up until somebody shoots at him."
+
+He grips your wrist. "Something's been itching at me. Horace Pettibone, the banker, was mighty quick to swear it was Eli who robbed that stage. Said he saw the boy's face clear as day from his window. Pettibone's window looks at the alley, not the road."
+
+He sinks back into the pillow. "Do what's right, not what's easy. That's the whole job."
+* Go talk to the prisoner -> jail
+* Step out onto Main Street -> main_street
+
+# jail
+The jail is a single stone room with two cells and a cracked window. Eli Voss sits on his bunk, nineteen years old, all elbows and freckles. He looks less like an outlaw than like a boy who missed supper.
+
+"My brother's coming, ain't he," he says. It is not a question. "Deputy, I never robbed nobody. I keep telling folks, but nobody will hear it."
+
+The key ring is heavy on your belt. Through the window you can hear the blacksmith's hammer ringing, steady as a clock.
+* Hear his side of the story -> eli_story
+* Leave him and go out to Main Street -> main_street
+
+# eli_story
+Eli leans against the bars. "Day of the robbery I was out at the Widow Marsh's place, mending her north fence. Since sunup till near dark. She fed me beans at noon. Ask her."
+
+He rubs his face. "I come into town that evening for a sack of flour, and Mr. Pettibone sees me and starts hollering that I'm the one. Next thing, I'm in here."
+
+"Why would he lie?" you ask.
+
+"I don't know. I left Cutter's outfit a year back to go straight. Maybe a Voss is just easy to blame." His voice cracks. "If Cutter comes in shooting, folks will get hurt on my account. I don't want that."
+~set truth
+* Leave the jail for Main Street -> main_street
+
+# main_street
+Main Street is wide and rutted, baking under the afternoon sun. Folks hurry along the boardwalks with their heads down. Word about the note has spread. Shutters are closing early.
+
+On this end of town stand the jail, the telegraph office with its single wire running east, and the Golden Spur saloon, where half the men in town seem to be waiting out their fear.
+
+Farther along, toward the east end, are the bank and the livery stable. The shadows are already stretching longer.
+* Visit the jail -> jail
+* Go to the telegraph office -> telegraph
+* Walk into the Golden Spur saloon -> saloon
+* Head to the east end of town -> east_street
+* Wait for sundown -> sundown
+
+# east_street
+The east end of Main Street smells of horses and hot dust. The First Territorial Bank sits squat and solid, its brick front the finest in town. Across from it is Gus Haney's livery stable, its big doors half open.
+
+Past the last building, the stage road curls off into the hills, toward the scattered farms and the place where the Helena stage was robbed.
+
+A tumbleweed rolls lazily down the middle of the street, the only thing in town not in a hurry.
+* {!proof} Walk into the bank -> bank
+* Check the livery stable -> livery
+* Ride out to the Widow Marsh's farm -> widow
+* Go back to the west end of town -> main_street
+* Wait for sundown -> sundown
+
+# telegraph
+The telegraph office is a cramped shack full of ticking brass. Pip Lowry, the operator, peers at you over spectacles.
+
+"Fort Halloran's forty miles east," he says. "I can wire them for cavalry. But even if they saddle up the minute they read it, they won't make it here before full dark. Maybe not before midnight."
+
+He taps the key thoughtfully. "Course, if you can keep things talking long enough, midnight might be soon enough."
+* Send the wire to Fort Halloran -> wire_sent
+* Decide against it and leave -> main_street
+
+# wire_sent
+You dictate the message and Pip taps it out, fast and sure: "Bitterroot Flats. Voss gang arriving sundown. Request troops. Urgent."
+
+The key clicks. You wait. After a long minute, the sounder chatters back.
+
+Pip grins and translates. "Message received. Troop C riding within the hour." His grin fades. "That still puts them here late. You'll need to keep everybody alive till then."
+
+It is not much, but it is something. You tuck the reply slip into your vest pocket.
+~set wire
+* Return to Main Street -> main_street
+
+# saloon
+The Golden Spur is dim and smoky. A dozen men sit nursing drinks, rifles leaning against the tables. Lottie Reyes, who owns the place, polishes a glass behind the bar. Big Moses Odell, the blacksmith, has come in from his forge and stands with his arms folded.
+
+Every eye turns to your badge. Nobody says anything. They all know what is coming at sundown, and none of them want any part of it.
+
+You could ask them to stand with you. How you ask may matter.
+* Order them to join you by authority of the badge -> rally_fail
+* Appeal to their pride in the town they built -> rally
+* Leave them to their drinks -> main_street
+
+# rally_fail
+"By the authority of this badge," you say, "every man here is deputized. Grab your rifles."
+
+A chair scrapes. Then another. One by one, men drift out the back door. Old Silas Pruitt shrugs. "That badge ain't mine to die for, Deputy."
+
+In a minute the saloon is half empty. Lottie shakes her head at you, not unkindly. "You can't order folks to be brave, hon. You've got to give them a reason."
+
+Moses is still standing there, watching to see what you will try next.
+* Try again, differently -> saloon
+* Give up and leave -> main_street
+
+# rally
+You take off your hat. "I'm not going to order anybody. Most of you built this town with your own hands. Moses forged the hinges on every door in it. Lottie, you nailed up this bar yourself."
+
+"Cutter Voss thinks he can ride in here and take what he wants. If we let him, we'll be the town that gave up. I'm asking you to stand on the rooftops with rifles. Don't shoot unless I signal. Just let them see we're here."
+
+Moses unfolds his arms. "I'll stand." Lottie pulls a shotgun from under the bar. One by one, eight more men rise.
+
+"Rooftops at sundown," Moses says. "We'll wait for your signal."
+~set posse
+* Return to Main Street -> main_street
+
+# bank
+The First Territorial Bank is cool and quiet inside. Horace Pettibone, a soft man in a silk vest, mops his forehead behind the counter. The big iron safe behind him stands open and nearly empty.
+
+"Deputy! Thank heaven. You have to give that boy up," he says quickly. "Let Voss take him. It isn't worth the town burning down. I'll put that in writing if you like."
+
+That is a strange thing for the robbery's only witness to say. A man who wants justice usually wants to see a trial.
+* Ask him about the day of the robbery -> bank_question
+* Leave the bank -> east_street
+
+# bank_question
+"I saw him from my window," Pettibone says. "The Voss boy. Red bandana, long brown duster. Plain as day."
+
+"Your window faces the alley," you say.
+
+He blinks. "I was, ah, out on the road that morning. Taking the air. In my buggy."
+
+You glance down. His fine boots are caked at the heel with red clay. There is no red clay in Bitterroot Flats. You have only ever seen it on the stage road, out where the Helena coach was stopped.
+
+Pettibone sees you looking and tucks his feet under the counter. "Will that be all, Deputy?"
+* Leave and check the livery where he keeps his buggy -> livery
+* Leave the bank -> east_street
+
+# livery
+Gus Haney's livery smells of hay and harness oil. Old Gus sits on a barrel, whittling a horse out of pine.
+
+"Pettibone's buggy? Stall at the back," he says. "Funny thing. Day of the robbery, he took it out before sunrise. Brought it back near noon, mud to the axles. Paid me a whole dollar not to wash it, said he'd do it himself. Never did."
+
+He points his knife at the ladder. "He rents the hayloft too. Keeps it padlocked. Never could figure what a banker wants with hay."
+* Examine the buggy -> buggy
+* Climb up to the hayloft -> hayloft
+* Thank Gus and leave -> east_street
+
+# buggy
+The buggy is a smart black rig with yellow wheels, and those wheels are crusted thick with dried red clay. Under the seat you find a scrap of brown canvas, torn from a long duster, and a crumpled red bandana.
+
+It is the exact outfit Pettibone swore the robber wore.
+
+It points to something, but a bandana and a scrap of cloth could belong to anybody. A judge, or an angry outlaw, would want more than this.
+* Climb up to the hayloft -> hayloft
+* Leave the livery -> east_street
+
+# hayloft
+The padlock on the hayloft is new and cheap. One hard twist with a pry bar from Gus's bench and it pops open.
+
+Up under the rafters it is hot and dusty. You kick through the hay, and your boot strikes iron. You dig it out: a Wells Fargo strongbox, its lock shot away. Inside are canvas sacks stamped FIRST TERRITORIAL BANK, still heavy with coin.
+
+Four thousand dollars, give or take. The money Pettibone claimed was stolen by Eli Voss, hidden in Pettibone's own rented loft.
+
+He staged the robbery to cover what he had already taken from his own safe. And he needed someone to blame.
+~set proof
+* Carry the strongbox straight to the bank -> confront_banker
+
+# confront_banker
+You set the strongbox on Pettibone's polished counter with a thud that rattles the inkwells.
+
+His face goes the color of cold oatmeal. "I can explain. The bank was failing. The board would have ruined me. Nobody was supposed to get hurt. The Voss boy, I just, I needed..."
+
+Then he moves faster than you would think a soft man could. He shoves the inkwell at your face and bolts for the back door, coattails flying.
+* Tackle him before he reaches the door -> banker_caught
+* Fire a warning shot into the ceiling -> banker_flees
+
+# banker_caught
+You vault the counter and catch him around the knees just as he reaches the door. You both go down hard among the ledgers.
+
+Five minutes later Horace Pettibone sits in the empty cell beside Eli Voss, sweating through his silk vest. Eli stares at him through the bars, then at you.
+
+"You believed me," Eli says quietly.
+
+"The strongbox believed you," you say. "I just listened."
+
+The sun is sliding toward the hills. Whatever happens at sundown, at least now you know the truth.
+~set caught
+* Go back out to Main Street -> main_street
+
+# banker_flees
+Your shot thunders in the small room and plaster rains down. Pettibone does not stop. He is out the back, onto a saddled horse tied in the alley, and gone in a cloud of dust before you reach the door.
+
+He planned for this. Of course he did.
+
+You still have the strongbox and the money. That is proof enough for any judge. But the man who started all this is riding hard for the hills, and the sun is getting low.
+* Go back to the east end of town -> east_street
+
+# widow
+The Marsh farm is a sod house and a windmill three miles out. Hester Marsh, gray-haired and sharp-eyed, meets you with a shotgun until she sees the badge.
+
+"Eli Voss? That boy was on my north fence from dawn till dusk the day of the robbery. Ate my beans at noon. Best fence work I've had in years." She spits. "And anybody who says different is a liar."
+
+Then she frowns. "Odd thing. That morning I saw the banker's yellow-wheeled buggy flying down the stage road, early. Didn't think much of it at the time."
+~set truth
+* Ride on to the robbery site on the stage road -> stage_road
+* Ride back to town -> east_street
+
+# stage_road
+The robbery site is a narrow cut between red clay hills. You find the old ruts of the stagecoach, and beside them, the narrow tracks of a light buggy that turned around here and headed back toward town.
+
+From the ridge above, you spot a thin thread of smoke rising from a draw about a mile north. A cookfire. Six horses picketed beside it, small as ants at this distance.
+
+The Voss gang, waiting for sundown.
+* Sneak up on the gang's camp -> camp
+* Ride back to town -> east_street
+
+# camp
+You leave your horse in a gully and creep through the sagebrush until you can hear voices.
+
+Six riders sit around the fire. The tall one with the gray hat must be Cutter Voss. He is speaking low to the others.
+
+"Nobody fires unless fired on. We get Eli and we go. I've seen enough graves." One of his men grumbles, and Cutter silences him with a look.
+
+So the outlaw does not want a war either. Interesting. A twig snaps somewhere nearby. One of the men looks up.
+* Creep closer to hear more -> bad_camp
+* Slip away quietly while you can -> east_street
+
+# bad_camp
+You inch forward. Your spur catches on a root and jingles like a dinner bell.
+
+In a heartbeat there are four rifles pointed at you. Cutter Voss walks over and plucks the badge from your vest, turning it in the firelight.
+
+"Brave," he says. "Not smart." They tie you to a juniper with your own rope and ride for town at sundown without you.
+
+By the time you work yourself free it is past midnight. Eli is gone, the jail door hangs open, and the people of Bitterroot Flats spent the evening wondering where their deputy was. Nobody asks you to wear the badge again.
+END bad
+
+# sundown
+The sun sinks red behind the mountains. The street goes quiet. A dog slinks under the boardwalk. Somewhere a shutter bangs and is latched.
+
+Then you see it: a long plume of dust on the stage road. Six riders come at a slow walk, spread out in a line, with Cutter Voss in the middle on a tall gray horse.
+
+They stop at the edge of town, two hundred yards from the jail. Waiting. The next move is yours.
+* Ride out alone to talk with Cutter -> parley
+* Wait for them in front of the jail -> standoff
+* Unlock the cell and send Eli out -> handover
+
+# parley
+You ride out at a walk, hands where Cutter can see them. Up close he is older than you expected, with tired eyes and a gray streak in his beard.
+
+"Deputy," he says. "You come to hand him over?"
+
+"I came to talk."
+
+"Then talk fast. My boys get restless after dark." He leans on his saddle horn. "My brother never stole a nickel in his life. He left me to go straight, and this is what straight got him. A cell and a rope."
+* {proof} Tell him about the strongbox in the hayloft -> parley_proof
+* {truth} Tell him what the Widow Marsh and Eli told you -> parley_word
+* Turn your horse back toward town -> standoff
+
+# parley_word
+"He was mending the Widow Marsh's fence all that day," you say. "She'll swear to it. I believe him."
+
+Cutter studies you a long moment. Something in his face softens, then hardens again.
+
+"Believing ain't the same as proving. A Voss in front of a jury gets hanged on the name alone. Words won't save him, Deputy. You either open that cell, or I do."
+
+He turns his horse and rides back to his men. You ride back to the jail with a lump of lead in your stomach.
+* Take your place in front of the jail -> standoff
+
+# parley_proof
+You tell him everything: the red clay, the bandana under the buggy seat, the strongbox in the hayloft stuffed with the bank's own sacks.
+
+Cutter is silent for a long time. Then he takes off his hat and runs a hand through his hair.
+
+"Pettibone," he says. "A banker robs his own bank and hangs it on my brother." He laughs, but there is no humor in it. "And a lawman figured it out. Never thought I'd see the day."
+
+He looks toward town. "Where's the banker now?"
+* {caught} Tell him Pettibone is locked in the cell beside Eli -> good_justice
+* {!caught} Admit Pettibone escaped into the hills -> good_ally
+
+# standoff
+You stand in the middle of the street in front of the jail. The six riders come on at a walk and stop thirty feet away. Cutter swings down from his gray horse.
+
+"Last chance, Deputy. Open the door."
+
+His men spread out, hands near their holsters. Your heart thuds against your ribs. Behind you, through the cracked window, you hear Eli whisper, "Please, nobody do anything stupid."
+
+The air smells of dust and horses and gunpowder that has not been fired yet.
+* {posse} Raise your hat, the signal for the rooftops -> fight_posse
+* {wire} Stall for time with talk -> stall
+* Unlock the cell and let Eli go -> handover
+* Draw your gun on Cutter -> bad_alone
+
+# stall
+"Let's talk terms," you say, and keep talking. You talk about the weather. You talk about the price of cattle and the trial and the circuit judge, about anything at all. Cutter's eyes narrow, but he lets you go on.
+
+The stars come out. Cutter's men grow restless. Just when he steps forward to end it, a bugle sounds from the east road, clear and bright.
+
+Troop C of Fort Halloran rides into town at a gallop, twenty blue coats with carbines drawn. They got here early. Cutter looks at the soldiers, then at you, and slowly raises his hands.
+* Let the captain take charge -> cavalry
+
+# cavalry
+Captain Rourke of Troop C dismounts and shakes your hand. "Fine work holding them, Deputy. My men will take it from here."
+
+The soldiers disarm the gang and tie their wrists. Cutter does not fight. He only watches the jail window where his brother's pale face shows behind the bars.
+
+"What about the boy in the cell?" the captain asks. "We'll carry all of them to Helena for trial."
+
+Everything now depends on what you can tell him.
+* {proof} Show him the strongbox and the evidence -> good_cavalry
+* {!proof} Say Eli stays a prisoner until his trial -> neutral_cavalry
+
+# fight_posse
+You raise your hat high. Along the rooftops, rifles appear all at once: Moses on the hardware store, Lottie atop the Golden Spur, eight more townsmen behind false fronts. The click of hammers echoes down the street.
+
+Cutter looks up slowly, counting. Eleven guns. His men freeze.
+
+"Nobody has to die tonight," you call out. "Your own words, Cutter. Drop your guns."
+
+A long breath. Then Cutter unbuckles his gun belt and lets it fall in the dust. One by one, his men do the same.
+* {proof} Tell him what you found in the hayloft -> good_posse
+* {!proof} Lock them all up for the circuit judge -> neutral_trial
+
+# handover
+Your hands shake as you turn the key. Eli steps out, blinking, and walks down the middle of the street to his brother. Cutter claps him on the shoulder, swings him up onto a spare horse, and touches his hat brim to you.
+
+"Obliged, Deputy. Nobody needed to die."
+
+They ride off into the dusk. No shots fired. No blood spilled. But the town watched from behind its shutters as the law opened the door for an outlaw, and nobody will forget it.
+
+Weeks later Garza, back on his feet, quietly asks for your badge. You never do learn who robbed that stage.
+END neutral
+
+# bad_alone
+Your hand drops to your holster. You are fast, but there are six of them, and you did not wait for anyone to back you.
+
+The first shot comes from the end of the line, a nervous kid who flinched. Then the whole street is thunder and smoke. You feel a hammer blow in your shoulder and the dust comes up to meet you.
+
+You wake days later in the boarding house next to Garza, bandaged and burning with fever. The jail door is splintered, Eli is gone, and two horses lie dead in the street. Bitterroot Flats survived, barely. Garza only shakes his head. "Brave isn't the same as wise, kid."
+END bad
+
+# good_justice
+You walk Cutter to the jail with his gun still holstered, a gesture of trust that makes his men mutter. He looks into the cell at Pettibone, cowering in the corner, and then at his brother.
+
+"You're innocent, Eli," you say, and unlock the door. "Free to go."
+
+Eli steps out and his brother pulls him into a bear hug. Cutter turns to you. "You did a hard thing right, Deputy."
+
+The circuit judge convicts Pettibone a month later. The bank's money goes back to the people who earned it. Eli Voss stays in Bitterroot Flats and opens a fence-building business with the Widow Marsh's blessing. Sheriff Garza recovers and hands you a new badge: Sheriff.
+END good
+
+# good_ally
+"Then let's go get him," Cutter says. "Together."
+
+It is the strangest posse the Territory has ever seen: a deputy and six outlaws riding side by side under the rising moon. Cutter reads the banker's trail like a book. By midnight you find Pettibone in a dry creek bed, his horse lame, the bank ledgers he stole spilling from his saddlebags.
+
+You bring him back to Bitterroot Flats at dawn and set Eli free. Cutter and his gang ride out before the circuit judge arrives, but not before Cutter shakes your hand.
+
+"If I ever go straight," he says, "I hope it's in your town." Rumor says, a year later, he does.
+END good
+
+# good_cavalry
+You lead Captain Rourke to the strongbox and lay out the evidence: the red clay, the duster scrap, the bank sacks hidden in Pettibone's own loft.
+
+The captain whistles. "So the banker robbed himself and framed the boy." He sends two troopers to haul Pettibone out of the bank, still clutching his ledgers.
+
+Eli walks free that night. Cutter's gang goes to Helena for threatening a town, but the judge, hearing the whole story, goes easy. Six months, not six years.
+
+As they lead him away, Cutter calls to you over his shoulder. "You did right by my brother. I won't forget it." Neither will Bitterroot Flats.
+END good
+
+# neutral_cavalry
+The troopers march Eli out of the cell with the rest of the gang. He catches your eye as they lift him onto a horse, and the look on his face stays with you a long time.
+
+The town is safe. The cavalry gets the credit in the Helena papers, and you get a nod from Captain Rourke.
+
+At the trial a month later, the Widow Marsh rides forty miles to swear Eli was on her fence that day. The jury lets him go, barely. But no one ever finds the stage money, and Horace Pettibone sells the bank and moves to San Francisco in a very fine new coat.
+END neutral
+
+# good_posse
+"Cutter," you say. "Your brother didn't rob that stage. Pettibone did. I found the strongbox in his hayloft."
+
+The words go through the outlaws like wind through grass. Moses climbs down from the roof and hauls Pettibone out of the bank by his silk collar, still protesting.
+
+You unlock Eli's cell. The brothers stand face to face in the street while the whole town watches. Cutter gives you his gun belt of his own free will. "I'll answer for threatening your town. Eli answers for nothing."
+
+The circuit judge agrees. Bitterroot Flats throws a dance in the street that Saturday, and you are asked to lead it off.
+END good
+
+# neutral_trial
+You march the whole gang into the jail, crowding them into the cells until there is no room to sit. The townsfolk cheer from the rooftops. Bitterroot Flats stood together, and nobody died.
+
+But when the circuit judge arrives, Pettibone testifies again, smooth and certain, and there is nothing to contradict him. Eli is sent to the Territorial Prison for five years alongside his brother.
+
+The money is never found. Some nights, passing the bank, you see Pettibone counting in the lamplight and wonder what you missed.
+END neutral

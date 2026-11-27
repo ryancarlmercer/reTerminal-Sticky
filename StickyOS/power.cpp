@@ -6,6 +6,8 @@
 #include "alarms.h"
 #include "climate.h"
 #include "net.h"
+#include "pins.h"
+#include <driver/rtc_io.h>
 
 using namespace hw;
 using ui::W; using ui::H;
@@ -95,4 +97,50 @@ void goToSleep() {
   }
   restoreScreen(snap);
   holdOrientation(false);
+}
+
+// =====================================================================
+// Power off: leave a "powered off" screen on the e-ink and go into deep
+// sleep (a few microamps). Any button press boots the device again.
+// The power latch stays held on: releasing it really cuts the battery,
+// and then no button can switch the board back on (only USB + reset).
+// =====================================================================
+void powerOff() {
+  if (!ui::confirm("Power off?", "Turn RyanMercerOS off? Alarms and the climate log stop until you turn it back on."))
+    return;
+  uint32_t t0 = millis();
+  while (net::syncing() && millis() - t0 < 10000) delay(100);
+  net::disconnect();
+
+  ui::clear();
+  ui::textCentered("RyanMercerOS", W / 2, 120, 5);
+  ui::textCentered("Powered off", W / 2, 200, 4);
+  display.drawFastHLine(160, 268, W - 320, TFT_BLACK);
+  ui::textCentered("Press any button to turn on", W / 2, 300, 3);
+  show(R_FULL);
+  delay(500);
+  display.panel().driver().sleep();
+
+  // Wait for every button to be released so the press doesn't wake us at once.
+  t0 = millis();
+  while ((digitalRead(PIN_BTN_OK) == LOW || digitalRead(PIN_BTN_UP) == LOW ||
+          digitalRead(PIN_BTN_DOWN) == LOW) && millis() - t0 < 5000) delay(10);
+  delay(100);
+
+  LOG.println("[power] off (deep sleep)");
+  LOG.flush();
+  digitalWrite(PIN_SD_EN, LOW);
+  digitalWrite(PIN_TP_EN, LOW);
+  // Keep the power latch driven HIGH through deep sleep.
+  digitalWrite(PIN_PWR_HOLD, HIGH);
+  digitalWrite(PIN_PWR_LOCK, HIGH);
+  gpio_hold_en((gpio_num_t)PIN_PWR_HOLD);
+  gpio_hold_en((gpio_num_t)PIN_PWR_LOCK);
+  gpio_deep_sleep_hold_en();
+
+  const gpio_num_t btns[] = {(gpio_num_t)PIN_BTN_OK, (gpio_num_t)PIN_BTN_UP, (gpio_num_t)PIN_BTN_DOWN};
+  for (gpio_num_t g : btns) { rtc_gpio_pullup_en(g); rtc_gpio_pulldown_dis(g); }
+  esp_sleep_enable_ext1_wakeup((1ULL << PIN_BTN_OK) | (1ULL << PIN_BTN_UP) | (1ULL << PIN_BTN_DOWN),
+                               ESP_EXT1_WAKEUP_ANY_LOW);
+  esp_deep_sleep_start();
 }

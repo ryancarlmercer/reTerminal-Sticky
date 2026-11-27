@@ -72,6 +72,7 @@ void loop() {
     "Climate",
     "Settings",
     "Sleep now",
+    "Power off",
   };
   int r = ui::menu("RyanMercerOS", items, sel, "UP/DN move   OK open   (any button wakes)");
   if (r < 0) return;
@@ -88,5 +89,6 @@ void loop() {
     case 8: appClimate(); break;
     case 9: appSettings(); break;
     case 10: goToSleep(); break;
+    case 11: powerOff(); break;
   }
 }

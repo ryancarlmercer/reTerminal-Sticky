@@ -1,6 +1,6 @@
 # RyanMercerOS — custom firmware for the reTerminal Sticky
 
-Apps: **Timer & Stopwatch · Alarms & Reminders · Morse Trainer · Logbook · To-Do · Audio Recorder · Stories · Reader · Climate · Settings** (WiFi time sync, time zones, browser access), plus a **sleep screen**.
+Apps: **Timer & Stopwatch · Alarms & Reminders · Morse Trainer · Logbook · To-Do · Audio Recorder · Stories · Reader · Climate · Settings · Power off** (WiFi time sync, time zones, browser access), plus a **sleep screen**.
 
 The sketch folder and build files are still called `StickyOS`; only the name on screen changed.
 
@@ -46,7 +46,7 @@ Build settings: board **XIAO_ESP32S3**, **PSRAM = OPI**, partition scheme **defa
 
 **Arduino IDE instead:** install the same core and library, run the patch script once, and choose the settings above in the Tools menu.
 
-Use a **FAT32** microSD card. On first boot the firmware creates `/sticky/` and copies the five stories onto it.
+Use a **FAT32** microSD card. On first boot the firmware creates `/sticky/` and copies the fifteen stories onto it.
 
 ## Controls
 
@@ -115,6 +115,10 @@ When the device auto-sleeps, or you pick *Sleep now*, it shows a large clock and
 - **Waking:** any button or a tap brings back exactly the screen you were on.
 - **Turning it off:** *Settings → Sleep screen*.
 
+### Power off
+*Power off*, at the bottom of the main menu, leaves a "Powered off" screen on the display and puts the ESP32 into deep sleep, which draws a few microamps. Any button press starts it again. Alarms and the climate log stop while it is off.
+- **Why not a real cut-off:** releasing the power latch (GPIO 45/46) does cut the battery, but then none of the three buttons can switch the board back on. Only plugging in USB and resetting it recovers it, so the firmware keeps the latch held.
+
 ### WiFi, time zone and time sync
 *Settings → WiFi network → Scan and choose a network*, then type the password on the on-screen keyboard.
 - **Clock:** after that it sets itself from the internet at boot and once a day. WiFi is switched off in between to save battery.
@@ -130,7 +134,7 @@ When the device auto-sleeps, or you pick *Sleep now*, it shows a large clock and
 Records from the built-in PDM microphone to 16-bit mono WAV files at `/sticky/rec/REC_0001.wav`. A background task buffers 10 s of audio in PSRAM, so a slow SD write doesn't drop samples. Gain (x1–x32) and sample rate (8 to 44.1 kHz) are adjustable. After each recording the device reports the peak level, so you can tune the gain. **Playback:** the Sticky only has a buzzer, no speaker, so play the files on a computer or phone.
 
 ### Stories
-Five original choose-your-own-adventure stories run on the device from the SD card:
+Fifteen original choose-your-own-adventure stories run on the device from the SD card:
 
 | File | Title | Nodes | Endings |
 |---|---|---|---|
@@ -139,6 +143,16 @@ Five original choose-your-own-adventure stories run on the device from the SD ca
 | `steampunk.cyoa` | The Severance of Quillhaven | 40 | 9 |
 | `vampire.cyoa` | The Portrait at Greyvale | 34 | 6 |
 | `detective.cyoa` | Snowbound on the Northern Comet | 33 | 8 |
+| `pirates.cyoa` | The Ember Crown of Lantern Isle | 41 | 10 |
+| `western.cyoa` | Sundown at Bitterroot Flats | 39 | 9 |
+| `cyberpunk.cyoa` | Neon Cradle | 42 | 9 |
+| `spy.cyoa` | The Heron of Prague | 36 | 9 |
+| `lighthouse.cyoa` | The Keeper of Corran Head | 36 | 9 |
+| `wasteland.cyoa` | The Road to Greenhold | 40 | 11 |
+| `deepsea.cyoa` | The Hadal Light | 39 | 9 |
+| `tomb.cyoa` | The Sunstone of Queen Ashaya | 35 | 10 |
+| `samurai.cyoa` | The Ronin of Hinoura | 38 | 10 |
+| `timetravel.cyoa` | The Skiff Out of Time | 39 | 8 |
 
 Earlier choices set flags that open or close later options. In the detective story, for example, which accusations you can make depends on the clues you found. Your place is saved after every choice to `/sticky/stories/saves/`, and the game counts the endings you have found.
 
@@ -191,4 +205,4 @@ Public domain under **The Unlicense** (see `LICENSE`; the one exception is descr
 
 The one exception is `StickyOS/gt911_config.h`, a 186-byte touch-controller table copied from Seeed Studio's factory firmware, which remains Seeed's.
 
-The five stories in `sdcard/sticky/stories/` are original and covered by the same dedication.
+The fifteen stories in `sdcard/sticky/stories/` are original and covered by the same dedication.

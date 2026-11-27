@@ -1,0 +1,345 @@
+TITLE: The Keeper of Corran Head
+BLURB: A storm, a dark lighthouse, and a girl who knocks at three. Keep the light.
+START: start
+
+// Flags: log (read Silas's logbook), name (learned the ghost's name),
+//        oil (refilled the lamp oil), locket (recovered the drowned girl's locket)
+
+# start
+November, 1923. The supply tender bucks against the jetty at Corran Head as you jump onto the slick stones with your bag. Above you the lighthouse rises white against a sky the color of a bruise, and its lamp is dark.
+
+"Silas Marrow kept it thirty years," shouts Tobin the boatman over the wind. "Then three nights ago the light went out and nobody's heard from him. You're the relief keeper now, God help you." He is already pushing off. "There's boats out tonight. Keep it burning."
+
+Rain begins, cold and sideways. The cottage window is black. The tower door bangs open and shut, open and shut, as if someone is waiting.
+* Go to the keeper's cottage first -> cottage
+* Head straight for the tower -> tower_base
+* Wave Tobin back and refuse the post -> turnback
+
+# turnback
+You wave both arms and bellow until Tobin swings the tender around. He hauls you aboard with a look you will remember for years.
+
+All the way back across the sound you watch the dark tower shrink behind you. Once, just once, you think you see a small pale light moving up inside it, window by window, like someone carrying a candle.
+
+At dawn word comes to the harbor. The fishing boat Marigold struck the rocks below Corran Head in the night. There was no light to warn her. You never go to sea again, and you never sleep through a storm.
+END bad
+
+# cottage
+The keeper's cottage smells of pipe smoke and wet wool. A fire has burned down to gray ash in the grate. Silas's boots stand by the door, which is strange, since Silas is gone.
+
+On the kitchen table lies a thick leather logbook, open, a pen beside it. The desk under the window has a drawer that does not quite close. Out the back window, a path winds along the cliff toward a little walled graveyard.
+* Read the logbook -> logbook
+* Search the desk drawer -> drawer
+* Walk out to the graveyard -> graveyard
+* Go to the tower -> tower_base
+
+# logbook
+The early entries are dull and tidy: wind direction, oil used, ships sighted. Then, a month ago, the handwriting changes.
+
+"Oct 12. Knocking at the lantern hatch, three in the morning. Nobody there."
+
+"Oct 30. She knocked again. A girl's voice. She wants to come up and see the light."
+
+"Nov 18. I will not let her up. I will go down where she comes from and shut it for good."
+
+The last line is pressed so hard the nib tore the paper: "IF SHE KNOCKS, ASK HER NAME BEFORE YOU OPEN. SHE HAS FORGOTTEN IT. SO HAVE WE."
+~set log
+* Search the desk drawer -> drawer
+* Walk out to the graveyard -> graveyard
+* Go to the tower -> tower_base
+
+# drawer
+The drawer sticks, then gives. Inside, under spools of wick and a broken pipe, is a yellowed newspaper cutting folded into a square.
+
+KEEPER'S DAUGHTER LOST IN GALE, it reads, dated 1889. The lamp at Corran Head failed in a storm. The brig Merrow's Promise was driven onto the rocks. The keeper's daughter, Ada Penhallow, fifteen, rowed out alone with a hand lantern to warn the ship. Neither she nor her boat was ever found.
+
+Someone, Silas perhaps, has circled her name in pencil, again and again, until the paper is almost worn through.
+~set name
+* Read the logbook -> logbook
+* Walk out to the graveyard -> graveyard
+* Go to the tower -> tower_base
+
+# graveyard
+The graveyard is no bigger than a garden, walled in rough stone against the wind. Old keepers lie here with their wives and children, their names cut deep.
+
+One small stone stands apart, close to the cliff edge, worn smooth by a century of salt. You kneel and run your fingers over the shallow letters, reading them by touch more than sight.
+
+ADA PENHALLOW. 1874 - 1889. TAKEN BY THE SEA. KEPT BY THE LIGHT.
+
+There is no grave beneath it, you realize. Only a stone. Someone has left a ring of seashells on top, fresh and wet, though no one lives here now.
+~set name
+* Return to the cottage -> cottage
+* Go to the tower -> tower_base
+
+# tower_base
+Inside the tower the storm becomes a hollow roar. An iron staircase spirals up into darkness, a hundred and twelve steps to the lantern.
+
+To your left is the oil store. In the floor at your feet is a wooden hatch with a rusted ring, and from beneath it comes the deep, slow boom of the sea, as if the tower were breathing.
+
+On the bottom step there is a small wet footprint. Bare. A child's, or a girl's. It points upward.
+* Climb the stairs -> stairs
+* Check the oil store -> oilroom
+* Open the cellar hatch -> cellar
+
+# oilroom
+The oil store is lined with drums of paraffin. Most are empty, their bungs pulled out and lying on the floor. Someone drained them, or tried to.
+
+Behind the last row you find one full drum and a battered brass can. You fill the can to the brim, the sharp smell stinging your eyes. A good keeper never climbs without oil.
+
+As you turn to leave, you notice the wet footprints again. They cross the floor, walk straight up to the stone wall, and stop.
+~set oil
+* Climb the stairs -> stairs
+* Open the cellar hatch -> cellar
+* Go back to the tower door -> tower_base
+
+# cellar
+You heave the hatch open. Cold air rushes up, tasting of salt and weed. A ladder drops into a round stone cellar, and in its floor gapes an old well shaft, fixed with iron rungs, going down and down.
+
+Far below, the sea surges in and out of some hidden cave. And under the sound of the water, so faint you almost miss it, someone is humming. A slow tune, the kind you sing to put a child to sleep.
+* Climb down the well shaft -> seacave
+* Close the hatch and go back up -> tower_base
+
+# seacave
+The rungs end on a shelf of black rock in a cave the sea has hollowed out beneath the tower. Green light flickers on the walls, though there is nothing to make it.
+
+The tide is coming in fast. In a pool at the waterline something glints: a silver chain snagged on a rock, a small oval locket swinging from it.
+
+The humming comes from deeper in the cave, where the water runs into blackness. It is very sweet. It makes you want to follow.
+* Reach for the locket -> locket_get
+* Wade toward the humming -> bad_tide
+* Climb back up while you can -> tower_base
+
+# locket_get
+You lie flat and stretch your arm into the freezing pool. Your fingers close on the chain just as a wave rolls in and buries you to the shoulder.
+
+For a moment, under the water, a small hand rests on yours. It is cold, but it does not pull. It only holds, the way a child holds on when crossing a road. Then it lets go.
+
+You scramble back up the rungs with the locket clenched in your fist, the sea booming at your heels. Engraved on the back, in tiny worn letters: "To my lamp-girl. Papa."
+~set locket
+* Climb the stairs to the lantern -> stairs
+
+# bad_tide
+You step into the water. It is so cold it feels warm. The humming grows louder, kinder, and you wade on, waist deep, chest deep, toward a soft green glow far back in the cave.
+
+Too late you understand that the tune is not meant for you. It is a lullaby for the drowned, sung to keep them sleeping.
+
+The tide closes the cave mouth behind you. Up above, the lamp stays dark all night. When the new relief keeper arrives in spring, he finds two pairs of boots by the cottage door.
+END bad
+
+# stairs
+You climb. The iron steps ring under your boots and the wind screams through cracks in the old stone. Small windows flash past, each one black and streaming.
+
+The wet footprints climb ahead of you, always a few steps ahead, though you never see who makes them. Somewhere above, a girl's voice is counting. "Sixty. Sixty-one. Sixty-two..."
+
+Halfway up, a door stands ajar: the watch room, where the keeper sits through the night.
+* Look into the watch room -> watch_room
+* Keep climbing to the lantern -> lantern
+
+# watch_room
+The watch room is small and snug, with a chair, a desk, a kettle, and a big brass wireless set. Silas's pipe lies on the desk, still faintly warm.
+
+The clock on the wall has stopped at two minutes to three. When you look closer, the hands are not stopped at all. They are trembling, straining forward, as if something holds them back.
+
+The wireless hums softly, though it is not switched on.
+* Try the wireless -> radio
+* Climb on to the lantern -> lantern
+
+# radio
+You turn the dial. Static roars, then thins, and through it comes a girl's voice, clear and close.
+
+"Is the light lit? Papa, is the light lit? I can see the ship. I can see her sails."
+
+The voice dissolves, and Tobin's crackling voice replaces it, calling from the harbor. "Corran Head, Corran Head. The Marigold's overdue, four men aboard, last seen off the point. For pity's sake, if anyone's there, light the lamp."
+
+The static swallows him. The clock hands shiver closer to three.
+* Run up to the lantern -> lantern
+
+# lantern
+The lantern room is a cage of glass at the top of the world. Rain hammers every pane. In the center stands the great lens, tall as a man, ringed with prisms that catch the lightning and throw it back in a hundred pieces.
+
+The lamp inside is cold and dark. Its oil reservoir hangs open. Out on the black water, far off, you glimpse a single tiny light rising and falling with the waves. A boat.
+* {oil} Fill the lamp and light it -> lamp_lit
+* {!oil} Try to light the lamp as it is -> lamp_sputter
+* Go back down the stairs -> tower_base
+
+# lamp_sputter
+You strike a match and touch it to the wick. A blue flame crawls along it, flickers, and dies. You try again. Nothing. The reservoir is bone dry.
+
+Through the glass, the tiny light of the boat is closer to the rocks now. You have no time to waste, and no oil.
+
+Behind you, very faintly, someone sighs.
+* Hurry down to the oil store -> oilroom
+
+# lamp_lit
+You pour the oil, trim the wick, and strike a match. The flame catches and swells, and the great lens wakes. A white beam leaps out across the sea, sweeping the waves, and the whole room fills with turning light.
+
+Far out, the little boat lamp swings around. They have seen you.
+
+Then, all at once, the glass goes cold. Frost blooms across the panes in feathered patterns. In the center of one, slowly, a small handprint appears from the outside, as if someone stood on the gallery in the storm, looking in.
+
+Below you, the clock in the watch room begins to strike. One. Two. Three.
+* Listen -> knock
+
+# knock
+Three knocks sound on the lantern room hatch beneath your feet. Slow. Polite. Patient.
+
+"Please," says a girl's voice through the boards. "Let me up. I only want to see the light. I always come to see the light."
+
+The hatch bolt rattles. Frost is creeping in around its edges, and the lamp flame leans toward it, as if pulled by a draft.
+* {log} Remember Silas's warning and ask her name -> ask_name
+* Draw the bolt and open the hatch -> hatch_open
+* Throw your weight on the hatch and hold it shut -> hold_hatch
+
+# ask_name
+You kneel by the hatch, heart hammering. "Before I open it," you say, "tell me who you are."
+
+There is a long silence. Then, very small: "I don't know. I used to know. Everyone forgot, and then I forgot too. Do you know?"
+
+The frost stops spreading. The whole tower seems to hold its breath.
+* {name} "You are Ada. Ada Penhallow." -> ada_named
+* {!name} "I'm sorry. I don't know." -> nameless
+
+# nameless
+"Then you are like the others," she says, and her voice is no longer small. "The old man didn't know either. He locked me out. He went down to the cave to shut the way, and the sea kept him."
+
+The hatch shudders under you. Ice cracks across the boards. The lamp flame gutters and leans.
+
+"Let me up," she says. "Let me up. Let me UP."
+* Let her in -> hatch_open
+* Hold the hatch shut -> hold_hatch
+
+# hatch_open
+You draw the bolt. The hatch swings up by itself, and she rises out of the dark.
+
+She is a girl in a sodden gray dress, hair streaming with seawater, but where her face should be there is only a pale blur, like a reflection in rippled glass. Water pools around her bare feet. The air turns so cold your breath crackles.
+
+She drifts toward the lamp, and the flame shrinks before her. "I can't see it," she whispers. "Why can't I see it any more?"
+* {name} Say her name aloud -> ada_named
+* {locket} Hold out the silver locket -> ada_locket
+* Step aside and let her stand at the light -> neutral_watch
+* Run for the stairs -> bad_dark
+
+# hold_hatch
+You throw yourself down on the hatch and hold it with all your weight. The wood is so cold it burns. Something pushes up from below, not hard, but steady, like the tide.
+
+Then it stops. Silence. You lie there for a long time, gasping.
+
+The lamp flame flickers. Out on the gallery, a shape moves past the glass, small and gray, walking slowly around the outside of the lantern, round and round. Each time she passes, the light dims a little more.
+* Stay at the lamp and guard it until dawn -> dark_vigil
+* Open the hatch after all -> hatch_open
+
+# dark_vigil
+You do not leave the lamp. All night you trim the wick, fan the flame, shield it with your body. All night the gray shape circles the glass, and all night she knocks, three times every hour, so gently.
+
+You keep the light alive, just. Near dawn you see the Marigold limp past the point and into the sound, safe.
+
+When the sun rises, the gallery is empty except for a ring of wet footprints. You write your resignation that morning. The next keeper lasts two months. The knocking, they say, still comes every storm, because nobody ever asked her who she was.
+END neutral
+
+# ada_named
+"Ada," you say. "Ada Penhallow."
+
+The blur where her face should be ripples like water settling. And then she is simply there: a freckled girl of fifteen with a stubborn chin and her father's dark eyes, staring at you in wonder.
+
+"Ada," she repeats. "Yes. That's me. Papa called me his lamp-girl." She turns to the lens, and the flame leaps up bright and tall before her, as if it knows her. "The light went out, the night of the Promise. Papa was sick. I took the lantern and rowed out to warn them. I've been trying to get back up here to see if it's lit ever since."
+* Ask what happened to Silas -> ada_silas
+* Ask what she needs from you -> ada_needs
+
+# ada_silas
+Her face clouds. "The old keeper heard me knocking. He was frightened. He went down the well to the cave to block my way, and the tide came in."
+
+She looks down through the floor, as if she can see straight through a hundred feet of stone. "He's still there. On the high ledge, where the water can't reach. He's very cold. I've been singing to him so he won't be afraid."
+
+The beam sweeps on above you, steady and strong. "I can watch the light," she says. "I've had a lot of practice. Go and get him."
+* Go down to the cave for Silas -> rescue
+* First ask what she needs -> ada_needs
+
+# ada_needs
+Ada presses her palms to the glass and watches the beam reach across the sea. The Marigold's lamp is turning, heading for the safe channel.
+
+"I only ever wanted two things," she says. "To know the light was lit. And to have Papa's locket back. I lost it in the water that night, and without it I couldn't find my way home."
+
+She looks at you hopefully, like a child who has asked for too much.
+* {locket} Give her the silver locket -> ada_locket
+* {!locket} Promise to keep the light burning for her -> vigil
+* Ask about Silas instead -> ada_silas
+
+# ada_locket
+You hold out the locket. Her fingers, when they brush yours, are cold as river water.
+
+She opens it with a click. Inside is a tiny painted portrait of a bearded man with kind, tired eyes. "Papa," she breathes, and tears run down her cheeks, though it is hard to tell them from the seawater.
+
+"I know him," she says. "But I can't... I can't remember who I am to him. What's my name?"
+* {name} "Your name is Ada Penhallow." -> good_rest
+* {!name} "I don't know, but he loved you." -> neutral_echo
+
+# rescue
+You climb down the well with a coil of rope over your shoulder and the storm lantern in your teeth. Above you the beam turns, steady as a heartbeat. Ada is keeping her word.
+
+In the cave, the sea has nearly filled the chamber. On a ledge high up the wall huddles an old man with a white beard, soaked and shaking: Silas Marrow, alive.
+
+"She sang to me," he croaks, as you loop the rope under his arms. "Three nights she sang. I was so afraid of her, and all she wanted was to see the light."
+* Haul him up the shaft -> good_keepers
+
+# vigil
+"I'll keep it," you tell her. "Every night. Every storm. I promise."
+
+Ada smiles, though it is a sad smile. "Then I'll come up and watch with you, if that's all right."
+
+So you sit together through the rest of the night, the relief keeper and the drowned girl, while the great lens turns. She tells you about the old keepers and the ships she has watched. You tell her about the town, and what it is like now.
+
+Near dawn the Marigold slips safely past the rocks and into the sound.
+* Watch the sun come up -> good_marigold
+
+# good_rest
+"Ada," you say softly. "Your name is Ada Penhallow, and you were the bravest keeper this light ever had."
+
+She closes the locket and holds it against her heart. The frost melts from the glass all at once, running down in clear streams. The storm outside falters, then breaks, and a gray dawn opens over a calm sea.
+
+"Thank you," Ada says. "I can go home now." And she walks to the glass and through it, out into the morning, growing fainter and brighter until she is only light on the water.
+
+The Marigold comes in safe. Silas is found alive in the cave at low tide. And the knocking never comes again.
+END good
+
+# good_keepers
+It takes everything you have, but you haul Silas up the shaft rung by rung and get him wrapped in blankets by the watch room stove.
+
+At dawn the storm blows itself out. The Marigold sails into harbor with four tired men aboard, all swearing they saw a girl in a gray dress on the lighthouse gallery, waving a lantern to guide them in.
+
+Silas retires that spring. Before he goes, he carves a new line on the stone in the graveyard: KEEPER OF CORRAN HEAD. You keep the light for twenty years after that, and on stormy nights you always leave the hatch open, and there are always two of you watching.
+END good
+
+# good_marigold
+The sun rises gold over a sea gone gentle. Ada stands beside you at the glass, fading in the light like a candle flame at noon.
+
+"Same time next storm?" she asks.
+
+"Same time," you say.
+
+You keep Corran Head for many years, and the light never once fails. Fishermen talk of the girl who waves from the gallery, and they say it is lucky to see her. Silas is found alive in the cave at low tide, half frozen and wholly changed. You never find the locket. Maybe someday. For now, the light is enough.
+END good
+
+# neutral_echo
+"He loved you," you say. "I don't know your name, but I know that much. Look at his face."
+
+She studies the portrait for a long time. Some of the cold goes out of the air, and the frost on the glass thins to mist.
+
+"That's something," she whispers. "That's more than I had." She closes the locket and drifts back down through the hatch, humming her lullaby.
+
+The light burns until dawn and the Marigold comes in safe. But on stormy nights, keepers still hear a girl on the stairs, counting the steps and asking anyone who will listen if they know her name.
+END neutral
+
+# neutral_watch
+You step back. The girl drifts to the lens and stands there, staring into the flame, and the flame steadies in front of her. For hours she does not move. Neither do you.
+
+At dawn the Marigold slips past the rocks, safe, and the girl fades with the morning like breath on a window.
+
+You keep the post through the winter. She comes every storm, stands at the light, and leaves at dawn without a word. You never learn who she is, and she never learns either. It is a lonely kind of peace, for both of you.
+END neutral
+
+# bad_dark
+You run. Down the stairs, around and around, your boots slipping on the wet iron. Behind you, the light goes out.
+
+In the dark the steps never seem to end. You count them as you go. Sixty. Eighty. A hundred and twelve. A hundred and forty. Two hundred. Somewhere far above, a girl is crying.
+
+They find you at dawn, sitting on the bottom step with your hair gone white, still counting. The Marigold was lost on the rocks in the night, and the lamp at Corran Head has been dark ever since.
+END bad

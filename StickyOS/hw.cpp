@@ -764,6 +764,10 @@ void begin() {
   // Keep the board powered.
   pinMode(PIN_PWR_HOLD, OUTPUT); digitalWrite(PIN_PWR_HOLD, HIGH);
   pinMode(PIN_PWR_LOCK, OUTPUT); digitalWrite(PIN_PWR_LOCK, HIGH);
+  // Release the holds left on by Power off (deep sleep).
+  gpio_hold_dis((gpio_num_t)PIN_PWR_HOLD);
+  gpio_hold_dis((gpio_num_t)PIN_PWR_LOCK);
+  gpio_deep_sleep_hold_dis();
   pinMode(PIN_CHG_EN, OUTPUT); digitalWrite(PIN_CHG_EN, LOW);  // allow charging
   pinMode(PIN_VBUS_DET, INPUT);
 

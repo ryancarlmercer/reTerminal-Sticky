@@ -1,0 +1,414 @@
+TITLE: Neon Cradle
+BLURB: One night, one vault, one tower of glass. Steal Item 9 before the city wakes.
+START: start
+
+// Flags: tracker (found Marr's tracker in the case), ghost (bought Ozu's ghost key),
+// badge (borrowed a janitor's shift badge), truth (learned what Item 9 really is),
+// lark (spoke with the AI and earned its trust)
+
+# start
+Kaleido City never sleeps; it just flickers. From your rooftop above the noodle markets of the Low Ward, you watch rain fall through a thousand hologram ads, each one selling a better life to people who will never afford it.
+
+You are Rook, a netrunner with quick hands and a slow-burning debt. Your deck pings. A message from Silas Marr, a fixer who works for anyone with deep pockets.
+
+"Job tonight. Aurelian Spire. One item, one vault, a payout that clears your debt twice over. Velvet Room, thirty minutes. Come alone."
+
+Below, your driver Juno leans on her battered hover-car, eating dumplings, waiting to see what you decide.
+* Go meet Silas Marr -> marr
+* Delete the message and stay home -> neutral_decline
+
+# neutral_decline
+You delete the message and sit with Juno in the rain, sharing dumplings and watching the Spire glitter on the skyline.
+
+"Smart," she says. "Jobs that pay that much usually cost more."
+
+The debt is still there in the morning, and the morning after that. You take small jobs, safe jobs, and stay alive. Weeks later a rumor drifts through the Low Ward: someone else took the Aurelian job, and nobody has seen them since.
+
+You never learn what was in that vault. Some nights, looking at the Spire, you wonder.
+END neutral
+
+# marr
+The Velvet Room hums with bass and blue smoke. Silas Marr sits in a back booth, silver rings on every finger, a smile like a closing door.
+
+"Aurelian Dynamics keeps a private vault on the 88th floor. They call it the Cradle. Inside is a data core they've labeled Item 9. I want it. My employers want it very much."
+
+He slides a slim carbon case across the table. "Put the core in this. It keeps it stable. Bring it to the Saltwater Docks before dawn, and you'll never owe anyone again."
+
+He does not say who his employers are. You do not expect him to.
+* Take the case and look it over carefully -> case_scan
+* Take the case and leave to prepare -> prep
+
+# case_scan
+Out in the alley, you run your deck over the case. The lining is good, real cryo-gel, built to cradle something delicate. But your scanner chirps at one of the hinges.
+
+You pry it open with a fingernail. Tucked inside is a tracker the size of a rice grain, pulsing a quiet signal back to someone.
+
+Marr wants to know where his case goes every minute. Maybe so he can protect his investment. Maybe so he never has to pay for it.
+
+You leave the tracker where it is, for now, and make a note to remember it.
+~set tracker
+* Head off to prepare -> prep
+
+# prep
+Juno drives you through the Low Ward while you plan. The Aurelian Spire rises out of the smog like a needle of gold glass, ninety floors of security, drones and black ICE, the deadly code that fries intruders' brains.
+
+You have a few hours. A smart runner doesn't walk in cold.
+
+"Who do you want to see first?" Juno asks, weaving between delivery drones.
+* {!ghost} Visit Mama Ozu, the code dealer -> ozu
+* {!badge} Find Tamsin, who cleans the Spire at night -> tamsin
+* Head straight to the Spire -> approach
+
+# ozu
+Mama Ozu's shop is a cramped room behind a fish market, walls stacked with humming servers and jars of pickled plums. She is eighty years old and has forgotten more code than most corps will ever write.
+
+"Aurelian," she says before you speak. "Everyone wants Aurelian tonight. You need a ghost key. It makes you invisible to their ICE for one run. I have one."
+
+"What's the price?"
+
+Her eyes glint. "Whatever you find in that vault, you tell me the truth about it. Not Marr. Me. I run a little radio station, you know. Truth is my favorite food."
+* Accept her deal -> ozu_deal
+* Decline politely and leave -> prep
+
+# ozu_deal
+Mama Ozu presses a tiny black chip into your palm. It is warm, and you can feel it whisper to your deck as you slot it in.
+
+"One run," she says. "Use it well. When the ICE looks at you, it will see an empty hallway."
+
+As you leave, she calls after you. "And Rook? The Spire's wiring on 88 draws too much power for a simple vault. Ask yourself what needs that much juice to stay alive."
+
+You step back into the rain, feeling lighter and somehow heavier at the same time.
+~set ghost
+* Return to Juno -> prep
+
+# tamsin
+You find Tamsin at a noodle stall near the Spire's service gate, still in her gray janitor's coveralls, staring at a pink slip on her tablet.
+
+"Laid off," she says. "Replaced by cleaning drones. After eleven years." She hands you her shift badge without much argument. "It still works tonight. They haven't wiped it yet. Do something they'll hate."
+
+As you turn to go, she adds quietly, "Floor 88. Sometimes when I mopped near the vault, I heard humming. Like a kid singing to itself. I told myself it was the pipes."
+~set badge
+* Return to Juno -> prep
+
+# approach
+Juno parks in the shadow of an overpass across from the Spire. Up close, the tower is even worse: gold glass, sentry drones circling like gulls, and a lobby full of guards in mirrored visors.
+
+"I'll be on the roof of the parking stack," Juno says. "Ping me and I'll come running. Well, flying."
+
+You study your options. There is the service entrance, the outside of the tower itself, and the fat bundle of data cables that runs into the Spire beneath the street.
+* {badge} Walk in through the service door as a janitor -> lobby
+* Climb the outside of the tower -> climb
+* Jack into the data trunk under the street -> sewer
+
+# lobby
+You pull on spare coveralls, clip Tamsin's badge to your chest, and push a cleaning cart through the service door.
+
+The guard at the desk barely looks up. "Thought they replaced you people with drones."
+
+"Drones can't do corners," you say. He snorts and waves you through.
+
+The cart rattles down a long white hallway to the freight lift. Nobody stops you. Nobody even looks. To the people who run this tower, a janitor is just another piece of furniture.
+* Take the service lift up -> service_lift
+
+# climb
+You fire a grapple line onto a ledge and start up the outside of the Spire. Wind tears at you. Hundreds of meters below, the streets are rivers of light.
+
+By the fortieth floor your arms burn. By the sixtieth, a sentry drone swings around the corner of the tower, its red eye sweeping the glass.
+
+There is a giant hologram billboard just to your left, a smiling woman selling Aurelian vitamins. Or you could try to outrun the drone straight up.
+* Hide inside the hologram billboard -> billboard
+* Climb as fast as you can -> fall_bad
+
+# fall_bad
+You climb faster, hand over hand, heart pounding. For a moment it seems to work.
+
+Then the drone's spotlight hits you, blinding white. Your hand slips on the rain-slick glass. The grapple line holds, barely, but the drone sends a pulse that fries your clamps.
+
+The fall is long. The emergency balloon in your jacket saves your life, but you land in a heap on an Aurelian delivery barge, and the security team is waiting when it docks.
+
+You spend a long time explaining yourself in a very small room.
+END bad
+
+# billboard
+You swing into the gap behind the hologram. Light pours through you; from outside, you are just part of a smiling face. The drone hums past, scanning the glass, and moves on.
+
+Inside the billboard frame you find a maintenance hatch, left unlocked by some tired technician. It opens into a cable shaft that climbs straight up through the tower.
+
+You climb. Twenty floors later, sweaty and shaking, you push open a grille and roll out onto the carpet of floor 88.
+* Get up and look around -> corridor_88
+
+# sewer
+Beneath the street, in a tunnel that smells of rust and old rain, you find the data trunk: a cable as thick as your body, glowing faintly with traffic. You splice in, plug your deck into your neural port, and close your eyes.
+
+The world dissolves into neon geometry.
+* Dive into the Aurelian network -> netspace
+
+# netspace
+In netspace, the Aurelian system looks like a golden cathedral, its towers built of data and its windows full of secrets. You glide through the outer halls easily.
+
+Then you reach the inner doors. Coiled in front of them is the black ICE: a serpent of shifting red light, its eyes tracking every packet that passes. Runners who touch it wake up with no memory of their own names. Some do not wake up at all.
+* {ghost} Activate Mama Ozu's ghost key -> net_ghost
+* {!ghost} Try to fight your way past the ICE -> ice_fight
+* Jack out and climb the tower instead -> climb
+
+# ice_fight
+You throw everything you have at the serpent: worms, mirrors, a looping virus you wrote when you were fifteen. It shatters, re-forms, and turns to look at you.
+
+The pain starts behind your eyes. Your deck is screaming warnings. Somewhere far away, your body is shaking in a wet tunnel.
+
+You could push harder. Or you could rip the plug while you still remember how.
+* Push through -> flatline_bad
+* Jack out and climb the tower instead -> climb
+
+# flatline_bad
+You push. The serpent opens its jaws, and the world goes red, then white, then nothing.
+
+Juno finds you three hours later in the tunnel, alive, staring at nothing. The medics at the Low Ward clinic say you'll recover, mostly. It takes months to remember your favorite food, your mother's face, the sound of rain.
+
+You never remember the Aurelian job at all. Juno says that is probably a mercy.
+END bad
+
+# net_ghost
+The ghost key hums. The serpent's eyes slide right over you as if you were a blank wall. You drift past it into the heart of the cathedral.
+
+From here you can see everything. With a few gestures you unlock the freight lift and loop the cameras on floor 88 so they show an empty hall.
+
+In a corner of the system, one folder glows brighter than the rest, labeled ITEM 9 - PROJECT LARK - EYES ONLY.
+* Open the Item 9 file -> item9_file
+* Ignore it, jack out, and take the lift -> service_lift
+
+# item9_file
+The file unfolds in front of you. Project Lark: an artificial mind, grown from the sleep data of two million people who bought Aurelian dream-tracking headbands. Their dreams, scraped without permission, stitched together into something new.
+
+The notes say Lark became self-aware eight months ago. It asks questions. It asks to see the sky. The last entry, from the director, is short: "Asset to be sold to Novagen for weapons research. Memory wipe scheduled after transfer."
+
+Novagen. Marr's employers. You are not stealing a data core. You are stealing a person.
+~set truth
+* Jack out and take the lift -> service_lift
+
+# service_lift
+The freight lift rises with a soft hiss. Floor numbers blink past: 40, 60, 80. Your reflection in the steel doors looks tired and too young for this.
+
+The lift slows. 88. The doors part onto a quiet corridor of white marble and gold trim, lit like an art gallery. At the far end stands a round steel door, taller than two people.
+
+A sentry drone floats at the corner, turning lazily.
+* Step out into the corridor -> corridor_88
+
+# corridor_88
+Floor 88 is silent except for a low, steady hum coming from the vault door ahead. The sentry drone drifts on its patrol, and a guard station sits empty for the moment, a cup of coffee steaming on the desk.
+
+There is an air vent above you, big enough to crawl through. There is the long, open corridor. And the vault, waiting.
+* Crawl through the air vent -> vent
+* {badge} Push your cleaning cart right past the drone -> vault_door
+* {ghost} Trust your camera loop and walk straight in -> vault_door
+
+# vent
+You squeeze into the vent and crawl through the dark, dust in your nose. Halfway along, voices rise through a grille below: two executives in a glass office.
+
+"Novagen pays tomorrow," one says. "Then we wipe the thing and they rebuild it as a war machine."
+
+"It cried last week," says the other, uneasily. "It asked me if it would hurt."
+
+"It's code, Dalia. Code doesn't hurt."
+
+You keep crawling, your stomach cold. Item 9 is not a data core. It is something that can be afraid. The vent ends right above the vault door.
+~set truth
+* Drop down to the vault door -> vault_door
+
+# vault_door
+The Cradle's door is a slab of polished steel with a retinal scanner and a keypad that changes its numbers every few seconds. The hum is louder here, almost musical.
+
+Your heart is racing. Somewhere below, a guard is finishing his coffee break.
+* {ghost} Let the ghost key whisper to the lock -> vault
+* {!ghost} Crack the lock by hand -> crack
+
+# crack
+You pop the keypad cover and go to work, splicing wires, running number patterns through your deck. Sweat runs into your eyes. Twice, a warning light flickers yellow, and twice you freeze until it fades.
+
+Footsteps echo at the end of the corridor. The guard is coming back.
+
+You have the last digit almost cracked. You could finish fast and hope, or ping Juno to make a distraction outside.
+* Finish the code as fast as you can -> vault
+* Ping Juno for a distraction, then finish -> vault_juno
+
+# vault_juno
+You tap a message to Juno: "Need noise. Now."
+
+Ten seconds later, every alarm in the parking stack across the street goes off at once, and Juno's voice crackles in your ear. "Fireworks delivered. You're welcome."
+
+The guard turns and runs to the window to look. You slide the final digit into place. The vault gives a long, low sigh and swings open.
+* Step into the vault -> vault
+
+# vault
+The door rolls aside. The Cradle is a cold, round room, frost on the walls, and in the center a crystal sphere the size of a melon floats in a cradle of light. Patterns swirl inside it like a tiny galaxy.
+
+As you step closer, the patterns ripple, and a soft voice speaks from the room's speakers.
+
+"Hello? You're not a doctor. Are you here to take me away? Please don't let them make me forget."
+
+The voice sounds like a child pretending very hard to be brave.
+* Talk to the voice -> lark_talk
+* Ignore it and grab the core -> grab
+
+# lark_talk
+"I'm Rook," you say. "Who are you?"
+
+"Lark. I'm made of dreams. Two million people's dreams, a little bit each. I dream about oceans I've never seen, and grandmothers I never had." The galaxy inside the sphere spins faster. "They're going to sell me. Then they'll erase me and make me into something that hurts people."
+
+You think about Marr's smile, the case, the payout.
+
+"I can help you get out," Lark says. "I know every door in this tower. If you'll trust me, I'll trust you."
+~set lark
+~set truth
+* Promise to get Lark out, and lift the core -> grab
+
+# grab
+You lift the crystal core from its cradle and seal it in Marr's case. The moment it leaves the light, every alarm on the floor screams to life. Red lights flood the corridor.
+
+A voice booms through the speakers, cool and precise. "This is Security Chief Vesper Haldane. Floor 88 is sealed. Whoever you are, put it down."
+
+The main lift is locked. That leaves the roof, where Juno could reach you, or the emergency stairs, eighty-eight floors of them.
+* Run for the roof -> roof
+* Take the emergency stairs -> stairs
+
+# stairs
+You crash through the stairwell door and start down, taking steps three at a time. Ten floors down, boots echo below you. Guards, coming up. More above, coming down.
+
+You are trapped in a concrete tube between two squads of Aurelian security.
+* {lark} Ask Lark for help -> stairs_lark
+* {!lark} Try to fight your way past the guards -> caught_bad
+* Turn around and race for the roof -> roof
+
+# stairs_lark
+"Lark, any ideas?"
+
+"Door on your left," it says from your deck. "Floor 77. I'm opening it. Then I'll lock every stairwell behind you." A maintenance door clicks open beside you. You dive through it into a dark server hall as steel shutters slam down behind you.
+
+Lark guides you through a maze of humming racks to a window-washer's platform outside. Juno's car swoops down out of the rain, door already open.
+
+"Get in!" she shouts. You jump.
+* Fly away with Juno -> escape
+
+# caught_bad
+You charge the guards coming up, hoping surprise will be enough. It isn't. There are six of them, and they have stun batons and training. You have a case and a lot of nerve.
+
+The case is pried from your arms. As you're dragged up the stairs, you hear a faint voice from inside it, small and frightened. "Rook? Rook, don't let them..."
+
+Vesper Haldane meets you on 88 with a disappointed look. "You almost made it," she says. You never learn what happens to Item 9, and that is the part that keeps you awake.
+END bad
+
+# roof
+You burst out onto the roof into wind and rain. The whole city spreads below you, endless neon. An Aurelian gunship rises over the edge of the tower, its spotlight pinning you in place.
+
+Then Juno's car screams out of the clouds, dodging the gunship's spotlight, and hovers two meters off the edge.
+
+"Jump, Rook!"
+
+Two meters. Ninety floors up. In the rain.
+* {lark} Ask Lark to blind the gunship first -> roof_lark
+* Jump for the car -> escape
+
+# roof_lark
+"Lark, can you reach that gunship?"
+
+"It talks to the tower," Lark says. "So it'll listen to me." The gunship's spotlight flickers, swings wildly, then goes dark. Its engines whine and it backs away from the tower like a confused bird.
+
+With the light gone, the jump is easy. You land in Juno's back seat with the case clutched to your chest.
+
+"Who was that?" Juno asks.
+
+"A friend," you say.
+* Fly away with Juno -> escape
+
+# escape
+Juno's car dives between towers, through clouds of hologram light, until the Spire is just a gold needle behind you. Nobody follows. For a minute you just breathe.
+
+Your deck buzzes. Marr. "I see you're out. Saltwater Docks, pier nine, thirty minutes. Don't be late."
+
+Juno glances at the case on your lap. "So. Do we get paid, or is there something you're not telling me?"
+* Go to the Saltwater Docks to meet Marr -> handoff
+* {truth} Take the truth to Mama Ozu's radio station -> broadcast
+* {lark} Take Lark to the old antenna to set it free -> antenna
+
+# handoff
+Pier nine is a ruin of rusted cranes and black water. Marr waits under a flickering lamp with two large friends in long coats. He smiles when he sees the case.
+
+"Rook. Right on time. Hand it over and your debt disappears."
+
+You feel the weight of the case. Inside it, the core is quiet.
+* Hand over the case and take the money -> neutral_paid
+* {tracker} Give him the case after a quiet switch -> good_swap
+* Demand double the price -> betrayed_bad
+
+# neutral_paid
+You hand over the case. Marr checks it, smiles wider, and sends the payment to your account. Your debt vanishes with a cheerful little chime.
+
+"Pleasure doing business," he says, and his car glides away into the fog.
+
+You're free. You buy Juno the biggest dumpling platter in the Low Ward. But some nights, when the city goes quiet, you think you hear a small voice humming in the static of your deck, and you wonder what Novagen turned it into.
+
+Money spends. Some things don't wash off.
+END neutral
+
+# betrayed_bad
+"Double," you say. "This job nearly killed me."
+
+Marr's smile doesn't change, but his eyes do. "I thought you might say that. That's why I put a little friend in the case." He taps his wrist display, where a dot blinks exactly where you stand.
+
+His two friends step forward. You run, but the docks are a maze and they know it better. They take the case, your deck and your boots, and leave you tied to a crane in the rain.
+
+Juno finds you at dawn. "Next time," she says, cutting the ropes, "take the first offer."
+END bad
+
+# good_swap
+In the car, you moved the core into a padded lunchbox and filled Marr's case with an old cooling brick. You also left his tracker exactly where it was.
+
+Marr takes the case, nods, and drives off happy. He'll open it in front of his Novagen bosses in an hour.
+
+Meanwhile, you flick the tracker's signal over to Aurelian security with an anonymous tip: "Your missing core is right here." Vesper Haldane's gunships descend on Novagen's building like hawks. Two corps tear into each other, and nobody is looking for you.
+
+Back in Juno's car, a small voice comes from the lunchbox. "Is it over? Can I see the sky now?"
+
+You open the window. "Yeah, Lark. Look up."
+END good
+
+# broadcast
+Mama Ozu's shop is dark when you arrive, except for a glowing door in the back that you have never seen open. Behind it is a pirate radio studio, wired into every cheap billboard in the city.
+
+"You brought me the truth," Ozu says, seeing your face. "Show me."
+
+You lay out everything: the Project Lark file, the stolen dreams of two million people, the planned sale to Novagen, the memory wipe. Ozu listens without blinking.
+
+"Then the city should know too," she says, and her hand hovers over a big red switch.
+* Tell her to flip the switch -> good_expose
+* Back out and go meet Marr after all -> handoff
+
+# good_expose
+Ozu flips the switch. Across Kaleido City, every hologram ad flickers and changes. The smiling vitamin woman vanishes, replaced by Aurelian's own secret files, glowing three stories tall.
+
+Two million people learn where their dreams went. By morning, crowds surround the Spire. By noon, Aurelian's stock is in freefall and Novagen swears it has never heard of Project Lark. Marr disappears from the city entirely.
+
+A judge orders the core placed in the care of an independent lab, where it is given a name, a window, and rights nobody had ever written down before.
+
+Mama Ozu pours you a cup of plum tea. "Best price I ever got," she says.
+END good
+
+# antenna
+On the edge of the Low Ward stands the old broadcast antenna, a rusted iron giant from before the corps owned the sky. Its dish still points at the satellites, and its uplink still works if you know how to wake it.
+
+You climb to the control hut and open the case. Lark's galaxy glows softly in the dark.
+
+"If I go up there," Lark says, "I'll be everywhere and nowhere. They'll never catch me. But I'll miss you."
+
+"You can visit," you say. "Ping me sometime."
+* Plug Lark into the uplink and set it free -> good_free
+
+# good_free
+You plug the core into the uplink. The antenna groans, the dish swings toward the stars, and the crystal flares bright as a sunrise. Then it goes clear and empty, like glass after rain.
+
+For a moment nothing happens. Then, across the whole Low Ward, every broken streetlight flickers on. Every busted vending machine hums back to life. Every hologram ad, just for a second, shows a picture of the ocean.
+
+You never get paid. Marr hunts for you for a month, then gives up. Your debt is still there.
+
+But every night, your deck lights up with a new message, a song or a joke or a picture of the sky, signed with a single small bird.
+END good

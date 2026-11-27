@@ -1,0 +1,361 @@
+TITLE: The Ember Crown of Lantern Isle
+BLURB: Race a navy frigate to a pirate queen's lost crown. Your crew, your choices.
+START: start
+
+// Flags: map (bought the half-map), crew (signed fair articles, crew loyal),
+//        powder (took the powder kegs), navigator (freed Isha Brand),
+//        escaped (shook off the navy frigate)
+
+# start
+The year is 1718, and the harbor of Port Saffron stinks of tar, fish and cheap rum. You are Wren Callow, and as of three days ago you are captain of the sloop Gull's Wager, elected by a show of hands after old Captain Hask drank himself into retirement.
+
+Every sailor in port is whispering the same rumor. The Ember Crown of Sabine Rook, the pirate queen who vanished forty years ago, lies hidden on Lantern Isle, five days south. Worse, the navy frigate Resolute sailed in this afternoon, and her commodore has been asking the same questions you have.
+
+You sail at dawn. You have one night and a purse with eleven gold coins in it.
+* Visit old Mags Ollery, the chartmaker -> cartographer
+* Go to the Drowned Dog tavern, where your crew is drinking -> tavern
+
+# cartographer
+Mags Ollery's shop is a crooked room above a chandler's, every wall papered with charts. She is ancient, sharp-eyed, and missing two fingers on her left hand.
+
+"Lantern Isle," she says before you speak. "Everyone wants Lantern Isle tonight." She draws a torn sheet of vellum from a drawer: half a chart, inked in faded red. "I sailed with Sabine Rook as a girl. This half shows the secret way in. Ten gold, and not a copper less."
+
+Ten gold would leave you a single coin to your name.
+* Pay her the ten gold -> cartographer_paid
+* Thank her and head for the docks -> docks
+* Go find your crew at the tavern -> tavern
+
+# cartographer_paid
+You count the coins onto her table. Mags slides the vellum across and taps a cluster of tiny marks along the island's western cliffs.
+
+"The Singing Rocks. At low tide the wind moans through them like a choir. Behind them is a passage into a hidden lagoon. No warship can follow you there, and no one watching from the sea will ever see you go in."
+
+She closes your fingers over the map. "Sabine trusted her crew, and they never once betrayed her. Remember that, Captain."
+~set map
+* Go find your crew at the tavern -> tavern
+* Head for the docks -> docks
+
+# tavern
+The Drowned Dog is loud and smoky. Your twenty-two crew fill the back tables, and the noise drops when you walk in.
+
+Teodor Pike, your bosun, a broad man with a braided gray beard, stands up. "Captain. Hask paid us when he felt like it and kept the best plunder for himself. The lads want articles. Written, signed, equal shares for every hand, double for you, and a vote on anything big."
+
+Some of the older hands look at you with open suspicion. Others look hopeful.
+* Write the articles and sign them first -> articles
+* Tell them a captain's word is law aboard ship -> docks
+
+# articles
+You call for paper and ink. With the whole crew leaning over your shoulders, you write it out plain: equal shares, double for the captain, one and a half for the bosun and quartermaster, a vote on any course that risks the ship, and a share set aside for anyone wounded.
+
+You sign first, in big letters. Then twenty-two names and marks follow. Teodor signs last and shakes your hand hard enough to hurt.
+
+"Now you're a captain," he says. The tavern roars, and someone buys you a drink with money they do not have.
+~set crew
+* Head for the docks -> docks
+
+# docks
+Dawn comes up pink over the harbor. The Gull's Wager rocks at her mooring, small and quick, ten guns and a clean hull.
+
+Across the water, the frigate Resolute is already making sail. Forty guns, three masts, and on her quarterdeck a tall man in a blue coat studying you through a spyglass. Commodore Aldous Varrick, famous for hanging pirates first and asking questions later.
+
+He is in no hurry. A frigate is faster than a sloop in open water, and he knows it.
+* Weigh anchor and sail south -> open_sea
+* {!map} Run back to Mags Ollery's shop first -> cartographer
+* {!crew} Go back and talk with your crew -> tavern
+
+# open_sea
+On the third day out, the lookout shouts from the masthead. A fat merchant ship, the Patience Bell, wallows ahead of you with a cracked yard, flying a frightened flag.
+
+Off to the west, a wall of purple cloud is building on the horizon. A storm is coming, and soon. Behind you, faint as a pencil mark, are the topsails of the Resolute.
+
+Teodor spits over the rail. "Easy pickings, Captain. But we'd lose half a day."
+* Run down the merchant and board her -> merchant
+* Leave her be and make for the island -> storm
+
+# merchant
+The Patience Bell strikes her colors the moment your first shot splashes across her bow. You swing aboard with a cutlass you hope you will not need.
+
+Her captain is terrified and very cooperative. Down in the hold you find two treasures. One is a stack of twenty powder kegs, enough to blow a fort sky-high. The other is a young woman in chains, sunburned and furious.
+
+"Isha Brand," she says. "I was navigator on this tub until I told the captain he was a fool. I know every reef south of here." Above, your lookout is shouting. The Resolute is gaining. You have time to do one thing before you must run.
+* Strike off Isha's chains and take her aboard -> merchant_hold
+* Haul the powder kegs across to your ship -> merchant_powder
+
+# merchant_hold
+You take the keys from the merchant captain's belt and unlock her shackles yourself. Isha rubs her wrists, looks you over, and nods once.
+
+"You won't regret it. Most captains steer by guesswork. I steer by the color of the water." She climbs to your quarterdeck as though she has always belonged there and starts giving orders to the helmsman, who is too startled to argue.
+
+You cast off from the Patience Bell and leave the merchant to limp home. The wind is rising fast.
+~set navigator
+* Turn south toward the storm -> storm
+
+# merchant_powder
+Your crew forms a chain and passes the kegs across, one by one, with great care and a lot of swearing. Twenty kegs of the finest powder, stowed low in your hold.
+
+Isha Brand shouts at you as you go. "You're leaving me here? You'll pile up on the Teeth without me!" You harden your heart. There is no time, and she is not your problem.
+
+You cast off with your prize. The Resolute is a little closer now, and the wind is rising.
+~set powder
+* Turn south toward the storm -> storm
+
+# storm
+The storm hits like a slammed door. Rain comes sideways, the sky goes black at noon, and waves taller than your mast come marching out of the dark.
+
+The Gull's Wager groans in every timber. Men cling to lifelines. The helmsman fights the wheel with both arms, his face white. You must decide how to face it, and quickly.
+* {navigator} Give Isha the helm -> storm_isha
+* Reef every sail and ride it out -> storm_ride
+* Turn and run before the wind -> storm_run
+
+# storm_isha
+Isha takes the wheel and laughs into the gale. She reads the seas like a book, turning the bow into each monster wave at just the right angle, easing off in the troughs, never fighting the storm, only dancing with it.
+
+By midnight the wind drops. By dawn the sky is washed clean, and you find the storm has thrown you a full day ahead of where you hoped to be.
+
+"The frigate went the long way around," Isha says. "Big ships always do."
+* Sail on toward Lantern Isle -> navy_sighted
+
+# storm_ride
+You reef down to bare poles and ride it out. All night the ship is beaten like a drum. At dawn the storm passes, leaving you battered: the main yard cracked, a boat smashed, and two men nursing broken arms.
+
+The crew gathers by the mainmast, wet, exhausted and angry. You hear the word "Hask" muttered more than once. Repairs will cost you a full day.
+* {crew} Trust the articles and your crew to hold firm -> navy_sighted
+* {!crew} Face the angry crew -> mutiny
+
+# storm_run
+You turn and run before the storm. The Gull's Wager flies like a gull indeed, but east, far from your course, for a night and a day.
+
+When the wind finally dies, it dies completely. You are in the Weedmere, a dead stretch of sea choked with floating weed, where the water lies flat as glass and ships have rotted for months waiting for a breeze.
+
+The sun beats down. The water barrels are half empty.
+* {crew} Ask the crew to row the ship out with the longboats -> becalmed_tow
+* Wait for the wind to return -> bad_becalmed
+
+# becalmed_tow
+You climb onto the capstan and ask rather than order. "It's backbreaking work, and I'll pull an oar myself. Vote on it."
+
+Every hand goes up. Two longboats are lowered and hitched to the bow, and for three days your crew rows in shifts, towing the sloop through the weed one sweating yard at a time. You take your turns with the rest, until your palms are raw.
+
+On the fourth morning a breeze ruffles the sails. The crew cheers loud enough to scare the gulls, and you set course south once more.
+* Sail on toward Lantern Isle -> navy_sighted
+
+# mutiny
+Teodor steps forward with a dozen men behind him, hands on knives and pistols.
+
+"We followed Hask into the teeth of things and got nothing for it. Now you've half sunk us chasing a story. Why should we follow you, Captain? What's in it for us?"
+
+The rest of the crew hangs back, watching to see which way this breaks. Your hand is near your cutlass.
+* Offer written articles, equal shares, here and now -> mutiny_deal
+* Draw your cutlass and call him a mutineer -> bad_mutiny
+
+# mutiny_deal
+You take your hand away from your cutlass. "You're right. Hask cheated you. I won't." You call for paper and write the articles out on the capstan head: equal shares, a vote on big decisions, a share for the wounded.
+
+You sign first. Teodor reads it twice, slowly, then signs and passes the pen. Every man follows.
+
+"That's all we wanted, Captain," Teodor says, and shouts the crew back to work on the broken yard.
+~set crew
+* Sail on toward Lantern Isle -> navy_sighted
+
+# navy_sighted
+At last a green hump rises from the sea, crowned by a ruined stone tower. Lantern Isle. Sabine Rook's old lighthouse still stands on its highest peak.
+
+But when you turn your glass astern, your heart sinks. The Resolute is there, sails full, cutting the distance with every hour. By nightfall she will be in cannon range.
+
+Teodor is at your elbow. "We can't outrun her forever, Captain."
+* Crowd on every sail and race for the island -> island_approach
+* {powder} Rig a fire ship with the powder kegs -> fireship
+* Raise a white flag and offer to parley -> parley
+
+# fireship
+You load ten kegs of powder into your spare longboat, pack it with tar-soaked rags, and lash its tiller. At dusk, as the Resolute closes, you cut it loose upwind with a slow fuse burning.
+
+The boat drifts down on the frigate in the twilight. Her lookouts spot it too late. The explosion lights the whole sky orange. When the smoke clears, the Resolute is still afloat, but her bowsprit and foremast are gone, and her crew is fighting fires.
+
+It will take her days to repair. Your crew whoops and dances on deck.
+~set escaped
+~clear powder
+* Sail on to Lantern Isle -> island_approach
+
+# parley
+You heave to under a white flag. A boat comes across, and Commodore Varrick climbs aboard, neat and calm, with four marines behind him.
+
+"Captain Callow. I offer you the King's pardon. A clean slate for you and every man aboard." He smiles thinly. "In exchange, you lead me to the Ember Crown, and it goes to the Crown. The other crown, that is."
+
+Your crew is silent. A pardon is worth a lot to men who expect to hang.
+* Accept his offer -> pardon_deal
+* Refuse and send him back to his ship -> island_approach
+
+# pardon_deal
+You shake the Commodore's hand. He returns to his frigate, and you sail on side by side toward Lantern Isle, a navy guard ship at your heels like a sheepdog.
+
+That night your crew murmurs below decks. The pardon is real enough. But the treasure was meant to buy them farms and taverns and new lives, and now it will vanish into a royal vault.
+
+Teodor finds you on the quarterdeck. "Your call, Captain. We'll back you either way."
+* Keep your word and lead him to the island -> neutral_pardon
+* Douse your lanterns and slip away in the dark -> slip_away
+
+# slip_away
+At midnight you douse every lantern aboard. Your crew moves in silence, padding the blocks with rags so the ropes run quiet. When a squall passes between you and the frigate, you spin the wheel hard and slip away into the black.
+
+By dawn the Resolute is a speck on the wrong horizon, searching the wrong stretch of sea. You have at least a day's lead, maybe two.
+
+Somewhere, Commodore Varrick is very angry. You decide not to think about that.
+~set escaped
+* Sail on to Lantern Isle -> island_approach
+
+# island_approach
+Lantern Isle rises before you, steep green cliffs ringed by a necklace of white surf. The water around it is full of reefs, jagged black coral the sailors call the Teeth.
+
+To the south there is an open bay with a pale beach, easy to enter and easy to see from the sea. To the west, the cliffs drop straight into foaming water, and something out there makes a low, eerie, humming sound on the wind.
+* {map} Follow Mags Ollery's chart to the Singing Rocks -> singing_rocks
+* {navigator} Let Isha read the reef toward the western cliffs -> singing_rocks
+* Steer into the open southern bay -> main_bay
+
+# singing_rocks
+You wait for low tide, then ease in toward the cliffs. The humming grows louder until it fills your bones. Wind is pouring through a row of hollow, pitted rocks, each one singing its own deep note.
+
+Behind them, just as promised, a narrow passage opens in the cliff face. You slide the Gull's Wager through it with yards to spare on either side and find yourself in a perfect hidden lagoon, walled by cliffs and invisible from the sea.
+
+At the far end, a dark cave mouth yawns just above the waterline.
+~set escaped
+* Row a boat into the cave -> cave
+
+# main_bay
+You anchor in the southern bay. The beach is white and empty except for a few rotting barrels and the bleached ribs of an old ship. A rough path climbs into the jungle toward the ruined lighthouse on the peak.
+
+You leave Teodor in charge of the ship and take six hands ashore with lanterns, rope and shovels. The jungle is hot, buzzing with insects, loud with parrots that sound like they are laughing at you.
+
+The path forks at a stone marker carved with a crowned skull.
+* Climb toward the old lighthouse -> lighthouse
+* Follow the stream down into the ravine -> stream
+
+# lighthouse
+The lighthouse is a hollow shell of black stone, its roof long gone. At the top, among the ruins of the lamp room, you find a great disk of polished bronze, tarnished green, still mounted on a swivel.
+
+Words are carved into the stone beneath it: WHEN THE LAMP WAKES, MY DOOR OPENS.
+
+You scrub the bronze with sand and turn it toward the setting sun. A blazing beam of reflected light leaps down the hillside and lands on a cliff above the sea, where a cave mouth you could never see before glows in the light.
+* Climb down to the glowing cave -> cave
+
+# stream
+The stream runs down into a steep ravine thick with ferns. Halfway down, the ground goes soft under your boots. Before you can step back, you sink to your knees in sucking gray mud, and then to your waist.
+
+The more you struggle, the faster it pulls you down. Your shore party is somewhere behind you on the trail. A thick root hangs from the bank, just out of reach.
+* {crew} Shout for your crew -> stream_saved
+* {!crew} Lunge for the root on your own -> bad_quicksand
+
+# stream_saved
+You bellow at the top of your lungs. Within seconds your crew comes crashing through the ferns. They form a chain of hands and haul you out with a great wet sucking noise, gasping and filthy and alive.
+
+"Articles say we look after our own," one of them grins, wiping mud off your hat.
+
+Below the quicksand, the stream disappears into a crack in the cliff. A cold draft blows out of it, smelling of the sea. Someone has carved a crowned skull above the entrance.
+* Squeeze into the crack in the cliff -> cave
+
+# cave
+The cave opens into a vast chamber. Your lantern light catches on gold, and keeps catching: chests spilling coins, heaps of silver plate, goblets crusted with gems.
+
+On a stone pedestal in the center rests the Ember Crown. Red gold set with rubies that glow like coals in the lamplight. Beside it lies a skeleton in a rotted captain's coat, a cutlass across its knees. Sabine Rook, still guarding her prize.
+
+Then you hear it. Water is pouring in through cracks in the floor. The tide is turning, and this chamber floods.
+* Take the crown and as much as you can carry, and go -> cave_exit
+* Try to drag every chest out before the water rises -> bad_tide
+
+# cave_exit
+You lift the crown gently from the pedestal and bow to the old queen. Your crew stuffs pockets, shirts and boots with coins and stumbles out through rising water up to your waists.
+
+You burst into the open air, soaked and laughing, the Ember Crown tucked inside your coat. Back aboard the Gull's Wager, you climb to the masthead to look out to sea.
+* {escaped} Sail away under an empty horizon -> good_clean
+* {!escaped} Look for the frigate -> showdown
+
+# showdown
+The Resolute is there. She has anchored across the mouth of the bay, her forty guns run out, blocking your only way to the open sea. A signal flag snaps at her masthead: SURRENDER.
+
+Commodore Varrick has been patient. He let you do the digging, and now he means to collect.
+
+Your crew looks to you. The sun is setting fast behind the island.
+* {navigator} Ask Isha about the shallows by the reef -> good_shallows
+* {crew} Wait for dark and board the frigate -> good_boarding
+* Run out your guns and fight it out -> bad_sunk
+* Strike your colors and surrender -> bad_captured
+
+# good_clean
+The sea is empty in every direction. No sails, no smoke, no frigate.
+
+You sail for the free port of Kettle Cay and divide the treasure on the beach exactly as the articles say, every coin counted twice. Teodor buys a tavern. The cook buys a farm. Your crew drinks your health for a week.
+
+You keep the Ember Crown. Not to sell, not yet. Some nights, alone in your cabin, you set it on the table and think about Sabine Rook, and about the long voyage ahead. Captain Wren Callow. It has a ring to it.
+END good
+
+# good_shallows
+Isha studies the water and grins. "See where the color goes pale by the eastern reef? Five feet of water at high tide. We draw four and a half. That frigate draws eighteen."
+
+At full dark you douse your lanterns and creep along the reef, so close you could touch the coral. The Resolute fires blindly into the night, but she cannot follow without ripping her hull open.
+
+By dawn you are free and away, the Ember Crown safe in your sea chest. You make Isha your sailing master. It is the best decision you ever make.
+END good
+
+# good_boarding
+At midnight, every boat you have slips across the black water with muffled oars. The frigate's crew is watching for a sloop trying to escape, not for twenty-two pirates climbing her anchor cable.
+
+It is over in minutes. You take the quarterdeck, and Commodore Varrick wakes to find your cutlass politely resting on his shoulder. Not a single life is lost.
+
+You set his crew ashore with food and water and sail away with two ships. Your crew elects you captain of the frigate by a show of hands. The Ember Crown sits in her great cabin, where it belongs.
+END good
+
+# neutral_pardon
+You keep your word. You lead the Commodore through the reefs to the open bay, and in time his sailors find the cave and carry out the Ember Crown, chest after chest after chest.
+
+Every one of your crew receives a royal pardon, signed and sealed. Nobody hangs. But nobody gets rich, either, and one by one your crew drifts away to other ships and other captains.
+
+You end your days as a harbor pilot in Port Saffron, honest and safe. Sometimes you wonder what you might have been.
+END neutral
+
+# bad_becalmed
+You wait. The sea lies flat. The sun burns. The weed creaks against the hull.
+
+Days pass. The water ration is cut to a cup, then half a cup. Tempers fray, and you have no articles to calm them, only your word, which grows thinner every day.
+
+When a breeze finally comes, three weeks later, you limp back to Port Saffron with half a crew and no treasure. You hear that the Ember Crown now sits in a royal vault, found by a certain Commodore Varrick.
+END bad
+
+# bad_mutiny
+Your cutlass clears its scabbard, and so do a dozen others.
+
+It is a short, ugly fight, and you lose it. Teodor does not kill you. He has you rowed to a tiny sandbar with a pistol, one shot, and a bottle of water, and the Gull's Wager sails away without you.
+
+A fishing boat rescues you nine days later, sunburned and half mad. By then the tale of the Ember Crown has a new ending, and your name is not in it.
+END bad
+
+# bad_quicksand
+You throw yourself at the root. Your fingers brush it and slip. The mud is at your chest now, heavy and cold.
+
+By the time your shore party finds you, guided by your hat floating on the mud, they pull you out barely breathing. You spend two weeks in a fever, raving about crowns, while your crew argues over what to do.
+
+They vote to sail home. Without articles, without trust, nobody wants to stay on a cursed island for a captain who walks into swamps. The Ember Crown stays where it is.
+END bad
+
+# bad_tide
+You heave at the first chest, then the second. Coins spill everywhere. The water climbs to your knees, then your waist, then your chest.
+
+Too late, you shout for everyone to drop it and swim. You fight your way out of the cave on a single breath and come up gasping in the lagoon, empty handed. Behind you the cave mouth disappears beneath the tide.
+
+When the water falls again, the passage has collapsed. Sabine Rook keeps her treasure. Your crew never quite forgives you.
+END bad
+
+# bad_sunk
+You run out your ten guns against her forty. It is brave, and it is foolish.
+
+The first broadside from the Resolute smashes your foremast. The second tears your rigging to rags. Your crew fights like lions until the Gull's Wager settles on the sandy floor of the bay, her flag still flying from the stump of the mast.
+
+You and your crew are hauled out of the water in chains. The Commodore keeps the crown. You keep a long, uncomfortable voyage in his brig to think about it.
+END bad
+
+# bad_captured
+You lower your flag. Commodore Varrick comes aboard and accepts your sword with a small bow.
+
+"Wise, Captain. Foolish to come here, but wise to stop." His marines carry the Ember Crown away in a velvet bag.
+
+You and your crew are taken in chains to Port Saffron to stand trial. The Commodore speaks for you, in the end, and you are sentenced to ten years of hard labor instead of the noose. You spend every one of those years remembering the weight of the crown in your hands.
+END bad

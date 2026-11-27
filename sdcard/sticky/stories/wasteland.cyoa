@@ -1,0 +1,383 @@
+TITLE: The Road to Greenhold
+BLURB: Your town's well is dying. Somewhere past the Glass Flats, a haven may exist.
+START: start
+
+// Flags: code (Nan's radio numbers), filter (water filter), map (route map),
+//        kid (Wren travels with you), folk (joined the Lantern Folk caravan)
+
+# start
+Ninety years after the Burn, the town of Rustmouth is dying of thirst. The old well coughs up more silt than water, and the elders have started counting cups.
+
+You are Kes, the best scavenger in town, which mostly means you are the one who comes back. Tonight old Nan Corra has sent for you. Everyone knows the stories she tells: of Greenhold, a walled valley past the Glass Flats where things still grow.
+
+Everyone also knows that nobody who went looking for it ever came home.
+
+At the edge of town, the scrap market is still lit, traders haggling by oil lamp. Nan's shack sits dark at the top of the hill.
+* Climb the hill to see Nan Corra -> nan_radio
+* Visit the scrap market first -> market
+
+# nan_radio
+Nan lies under a heap of patched blankets, her eyes bright in a face like old leather. Beside her bed sits a hand-crank radio, its case held together with wire.
+
+"Turn it," she rasps. You crank. Through the hiss, a calm voice reads numbers: "Four. Nine. Two. Seven. Seven." Then it repeats.
+
+"Greenhold," Nan says. "I was born there. I left when I was young and foolish. Those numbers are the old door code. Say them at the gate and they will know you came from one of theirs."
+
+She presses the radio into your hands. "Go before the well goes. Promise me."
+
+You promise. You repeat the numbers until they sit in your head like a song.
+~set code
+* Go down to the scrap market -> market
+* Leave Rustmouth at first light -> gate
+
+# market
+The scrap market is a maze of tarps and hanging lamps. You have one thing worth real trade: your grandfather's steel knife, still sharp after all these decades.
+
+Two stalls catch your eye. Oyelaran the tinker has a hand-pump water filter, the old kind with a ceramic core, that can make swamp water safe to drink. Across the lane, a one-eyed mapmaker named Dutch is selling a hide map of the Glass Flats, marked with dry riverbeds and old shelters.
+
+You can afford one of them. Maybe.
+* Trade the knife for the water filter -> filter_buy
+* Trade the knife for the map -> map_buy
+* {!code} Go see Nan Corra before you decide -> nan_radio
+* Keep the knife and leave town -> gate
+
+# filter_buy
+Oyelaran turns the knife over in the lamplight, tests the edge on a hair, and nods. "Good steel. Good trade."
+
+He shows you how to work the filter: pump slow, change the cloth pre-screen often, never let the ceramic core freeze or crack. "This little thing has kept three families alive," he says. "Don't drop it."
+
+You pack it carefully between your spare shirt and your blanket. It feels heavier than it should, the way important things do.
+~set filter
+* Leave Rustmouth at first light -> gate
+
+# map_buy
+Dutch unrolls the map across a crate. It is drawn on scraped hide in brown and red ink: the dead highway, the drowned city of Saltreach, and beyond them the Glass Flats, with a thin blue line winding through.
+
+"Dry riverbed," he says, tapping it. "Rock walls on either side. Shade at noon, and seeps if you dig. Most folk who die on the Flats die a mile from that line, walking straight."
+
+He takes your knife without a word and gives you the map rolled in oilcloth.
+~set map
+* Leave Rustmouth at first light -> gate
+
+# gate
+At dawn you slip out past the scrap wall with a pack, two canteens, and whatever luck Rustmouth has left to give you.
+
+The road splits at the rusted sign that once said something about a city. To the east runs the old highway, a straight gray scar lined with burned-out cars. People say the Tollmen raiders hold the bridge there.
+
+To the south lie the ruins of Saltreach, the drowned city, where the sea came in generations ago and never left. Slower, people say, but nobody charges a toll.
+
+Both roads end at the Glass Flats.
+* Take the highway east -> highway
+* Go south through the drowned city -> ruins
+
+# highway
+The highway is a graveyard of cars, rusted into the asphalt, windows long gone. Weeds push through the cracks. The wind smells like old smoke.
+
+By midday you pass a school bus on its side. You hear something inside: a stifled sniff, the scrape of a shoe. Someone is hiding.
+
+You crouch and look through a broken window. A girl of maybe twelve stares back at you, holding a sharpened spoon like a dagger. There is a crude red mark painted on her sleeve, the brand of the Tollmen.
+
+"Don't," she says. "I'll scream, and they'll come for both of us."
+* Lower your hands and talk to her -> wren
+* Back away and keep walking -> highway_alone
+
+# wren
+You sit down in the dust, slowly, and offer her your canteen.
+
+Her name is Wren. The Tollmen took her from a farm two seasons ago and made her carry water for their camp at the bridge. Last night she ran. "They'll be watching the road," she says. "But I know a way under the bridge. A drain tunnel. They don't know I know."
+
+She looks at your pack. "Where are you going?"
+
+"Greenhold," you say. She doesn't laugh, which is more than most people do. She just picks up her spoon and falls into step beside you.
+~set kid
+* Head on toward the bridge together -> toll_bridge
+
+# highway_alone
+You leave the bus behind. It is not your business, and the wasteland punishes those who make everything their business.
+
+Still, the sound of that sniff follows you for a mile.
+
+By late afternoon the highway climbs toward a concrete bridge over a dry canyon. Old cars have been dragged into a wall across it, with a single gap guarded by figures in red-painted masks. Smoke rises from a fire behind them.
+
+The Tollmen. There is no other crossing for miles.
+* Approach the bridge -> toll_bridge
+
+# toll_bridge
+"Halt, walker," calls a big man in a red mask, leaning on a rebar spear. "This is the Tollmen's road. Everyone pays."
+
+"Pays what?" you ask.
+
+"Water," he says, grinning. "One canteen. Full. Or we take the whole pack, and maybe you with it."
+
+Five more raiders watch from the car wall. Behind you, the empty highway stretches back toward home. Below the bridge, the canyon drops into shadow.
+* Hand over a canteen of water -> toll_pay
+* {kid} Let Wren lead you down to the drain tunnel -> culvert
+* Make a run for the gap -> bad_bridge
+
+# bad_bridge
+You bolt for the gap between the cars.
+
+You are fast, but the Tollmen have done this before. A thrown net tangles your legs and you hit the concrete hard. When you wake, your pack is gone, your boots are gone, and a red mark has been painted on your arm.
+
+For the next long season you haul water for the Tollmen, under the eyes of men who laugh about Greenhold around the fire. You never see the Flats. Some nights you hear the radio voice in your dreams, still counting.
+END bad
+
+# toll_pay
+You unscrew your canteen and hand it over. The big man drinks half of it in front of you, slowly, and waves you through.
+
+"Safe travels," he calls. "The Flats are thirsty this time of year."
+
+The raiders' laughter follows you across the bridge. You have one canteen left, and the hardest part of the road is still ahead. You walk until the highway crumbles into sand and the land ahead turns white and shining.
+* Walk on to the Glass Flats -> flats
+
+# culvert
+Wren leads you off the road and down a goat path into the canyon. At the bottom, half hidden by brush, a concrete pipe tall enough to stoop through runs beneath the bridge.
+
+It is dark and smells of animals. Wren walks it like she has done it a hundred times. Halfway through, she pulls loose a brick and reaches into the wall. "My stash," she says, and hands you two jars of sealed water and a strip of dried meat. "I was saving it for running away. I guess this counts."
+
+You come out on the far side of the canyon, unseen, as the sun goes down. Above you, the Tollmen are still waiting for someone to pay.
+* Walk on to the Glass Flats -> flats
+
+# ruins
+Saltreach rises from the sea like the bones of something enormous. Towers lean at sick angles, their lower floors flooded with green water. Gulls nest in the windows.
+
+You pick your way along rooftops and fallen walkways. The tide is out for now, but the waterline on the walls tells you how high it comes back.
+
+Across a flooded plaza stands a building with stone lions on the steps and the word LIBRARY carved above the door. Beyond it, the sunken overpass leads south toward the Flats.
+* Search the library -> library
+* Head straight for the overpass -> overpass
+
+# library
+Inside, the library is a cave of swollen paper and mold. Most of the books have turned to pulp. But on an upper floor, in a metal cabinet that kept the damp out, you find a folder of old survey maps.
+
+One of them shows the land beyond Saltreach: the Glass Flats, which the map calls a lake bed, and a river winding through it. The river is long gone, but rivers leave their beds behind. You trace the route to a valley in the far mountains, a valley with a dam.
+
+You fold the map into your shirt, heart pounding. Someone, a long time ago, drew the way.
+~set map
+* Go on to the overpass -> overpass
+
+# overpass
+The overpass arches over a channel of fast seawater. Half its railings are gone, and the middle span sags like a tired spine.
+
+There is also a road tunnel beneath the channel, its mouth just above the waterline. It would be shorter, and out of the wind. But you can hear the tide beginning to turn, a low rush building somewhere inside the city.
+* Cross the overpass carefully -> flats
+* {!map} Take the tunnel shortcut -> bad_tide
+* {map} Check the map before choosing -> overpass_map
+
+# overpass_map
+You spread the survey map on the concrete. The tunnel is marked on it, with a note in faded print: SUBJECT TO FLOODING. And that was before the sea came in.
+
+You roll up the map, test the first slab of the overpass with your boot, and start across, one careful step at a time. The span groans and holds. On the far side you look back just as the tide roars into the tunnel mouth, filling it to the roof in seconds.
+
+You walk on without looking back again.
+* Continue south to the Glass Flats -> flats
+
+# bad_tide
+The tunnel is dark and dripping. You jog, splashing through ankle-deep water, counting your steps.
+
+The water is at your knees by the middle. Then your waist. The rushing sound becomes a roar, and the sea comes through the tunnel like a fist.
+
+Fishers from the southern shore find your pack a week later, washed up on a sandbar, with the canteens still full. They keep the canteens. They never learn your name.
+END bad
+
+# flats
+The Glass Flats stretch to the horizon, a plain of sand fused into sheets of greenish glass by the fires of the Burn. The ground crackles under your boots. The glare is blinding, and the heat rises in shimmering walls.
+
+Far off, the mountains wait, blue and cool and impossibly distant. Somewhere in them, if Nan was right, is Greenhold.
+
+Your water will not last forever out here. You need to choose your way carefully.
+* {map} Follow the map to the dry riverbed -> riverbed
+* {!map} Walk straight toward the mountains -> flats_lost
+* Rest in the shade of a boulder and travel by night -> night_walk
+
+# flats_lost
+You walk straight, because straight is shortest. By noon the mountains seem no closer. By afternoon your canteen is empty and your tongue feels like leather.
+
+Then you see it: a pool in a hollow of the glass, brown and scummed with salt, steaming faintly in the heat. A dead bird lies at its edge.
+
+Your head swims. You know what bad water does. You also know what no water does.
+* {filter} Pump the pool water through your filter -> oasis_well
+* {!filter} Drink from the pool anyway -> bad_thirst
+* Crawl into a shadow and wait for nightfall -> night_walk
+
+# bad_thirst
+You kneel and drink. It tastes of salt and metal, and for an hour you feel better.
+
+Then the cramps begin. By nightfall you are shaking with fever, curled beside the pool under stars that spin when you look at them. You talk to Nan, who is not there, and to the radio voice, which counts for you until morning.
+
+A caravan finds you at dawn, burns your clothes, and carries you back toward the coast. You live, barely. But you will never cross the Flats again, and Rustmouth's well runs dry before the winter.
+END bad
+
+# oasis_well
+You fill the filter's bag with the brown water and pump, slow and steady, the way Oyelaran showed you. What drips out the other side is clear and almost sweet.
+
+You drink a cup, then another, then fill both canteens. You could kiss that tinker.
+
+As the sun sinks, you notice something strange: tiny lights moving across the Flats to the north, like a string of fallen stars. Lanterns. Someone else is crossing the glass at night.
+* Follow the lanterns -> caravan
+
+# riverbed
+The map leads you to a winding trench cut deep into the glass, its walls striped with old rock. The riverbed. Here, below the glare, it is shady and almost cool.
+
+Twice you find damp sand where Dutch's map or the old survey promised seeps, and you dig until water pools slowly in the hole. It is gritty, but it is water.
+
+On the third evening, rounding a bend, you find the riverbed already occupied. A camp of carts and tents sits under hanging paper lanterns, and a dozen faces turn toward you.
+* Walk into the camp with open hands -> caravan
+
+# night_walk
+You wait out the sun in a sliver of shade, then walk under the stars. The glass cools and rings faintly under your feet, like walking on a frozen bell.
+
+Night is kinder, but it is lonely. Your water sloshes low in its canteen. Around midnight you see lights bobbing across the Flats ahead of you: a long line of lanterns, swaying as they move.
+
+You could follow them, or wait for them to pass. But your canteen makes the choice for you.
+* Follow the lanterns -> caravan
+
+# caravan
+The lights belong to a caravan of carts pulled by bony camels and bonier people. Paper lanterns hang from poles over every cart, painted with eyes and suns.
+
+"Lantern Folk," says their leader, a gray-bearded woman named Elder Basko. "We walk at night and sleep by day, and we have been walking for three years." She studies you. "You are going to Greenhold too. Everyone out here is."
+
+She offers you tea, real tea, brewed thin. "Greenhold has walls," she says. "Walls are for keeping people out. A crowd at a gate is harder to turn away than one walker. Come with us, if you like."
+* Join the Lantern Folk -> caravan_join
+* Thank them and travel on alone -> pass
+
+# caravan_join
+You walk with the Lantern Folk for six nights. You learn their songs, which are mostly about walking, and they learn yours, which are mostly about scrap.
+
+You show the children how to find wire in old cars. Elder Basko shows you how to read the stars. When a sandstorm hits on the fourth night, you all shelter together under the carts, holding the camels' heads, and nobody is lost.
+
+By the time the mountains rise up close and green-shadowed, you are not a stranger anymore. They call you Kes the Scrapper and save you the last cup of tea.
+~set folk
+* Climb toward the mountain pass -> pass
+
+# pass
+The trail climbs into the mountains, and slowly, impossibly, the world turns green. Moss on the rocks. Then grass. Then trees, real living trees, whispering in a cold wind.
+
+At the top of the pass you see it. Below lies a valley held behind an enormous old dam. The water above the dam is blue. Below it, terraced fields and glass greenhouses glitter in the sun. Smoke rises from chimneys.
+
+Greenhold is real.
+
+A high wall closes off the valley's mouth, with a single steel gate and guards on the battlements. Along the dam's face, an overgrown spillway channel climbs toward the top.
+* Go down to the main gate -> gate_green
+* Circle around toward the spillway -> spillway
+
+# gate_green
+The gate is steel, patched and painted green. A woman in a long coat looks down from the wall. "I am Warden Isolde," she calls. "Greenhold is closed. We have no room, no food to spare, and no time for stories."
+
+The guards beside her hold crossbows, not pointed at you, but not pointed away either.
+
+"Please," you begin, and she shakes her head. "Everyone says please. Everyone says they walked a long way. Give me a reason, or turn around."
+* {code} Recite Nan's numbers: four, nine, two, seven, seven -> code_door
+* {kid} Ask them to take Wren, at least -> kid_plea
+* {!code} Plead with her -> refused
+
+# refused
+You tell her about Rustmouth, the dying well, the long road. Isolde listens without blinking.
+
+"I am sorry," she says, and seems to mean it. "But I have six hundred people behind this wall, and our water is not what it was. I cannot let you in."
+
+The gate stays shut. The guards turn away. You stand in the green grass outside the wall, so close you can smell bread baking somewhere inside.
+* Try the spillway after all -> spillway
+* {folk} Help the Lantern Folk make camp outside the wall -> neutral_camp
+* Turn around and walk home -> neutral_wander
+
+# neutral_wander
+You turn your back on Greenhold and start the long walk home.
+
+It takes you a month. You survive it, which is more than most can say. When you reach Rustmouth, the well is a dry hole and half the town has scattered. You tell the ones who remain what you saw: green fields, blue water, a wall, and a woman who said no.
+
+Some of them listen. A few pack their bags. Maybe, with more people at the gate, the answer will be different next time. Maybe you will be the one leading them.
+END neutral
+
+# neutral_camp
+You and the Lantern Folk pitch your tents in the meadow below the wall. You dig a well. You plant seeds Elder Basko has carried for three years.
+
+The Greenholders watch from the battlements, wary at first. Then curious. One morning, a boy lowers a basket of bread over the wall. The next week, Isolde comes out to talk.
+
+You never get inside. But by the next spring there is a second village at Greenhold's gate, with its own fields and its own songs, and nobody calls it a camp anymore.
+END neutral
+
+# kid_plea
+"Not me," you say. "Her. She is twelve. She ran from the Tollmen. She deserves better than this road."
+
+Isolde looks at Wren for a long time. Then the small door in the gate opens, just wide enough for one.
+
+Wren grips your sleeve. "Come with me." But the door is only for one. You push her gently toward it, and she goes, looking back the whole way.
+
+You walk away alone. Years later a trader in Rustmouth brings you a letter in careful handwriting. Wren is well. She has a garden. She has planted a row of something called beans, and she has named one of them Kes.
+END neutral
+
+# spillway
+The spillway is a steep concrete channel up the dam's face, choked with vines. A trickle of water still runs down it. If you climb it, you might reach the top of the dam without passing the gate.
+
+The guards walk the wall in a slow rhythm. You watch for a while. In daylight they would surely see you. At night, the climb would be slippery and blind, but you would be hidden.
+* Climb now, fast, before you lose your nerve -> bad_caught
+* Wait for darkness and climb -> pump_room
+
+# bad_caught
+You go up the spillway like a lizard, hand over hand through the vines. Halfway up, a shout rings out from the wall. A crossbow bolt cracks against the concrete beside your head.
+
+You lose your grip. The fall is long, and the landing in the pool below is worse.
+
+When you wake, you are outside the gate, your ankle splinted, your pack beside you. A note pinned to it reads: "Greenhold does not welcome thieves. Do not come back." The walk home, on one good leg, is the longest of your life.
+END bad
+
+# pump_room
+You climb by starlight, slipping, bleeding from the knuckles, until you roll over the lip of the dam. A metal door stands open on a lit room full of humming machinery.
+
+Inside, a young woman in grease-stained overalls is pounding on a huge pump with a wrench and swearing. She spins around. "Who are you? No, never mind. Can you hold a lamp?"
+
+Her name is Tamsin. The pump that lifts water to Greenhold's fields is failing. Its filter is cracked, and its control panel wants a reset code no one remembers. "If it stops," she says, "this valley dies by summer. That's why Isolde shut the gate."
+* {filter} Offer her your ceramic filter core -> good_pump
+* {code} Try Nan's numbers on the control panel -> good_pump
+* Slip away before anyone else comes -> bad_caught
+
+# good_pump
+Tamsin's eyes go wide. "That'll work. That will actually work."
+
+The two of you labor until dawn, fitting, testing, swearing. At sunrise the great pump shudders, coughs, and settles into a deep, steady hum. Water surges up the pipes toward the greenhouses. Tamsin laughs until she cries.
+
+When Warden Isolde arrives with her guards, she finds a stranger asleep on the pump-room floor and an engineer who refuses to let anyone touch her.
+
+"This one stays," Tamsin says. Isolde, listening to the sound of running water, does not argue. By autumn, Greenhold's gate opens again, and the first wagon sent out goes to Rustmouth.
+END good
+
+# code_door
+The numbers ring out across the meadow. On the wall, Isolde goes very still.
+
+"Where did you learn that?" she asks. You tell her about Nan Corra, the radio, the promise.
+
+For a moment the Warden says nothing. Then she lowers her hand, and the guards lower their crossbows. "Corra," she says softly. "My grandmother spoke of a Corra girl who left to find the sea. We broadcast that code every night in case any of our lost ones ever came home."
+
+The great steel gate groans and begins to open.
+* {!kid} Step through the gate -> good_haven
+* {kid} Step through the gate with Wren -> good_family
+* {folk} Ask that the Lantern Folk be let in too -> good_all
+
+# good_haven
+You step through into Greenhold, and the air smells of wet earth and growing things.
+
+They give you a bed, a bowl of soup with real vegetables in it, and a job in the scrap shop, where your hands are worth more than gold. In the evenings you sit on the dam and watch the sun go down over the water.
+
+In spring, you lead the first wagon back across the Flats to Rustmouth, loaded with seeds and filters and a radio of your own. Nan's numbers, you decide, belong to everyone now.
+END good
+
+# good_family
+Wren holds your hand so tightly it hurts as the two of you walk through the gate together.
+
+Greenhold takes you both in. Wren goes to school for the first time in her life and hates it for a week, then loves it. You work in the scrap shop. You share a small stone house with a crooked chimney and a garden full of beans.
+
+Some nights Wren asks you to tell the story of the road again, and you do. It gets a little braver every time. She says that is how stories work.
+END good
+
+# good_all
+"I did not come alone," you say, and turn to point down the slope, where the Lantern Folk wait among their carts.
+
+Isolde frowns. "That is a great many mouths."
+
+"It is a great many hands," you answer. "They can farm. They can build. They have walked for three years and lost nobody. You need people like that."
+
+A long silence. Then Isolde laughs, short and surprised. "Corra blood. Stubborn as stone." She waves them in.
+
+That night Greenhold holds its first feast in ten years, and the Lantern Folk hang their paper lanterns on the dam, a hundred small suns above the water.
+END good

@@ -1,0 +1,365 @@
+TITLE: The Ronin of Hinoura
+BLURB: A masterless samurai, a village under threat, and a magistrate with secrets.
+START: start
+
+// Flags: oath (swore to defend the village), drill (trained the villagers),
+// path (learned the goat path), letter (stole the magistrate's letter),
+// ally (Hayato will turn against the bandits)
+
+# start
+Autumn rain drums on the roof of a roadside tea house. You are Sena Arata, once a retainer of the House of Okabe. Your lord's castle burned two winters ago, and since then you have been ronin, a wave-man, drifting wherever the road goes.
+
+Your swords are well kept. Your purse is nearly empty.
+
+A barefoot boy bursts in out of the rain and falls to his knees before you. "Samurai-sama! I am Taro, from Hinoura. Bandits came to our village. They said they will return at the full moon and take everything. Please, my grandfather sent me to find a swordsman."
+
+The full moon is three nights away.
+* Hear the boy out -> village_plea
+* Finish your tea and take the road north -> road_on
+
+# road_on
+You leave a coin for the tea and walk north. The boy does not follow. The rain thins to mist.
+
+At a mossy wayside shrine you stop to rest. An old monk sweeps the steps, slow and patient. He glances at your swords and then at the south road behind you.
+
+"A blade that protects nothing," he says mildly, "is only a heavy piece of iron." He goes back to his sweeping as if he has said nothing at all.
+
+The words sit in your chest like a stone.
+* Turn back toward Hinoura -> village_plea
+* Keep walking north -> neutral_road
+
+# neutral_road
+You walk north for many days. You find work guarding a merchant's rice barges, then a sake brewer's storehouse. The pay is fair and no one asks about your past.
+
+In spring, a peddler mentions in passing that a little village called Hinoura was burned at the autumn full moon. The magistrate of the district has since claimed the empty valley for himself.
+
+You finish your meal and say nothing. That night you take out your sword and polish it for a long time, though it is already clean.
+END neutral
+
+# village_plea
+Hinoura is a cluster of thatched houses beside a cold river, terraced rice fields climbing the hills behind. Taro leads you to the headman, Sakuma Genbei, a bent old man with steady eyes.
+
+"Kumagai Daizo and his men," he says. "Thirty of them. They want more than rice. They told us to leave the valley entirely, or be buried in it." He bows low. "We cannot pay what a samurai is worth. Only rice, and a roof, and our gratitude."
+
+Behind him, villagers watch from doorways. Mothers, farmers, an old woman with a hoe.
+* Swear to defend Hinoura with your life -> oath
+* Agree to help, for rice and a roof -> hire
+
+# oath
+You kneel on the packed earth and set your long sword before you.
+
+"I have no lord," you say. "Then let this village be my lord. I will defend Hinoura until the bandits are gone, or I am."
+
+The old headman's eyes shine. A murmur passes through the watching villagers, and someone begins to weep quietly. A girl with a hunting bow on her back studies you with open doubt, as if oaths are cheap things.
+
+You know they are not.
+~set oath
+* Rise and survey the village -> village
+
+# hire
+"Rice and a roof are enough," you say. "I will do what I can."
+
+Sakuma bows deeply. The villagers seem relieved, though some look at you the way one looks at a hired dog: grateful for its teeth, unsure of its loyalty.
+
+A girl with a hunting bow on her back mutters, "A ronin who works for rice will leave for a better meal." No one hushes her.
+
+It is a fair thing to wonder. You do not answer.
+* Survey the village -> village
+
+# village
+Hinoura lies quiet beneath gray clouds. The river ford is the only easy way in from the cedar woods where the bandits camp. Behind the village, a steep hillside rises toward an old abandoned mine.
+
+Taro trails you everywhere, carrying a stick like a sword.
+
+Time is short. There is much you could do before the full moon, but not everything.
+* Inspect the village defenses -> defenses
+* Speak with the girl with the bow -> oyuki
+* Walk to the district town of Tsurugawa -> town
+* Scout the bandit camp in the cedar woods -> scout
+* Prepare for the night of the full moon -> eve
+
+# defenses
+You walk the edge of the village. A bamboo fence, waist high and rotten in places. The river ford is shallow and wide, easy for horses. A narrow plank bridge crosses upstream.
+
+The men of Hinoura own sickles, hoes, and a few rusted spears from some forgotten war. They have courage, but courage without order breaks at the first charge.
+
+If they could learn to stand together, shoulder to shoulder with spears lowered, even farmers might hold the ford.
+* Spend a day drilling the villagers -> drill
+* Return to the village square -> village
+
+# drill
+From dawn to dusk you drill them. You cut long bamboo poles and harden the points in fire. You teach them to stand in two ranks, to brace, to move as one, to never turn their backs.
+
+At first they stumble and laugh nervously. By evening, twenty farmers lower their spears together with a single shout, and the sound echoes off the hills.
+
+Old Sakuma watches with folded arms. "They have never stood like that before," he says. "Not even for a lord."
+~set drill
+* Return to the village square -> village
+
+# oyuki
+The girl with the bow is Oyuki, the headman's granddaughter. She is fletching arrows on her porch and does not look up.
+
+"You want to know about the bandits," she says. "Ask instead why they want this valley. Rice? There is better rice two valleys over."
+
+She tells you that before the bandits came, she saw men in fine clothes climbing to the old mine, men with the magistrate's crest on their sleeves. "And there is a goat path," she adds, "from the mine ridge down to the cedar woods. Steep, but it comes out above their camp. No bandit knows it."
+~set path
+* Climb to the old mine -> old_mine
+* Thank her and return to the square -> village
+
+# old_mine
+The old mine is a dark mouth in the hillside, its timbers rotten. But the ground outside is fresh-trampled, and new wooden stakes mark the slope, each branded with the crest of Inaba Moritsune, magistrate of the district.
+
+Inside the entrance, a pile of broken rock glitters faintly in the gray light. You pick up a piece. A thin pale vein runs through it.
+
+Silver.
+
+No one would drive farmers from a poor valley for rice. But for silver, a greedy man might hire thirty bandits and call the empty valley his own.
+* Go to Tsurugawa and see this magistrate -> town
+* Return to the village -> village
+
+# town
+Tsurugawa is a market town of tile roofs and muddy streets. At its center stands the magistrate's residence, white walls and a guarded gate.
+
+Soldiers lounge by the gate, bored. A clerk hurries in with an armful of scrolls. Behind the wall, you glimpse a separate building with barred windows: the magistrate's private office.
+
+A ronin with a petition might be granted an audience. A ronin who climbs walls at night might find something more useful, or might find a cell.
+* Request an audience with the magistrate -> audience
+* Wait for nightfall and slip into the office -> office
+* Return to Hinoura -> village
+
+# audience
+Magistrate Inaba receives you on a raised dais, plump and smiling, fanning himself though the day is cool.
+
+"Bandits at Hinoura? Terrible. I have too few soldiers to spare." He snaps the fan shut. "But a man of your skill should not waste himself on farmers. Leave the district tonight, and take this for your trouble."
+
+A servant sets a silk purse before you. It is heavy with gold. More than you have seen since your lord's castle fell.
+* {!oath} Take the gold and leave -> bad_bribe
+* Refuse and return to Hinoura -> village
+* Bow politely, then return tonight to search his office -> office
+
+# bad_bribe
+You take the purse and bow. The magistrate's smile widens.
+
+You leave Tsurugawa that night by the east road and do not look back. The gold buys you a fine new kimono, good sake, and a warm room in a distant city.
+
+At the autumn full moon, Hinoura burns. Within a year, a silver mine opens in the empty valley under Inaba's crest.
+
+The gold runs out by spring. The memory of a barefoot boy with a stick for a sword never does.
+END bad
+
+# office
+Past midnight, you scale the white wall where a pine overhangs it and drop silently into the garden. The office shutters are latched but not locked.
+
+Inside, by moonlight, you search the magistrate's lacquered writing box. Beneath tax ledgers you find a folded letter, sealed with Inaba's own crest, addressed to Kumagai Daizo.
+
+"Clear the valley by the full moon. Leave no one to dispute the claim. The rest of your payment will follow."
+
+You tuck it into your robe. Then you hear footsteps on the veranda and a lantern swings toward the door.
+~set letter
+* Hide behind the folding screens -> office_hide
+* Draw your sword and strike first -> bad_town
+
+# office_hide
+You press yourself behind a painted screen of cranes and hold your breath. The door slides open. A sleepy guard lifts his lantern, yawns, and peers around.
+
+The light passes within a hand's width of your sandals. Then he grunts, slides the door shut, and shuffles away.
+
+You wait until his footsteps fade, then slip back over the wall. By dawn you are on the road to Hinoura, the magistrate's letter pressed against your heart. It is proof enough to hang a powerful man, if you use it well.
+* Return to Hinoura -> village
+
+# bad_town
+You burst from the office and cut down the guard before he can shout. But a second guard sees, and a gong begins to clang across the compound.
+
+You fight your way to the wall, wounded, and escape into the night. By morning, posters bear your face: a ronin who murdered a magistrate's soldier.
+
+Inaba now has every excuse he needs. His own soldiers ride to Hinoura to "hunt the outlaw," and the bandits follow behind them. You watch the smoke rise from a far hillside, unable to go back.
+END bad
+
+# scout
+You creep through the cedar woods at dusk and find the bandit camp in a hollow by a stream. Cookfires, stolen horses, men sharpening blades.
+
+Kumagai Daizo sits on a camp stool, a huge man in a battered red cuirass, laughing too loudly. Beside him stands a lean, quiet man with a spear, and your heart lurches. You know him. Hayato, who served as a foot soldier under the House of Okabe, as you did.
+
+Later, Hayato walks alone to the stream to fill a water skin.
+* Wait for Hayato at the stream -> hayato
+* Rush the camp and strike at Kumagai -> bad_alone
+* Withdraw quietly to the village -> village
+
+# bad_alone
+You draw and charge into the firelight, shouting Kumagai's name. For a moment, surprise is on your side. You cut down two men.
+
+But there are thirty of them, and you are one. A rope snares your legs. Spear butts rain down. The last thing you see is Kumagai standing over you, grinning.
+
+"The farmers hired a hero," he says. "How nice."
+
+At the full moon, the bandits ride into Hinoura and find no one waiting at the ford.
+END bad
+
+# hayato
+You step out of the shadows. Hayato drops the water skin and levels his spear, then freezes.
+
+"Sena Arata," he breathes. "I thought you died with our lord." He lowers the spear slowly. "So. Now you protect farmers, and I rob them. The world has gone strange."
+
+He looks back at the firelight. "Kumagai pays well. Some of the men are like me, Okabe men with nowhere to go. We do not love this work. But a man must eat."
+* {letter} Show him the magistrate's letter -> hayato_turns
+* {!letter} Appeal to your old loyalty -> hayato_doubt
+* Leave him and return to the village -> village
+
+# hayato_turns
+Hayato reads the letter by moonlight. His face hardens.
+
+"Leave no one to dispute the claim," he repeats. "Kumagai told us we were only frightening them off. Not this." He folds the letter and hands it back. "Our lord died because a greedy neighbor wanted his land. Now we are the hired blades for the same kind of man."
+
+He grips your arm. "On the night of the full moon, I and the Okabe men will turn. Watch for my signal, three flashes of a lantern. You have my word."
+~set ally
+* Return to the village -> village
+
+# hayato_doubt
+"Remember our lord," you say. "Remember what we swore."
+
+Hayato smiles sadly. "Our lord is ashes, Arata. Oaths to ashes do not feed anyone." He picks up his water skin. "Kumagai says the farmers will only be chased away, not harmed. Perhaps he lies. Bring me proof, and maybe I will listen."
+
+He walks back toward the firelight without looking behind him. You will not meet him again before the full moon unless you return.
+* Return to the village -> village
+
+# eve
+The full moon rises orange over the hills. Hinoura is silent. Mothers and children shelter in the headman's storehouse. Oyuki climbs to a rooftop with her bow.
+
+Across the river, in the cedar woods, torches begin to move.
+
+You tighten the cords of your sleeves and check the edge of your sword one last time. Taro tugs your sleeve. "Will we win, Sena-sama?" You do not answer. You do not know.
+* {path} Take the goat path and strike the camp first -> raid
+* Hold the ford and wait for them to come -> battle
+
+# raid
+You climb the mine ridge in moonlight and descend Oyuki's goat path, loose stones skittering under your sandals. It comes out exactly where she promised: a ledge above the bandit camp.
+
+Below, Kumagai bellows orders. His men mount stolen horses, torches flaring. Their spare horses and their store of oil and arrows sit unguarded at the edge of the hollow.
+* {ally} Flash a lantern three times for Hayato -> camp_turn
+* Set fire to their supplies and scatter the horses -> raid_fire
+
+# raid_fire
+You slide down into the camp and kick a torch into the oil jars. Flame roars up. Horses scream and bolt into the trees, and the bandits' arrows go up in smoke.
+
+In the chaos you slip back up the goat path. Kumagai's voice rises in fury behind you. When his men finally ride out for Hinoura, half of them come on foot, without arrows, angry and disordered.
+
+You reach the ford with moments to spare.
+* Take your place at the ford -> battle
+
+# camp_turn
+You flash the lantern three times. Below, Hayato raises his spear and shouts, "Okabe!" A dozen men step away from the bandit ranks to stand beside him.
+
+Kumagai whirls, face purple with rage. "Traitors!" Fighting erupts in the hollow. You leap down from the ledge to join Hayato.
+
+Leaderless and divided, the other bandits break and flee into the woods. Only Kumagai remains, sword drawn, his back to the stream, backing toward the plank bridge on the trail home.
+
+"Ronin!" he roars. "Face me yourself!"
+* Meet him at the bridge -> duel
+
+# battle
+Torches splash across the ford. Bandits howl as they come, horses churning the water white. Oyuki's first arrow takes a rider from his saddle.
+
+The villagers wait behind the fence, spears trembling in their hands. In a few heartbeats, the first wave will hit.
+* {drill} Shout the order to brace spears -> battle_hold
+* {!drill} Shout for the villagers to stand fast -> battle_break
+
+# battle_hold
+"Brace!" you shout, and twenty spears come down as one, just as you taught them.
+
+The bandits' horses rear at the wall of points. Riders tumble into the river. A second charge breaks the same way. The farmers of Hinoura roar in astonishment at their own courage.
+
+Kumagai sees his attack crumbling. He wheels his horse toward the plank bridge upstream, hoping to flank you, and you run to meet him there alone.
+* Face Kumagai at the bridge -> duel
+
+# battle_break
+The villagers have never faced a charge. When the first horse crashes through the rotten fence, they scatter, dropping their tools. A thatched roof catches fire.
+
+Through the smoke, you see families fleeing toward the plank bridge and the hills beyond. Kumagai himself spurs after them, laughing.
+
+You could still give them time, but only by standing where you will surely be surrounded.
+* {oath} Stand alone on the bridge so they can escape -> stand_bridge
+* Lead the villagers up into the mountains -> neutral_flee
+
+# stand_bridge
+You reach the plank bridge first and turn to face the bandits. Behind you, the villagers stream across and up into the hills.
+
+"I swore an oath to this village," you say. "No one crosses."
+
+Bandits rush the narrow bridge two at a time, and two at a time you cut them down. The bridge is too narrow for numbers to matter. Finally the others hang back, afraid.
+
+Kumagai dismounts and walks forward, drawing a great curved sword. "Enough. I will do it myself."
+* Face Kumagai -> duel
+
+# neutral_flee
+You gather the villagers and lead them up the old mine path into the mountains. Behind you, Hinoura burns.
+
+No one dies that night, and that is no small thing. But the village is gone. In the weeks that follow, the magistrate claims the empty valley, and the people of Hinoura scatter to relatives and strangers in other districts.
+
+Before they part, old Sakuma thanks you. "You saved our lives," he says. "Our home could not be saved." You wonder, for years afterward, whether that is true.
+END neutral
+
+# duel
+Moonlight silvers the river. Kumagai Daizo faces you across the planks, heavy sword raised high over his shoulder, breathing hard.
+
+He is stronger than you. His reach is longer. But he is angry, and anger makes a man impatient.
+
+Your old teacher's voice comes back to you: the sword that moves first is not always the sword that wins.
+* Strike first, before he can set himself -> bad_duel
+* Hold your guard and wait for his attack -> after_duel
+
+# bad_duel
+You lunge. Kumagai was waiting for exactly that. His heavy blade sweeps down and smashes your sword aside, and the follow-through strikes you across the chest.
+
+You fall to the planks. The river roars beneath you, very loud and then very quiet.
+
+The last thing you hear is Taro, somewhere far away, calling your name. Hinoura does not survive the night, and neither do you.
+END bad
+
+# after_duel
+You do not move. Kumagai's patience snaps. He roars and brings the great sword down with all his strength.
+
+You step inside the blow, and your blade flashes once. Kumagai stumbles past you, his sword clattering onto the planks, and topples into the river.
+
+By dawn the bandits are gone. But as the sun rises, a column of soldiers marches up the road: Magistrate Inaba himself, on horseback.
+
+"This village sheltered an armed ronin and fought a bloody battle," he announces. "By my authority, the valley of Hinoura is forfeit."
+* {letter} Hold up the magistrate's letter for all to see -> good_justice
+* {ally} Let Hayato step forward and testify -> good_witness
+* {!letter} Draw your sword on the magistrate -> bad_rebel
+* Kneel and take all the blame upon yourself -> neutral_exile
+
+# good_justice
+You raise the letter high, Inaba's crest plain on the seal. "Your own hand, magistrate. Clear the valley. Leave no one to dispute the claim. Payment to follow."
+
+You read it aloud before his soldiers. Their captain, an older man with a hard face, takes the letter and studies the seal. Then he turns to Inaba. "My lord, I think the provincial governor will want to see this."
+
+Within a month, Inaba is stripped of office. The silver of Hinoura is granted to the village itself. Sakuma offers you a house by the river, and Taro still follows you everywhere with his stick.
+
+For the first time in two years, you have a home.
+END good
+
+# good_witness
+Hayato limps forward with a dozen Okabe men behind him and kneels before the soldiers.
+
+"I rode with Kumagai," he says. "And I heard him say the magistrate paid him to empty this valley. Every man here heard it. We will swear it before the governor."
+
+The soldiers look at one another, then at Inaba, who has gone very pale. Their captain says quietly, "My lord, perhaps we should all ride to the governor together."
+
+Inaba falls from favor before winter. Hayato and his men stay to work the mine for the village, and you stay too. Old comrades, at last on the same side again.
+END good
+
+# bad_rebel
+Rage takes you. You draw and advance on the magistrate. "You hired murderers to kill farmers for silver!"
+
+But you have no proof, and drawing steel on a magistrate before his own soldiers is rebellion. Spears ring you in. You fight, but you are exhausted from the night.
+
+You are taken in chains to Tsurugawa. The villagers are judged accomplices to an outlaw, and the valley is forfeit after all. Inaba's mine opens the following spring.
+END bad
+
+# neutral_exile
+You kneel in the road and set down your swords. "The villagers only defended their homes. I alone am responsible for the fighting. Punish me, and leave them be."
+
+Inaba hesitates. Too many witnesses are watching, and a crowd of farmers is gathering behind you. At last he waves a hand. "Banishment, then. Leave this province and never return."
+
+You walk away at noon. Hinoura stands, for now. Behind you, Taro runs to the edge of the village and waves his stick until you are out of sight. You do not know how long Inaba's patience will last.
+END neutral

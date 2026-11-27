@@ -1,0 +1,369 @@
+TITLE: The Hadal Light
+BLURB: A sub is lost in an ocean trench, and something down there is glowing back.
+START: start
+
+// Flags: logs (read Priya's research on the light language), teo (pilot Teo is on your side),
+// cutter (took the plasma cutter), lamp (took the lumen array), drill (the station drill is shut down)
+
+# start
+The alarm drags you out of your bunk at 0300. Red light floods the cabin. You are Wren Castellano, systems engineer aboard Meridian Station, a cluster of steel spheres bolted to the floor of the Kerrigan Trench, eight thousand four hundred meters down.
+
+The intercom crackles. "All hands. Pressure fluctuation, ring C. Stand by." It is Dr. Halvard Lind, the station chief, and he sounds tired.
+
+Then you hear it. Three slow knocks against the hull, from outside, where nothing should be able to knock.
+
+Six hours ago the biologist Priya Saran took the submersible Kestrel down into the deepest part of the trench. She has not answered a call since.
+* Go to the control room -> control
+* Go to Priya's lab first -> lab
+
+# lab
+Priya's lab is dark except for the tanks. Inside them, sample cultures from the trench floor glow a soft blue-green, pulsing in slow waves like breathing.
+
+Her terminal is still logged in, a coffee mug cold beside the keyboard. Taped to the screen is a sticky note in her handwriting: "It's not random. Tell Lind. AGAIN."
+
+The knocking comes again, fainter now, and the tanks flicker in time with it.
+* Read Priya's research logs -> logs_read
+* Look closely at the glowing tanks -> tank
+* Head to the control room -> control
+
+# logs_read
+You scroll through weeks of notes. Priya has been recording the light patterns of the trench colony, a vast organism spread beneath the seafloor like roots under a forest.
+
+The pulses are not random. They repeat, combine, and answer each other. She has mapped forty patterns so far: one that means "here," one that means "danger," one that seems to mean "stop." She calls it a language.
+
+The last entry is from yesterday. "Sent full report to Lind. The drill noise is hurting it, I am sure of it. He says the sponsors at Halcyon Deepworks won't pause for a glow-in-the-dark fungus. I am going down to prove it."
+
+You copy the pattern chart to your wrist pad.
+~set logs
+* Look closely at the glowing tanks -> tank
+* Head to the control room -> control
+
+# tank
+You lean close to the nearest tank. The culture inside is no bigger than your fist, a tangle of pale threads lit from within.
+
+You tap the glass once. The threads go dark. Then they light up again, all at once, three bright flashes, exactly like the three knocks on the hull.
+
+Something about it makes the hair on your arms stand up. It feels less like a reflex and more like a reply.
+* {!logs} Read Priya's research logs -> logs_read
+* Head to the control room -> control
+
+# control
+The control room hums with screens. Lind stands at the main console, gray stubble, coffee in hand. Teo Marchetti, the station's sub pilot, sits hunched at the sonar desk, his jaw tight.
+
+"Ring C is holding," Lind says. "The drill keeps running. Halcyon wants the core samples by Friday, and that means we do not stop."
+
+"And Priya?" Teo says.
+
+"We'll find her when the sonar finds her." Lind does not look up. Beneath your feet you feel the steady grind of the drill, biting into the trench floor half a kilometer away.
+* Check the sonar with Teo -> sonar
+* Argue with Lind about the drill -> argue
+* Ask Teo about a rescue dive -> teo_talk
+* Slip off to the workshop -> workshop
+
+# sonar
+Teo turns the screen toward you. "Kestrel's transponder. Faint, but it's there. Nine thousand one hundred meters."
+
+Around the tiny blip is a shape. It is enormous, far larger than the station, and it is moving, slowly folding around the sub like a hand closing over a moth.
+
+"That's not rock," Teo says quietly. "Rock doesn't do that." Every few seconds the sonar picks up a burst of noise from the drill, and every time it does, the shape shudders.
+* Argue with Lind about the drill -> argue
+* Ask Teo about a rescue dive -> teo_talk
+* Look at the other stations in the room -> control
+
+# argue
+"Shut the drill down," you tell Lind. "Whatever is down there is reacting to it. Priya is in the middle of it."
+
+Lind sets down his mug. "Wren, I have a contract, a crew to pay, and a sponsor who can pull this station's funding with one email. I am not stopping a forty-million-credit operation because of a hunch and some knocking."
+
+He turns back to his screen. Teo watches the two of you without a word.
+* {logs} Tell him you have read Priya's report -> confront
+* {!logs} Back down for now -> backdown
+
+# backdown
+You bite back your answer. Without proof, you are just an engineer with a bad feeling.
+
+Lind nods as if the matter is closed. "Get some rest, Wren. Morning shift comes early."
+
+You never make it to the door. The deck lurches under you, hard enough to throw you against the bulkhead. Every alarm on the station goes off at once.
+* Grab a handhold and get your bearings -> tremor
+
+# confront
+"Priya sent you a full report," you say, loud enough for the whole room. "Forty mapped light patterns. Proof that the colony communicates, and that the drill is hurting it. You buried it."
+
+Teo stands up slowly. "Is that true, Halvard?"
+
+Lind's face goes very still. "It's complicated."
+
+"She went down there to prove it to you," Teo says. He moves to stand beside you. "And you let her go alone."
+
+Lind opens his mouth to answer, and the deck heaves under all three of you. Alarms scream from every panel.
+~set teo
+* Grab a handhold and get your bearings -> tremor
+
+# teo_talk
+Teo keeps his voice low. "The Petrel is fueled and ready. I could have her in the water in ten minutes. But Lind grounded her. If I take her out without orders, I lose my license, maybe more."
+
+He rubs his face. "Give me a reason, Wren. A real one. Not just that you're scared. I'm scared too."
+* {logs} Show him Priya's research -> teo_join
+* {!logs} Tell him you'll find something -> workshop
+* Return to the console -> control
+
+# teo_join
+You hold out your wrist pad. Teo reads in silence, scrolling through Priya's pattern charts, her notes on the drill, Lind's dismissive replies.
+
+When he looks up, his eyes are hard. "She was right, and he knew it." He pockets his access card. "All right. I'll fly. Get whatever gear you need and meet me in the hangar."
+
+It feels good, for the first time tonight, not to be alone in this.
+~set teo
+* Go to the workshop for gear -> workshop
+
+# workshop
+The workshop is a cramped sphere lined with tool racks. Two pieces of gear catch your eye.
+
+The first is a heavy plasma cutter, built for slicing through cables and steel in emergencies. The second is Priya's own project, a "lumen array," a flat panel of programmable lights she built to play patterns back to the colony.
+
+The Petrel's equipment rack only has room for one more item. As you reach for the shelf, the floor trembles under your boots.
+* Take the plasma cutter -> take_cutter
+* Take the lumen array -> take_lamp
+
+# take_cutter
+You heft the plasma cutter onto your shoulder. It is ugly and heavy, but if anything down there grabs hold of you, this will make it let go.
+
+You turn toward the hatch. Before you can reach it, the whole sphere lurches sideways. Tools rain from the racks. Somewhere far away, metal groans.
+~set cutter
+* Grab a handhold and get your bearings -> tremor
+
+# take_lamp
+You lift the lumen array carefully. It is lighter than it looks, wired to a small controller loaded with Priya's patterns. She meant to talk to the thing in the trench. Maybe you can finish what she started.
+
+You tuck it under your arm. Then the floor tilts, hard, and you go down on one knee as every alarm on the station wails.
+~set lamp
+* Grab a handhold and get your bearings -> tremor
+
+# tremor
+The tremor rolls on for long seconds, then fades. In its wake, the intercom spits static, then a voice. It is Lind, and he is gasping.
+
+"Ring C, drill control room. Seal's gone. Water coming in. I'm pinned, I can't..." The voice cuts off.
+
+Pressure at this depth is nearly a thousand times what it is at the surface. A leak in ring C will not drip. It will cut like a blade. The drill is still grinding, louder now, as if nothing has happened.
+* Run to ring C to help Lind -> ring_c
+* Try to kill the drill from the main console -> drill_override
+* Go straight to the hangar -> hangar
+
+# ring_c
+The corridor to ring C is ankle-deep in icy water. A jet of spray hisses from a cracked seam overhead, fine as a needle and hard enough to scar steel.
+
+Lind lies half under a collapsed conduit, his leg trapped, water rising past his chest. "Wren," he coughs. "I'm sorry. About Priya. About all of it."
+
+The water is climbing fast. You have a minute, maybe less.
+* {cutter} Slice through the conduit with the plasma cutter -> lind_saved
+* {teo} Heave on the conduit together with Teo -> lind_saved
+* {!teo} Heave on the conduit by yourself -> bad_flood
+* Back out and seal the hatch behind you -> seal
+
+# lind_saved
+The conduit gives with a shriek of metal. You haul Lind out by his collar and drag him back through the hatch, slamming it shut behind you.
+
+He sits in a puddle in the corridor, shaking. "The drill is what cracked the seal," he says. "It's tearing the trench apart, and the colony with it. Priya told me. I didn't want to hear it."
+
+He reaches up with a trembling hand and taps a code into the wall panel. "Shutdown authorization. Go. Turn it off."
+* Shut down the drill -> drill_off
+
+# seal
+You cannot reach him in time. You back out, dogging the hatch shut while the water roars on the other side. It is the hardest thing you have ever done.
+
+A minute later the intercom crackles. "Escape trunk," Lind wheezes. "Got out. No thanks to you." He is alive, and furious.
+
+But the drill controls are under water now. The drill runs on, unattended, grinding deeper into the trench.
+* Go to the hangar -> hangar
+
+# drill_override
+You throw yourself into Lind's chair at the main console. The drill status glows red: RUNNING. SHUTDOWN REQUIRES CHIEF AUTHORIZATION.
+
+You try every override you know. Locked, locked, locked. Halcyon built this system so no one could stop it but Lind.
+
+There is a maintenance backdoor, you remember. Teo helped install it, and only he knows the code. If he is with you, he can open it. If not, you are wasting precious seconds.
+* {teo} Let Teo enter the backdoor code -> drill_off
+* {!teo} Give up and run to ring C -> ring_c
+* {!teo} Give up and head for the hangar -> hangar
+
+# drill_off
+The grinding stops.
+
+For the first time since you arrived on Meridian, the station is silent. No drill. No knocking. Just the soft tick of cooling metal and your own breathing.
+
+Through the viewport, far below, the trench floor begins to glow. Waves of blue-green light ripple outward across the dark, slow and calm, like a held breath finally let go. Pumps whine back to life in ring C, and on the console, Lind's status light blinks green: he is out, and alive.
+~set drill
+* Go to the hangar -> hangar
+
+# hangar
+The Petrel hangs in its cradle above the moon pool, a stubby yellow submersible with two seats and a bubble of thick acrylic for a nose.
+
+The station shudders again, gently this time. Below, the black water of the moon pool waits.
+
+Priya has been down there for nearly seven hours. Kestrel carries eight hours of air.
+* {teo} Strap in beside Teo -> descent
+* {!teo} Pilot the Petrel yourself -> descent
+
+# descent
+The Petrel drops through the moon pool and sinks into darkness. Eight thousand five hundred meters. Eight thousand eight hundred. Nine thousand. The hull pops and creaks around you.
+
+Then the trench walls begin to glow. Threads of light, thousands of them, weaving through the rock like veins. At the bottom, cradled in a vast luminous web, is the Kestrel.
+
+The radio hisses. "Petrel? Is that you?" Priya's voice, thin and tired. "I'm all right. I think. It caught me when the drill started. It hasn't let go, but it hasn't hurt me either."
+* Scan the colony before you move -> scan_colony
+* Move in toward the Kestrel -> approach
+
+# scan_colony
+You run the Petrel's sensors across the web. The readings make no sense at first, then too much sense. It is a single living thing, kilometers across, threaded through the whole trench.
+
+Its light moves in patterns that ripple from one side to the other, like a thought crossing a mind.
+
+Near the drill site, far off to your left, the threads are torn and ragged. Their glow there is a harsh, broken flicker, different from everywhere else. It looks, you think, like a wound.
+* Move in toward the Kestrel -> approach
+
+# approach
+You ease the Petrel forward. As you close in, the glowing web brightens. Tendrils as thick as your arm drift up from the floor, curling around the Petrel's skids. Not grabbing. Holding. Waiting.
+
+A pulse of light runs through the whole colony, sharp and bright, and then repeats. It is asking something.
+
+The Kestrel sits just ahead, wrapped in light, its little window glowing with Priya's cabin lamp.
+* {lamp} Answer with the lumen array -> signal
+* {logs} Blink Priya's patterns with the floodlights -> neutral_lights
+* {cutter} Cut the tendrils away with the plasma cutter -> cut_free
+* Haul the Kestrel loose with the manipulator arm -> bad_crush
+* Hold position and watch -> wait
+
+# wait
+You hold the Petrel still and watch. The pulse repeats, patient. Over the radio, Priya speaks quickly.
+
+"Listen. That long-short-long is a question. It's asking whether we are danger. Two slow pulses is 'no danger.' A steady glow is 'here.' I've been flashing my cabin light all night, but it's too weak to answer properly."
+
+You memorize each pattern as she says it. You think you might actually understand.
+~set logs
+* {lamp} Answer with the lumen array -> signal
+* {!lamp} Answer with the Petrel's floodlights -> neutral_lights
+* {cutter} Cut the tendrils away with the plasma cutter -> cut_free
+
+# signal
+You mount the lumen array against the acrylic dome and power it up. The panel blooms with light, hundreds of tiny points ready to shape whatever pattern you choose.
+
+The colony goes still. Every thread in the trench dims, as if the whole thing is leaning in to listen.
+
+Your hand hovers over the controller.
+* {logs} Speak in Priya's patterns -> talk
+* {!logs} Improvise something friendly -> bad_garble
+
+# talk
+Two slow pulses: no danger. A steady glow: here. Then the pattern Priya marked with a question mark in her notes, the one she thought might mean "together."
+
+The colony answers. Light ripples across the trench in waves, faster and brighter, so beautiful that for a moment you forget to breathe. Priya is laughing over the radio, half crying.
+
+A pattern repeats, again and again. Priya translates in a whisper. "It's asking about the noise. The thing that hurts."
+* {drill} Show it the noise has stopped and ask for Priya -> good_contact
+* {!drill} Ask it to let Priya go -> talk_drill
+
+# talk_drill
+The colony answers your request with a single pattern, slow and insistent, flashing from the direction of the drill site. Through the water you can still feel the drill's grinding thud.
+
+"Stop," Priya whispers. "That's the word for stop. It'll let me go, Wren. But it wants the noise to stop first. I don't blame it."
+
+The tendrils around the Kestrel tighten, just slightly. It is not a threat. It is a bargain.
+* Radio the station to shut down the drill -> radio_drill
+* {cutter} Cut her free while it is listening -> cut_free
+
+# radio_drill
+You key the long-range radio. Lind answers from the control room, soaked and furious. "You took the Petrel? Without authorization?"
+
+"The colony is holding Priya until the drill stops," you say. "Shut it down, Halvard. Please."
+
+A long pause. "Do you know what Halcyon will do to me if I stop that drill?"
+* {teo} Let Teo talk to him -> good_promise
+* {!teo} Plead with Lind yourself -> neutral_plea
+
+# good_contact
+You show it the silence. Two slow pulses, then the pattern for stop, then a steady glow. It is done. It is quiet now.
+
+The colony brightens, and the tendrils around the Kestrel loosen one by one, lifting the little sub gently upward like a hand releasing a bird. Priya's engines kick on.
+
+Both subs rise together through a trench full of light. Back on Meridian, Lind meets you at the moon pool with blankets and an apology. A week later, Priya's report goes out to every university on Earth, with a new first line: "First contact was made by a systems engineer with a borrowed lamp."
+
+Halcyon never drills the Kerrigan Trench again. Some nights, the colony still knocks three times on the hull, just to say hello.
+END good
+
+# good_promise
+Teo leans over and takes the microphone. "Halvard. Remember the oath we took when we signed on? Crew first. Always. Priya is crew."
+
+Silence. Then, faintly, a sigh. "Shutting it down."
+
+Far off, the grinding stops. The colony flares with light so bright you shield your eyes, and the tendrils slip away from the Kestrel. You flash the pattern for together, one last time, and the trench answers.
+
+Priya climbs out onto the moon pool deck an hour later, grinning. Lind loses his job. He does not seem to mind as much as you would expect. The station is renamed, and it studies the colony now, instead of digging through it.
+END good
+
+# neutral_plea
+"Crew first, Halvard," you say. "You always told us that."
+
+The line hisses. "I'm sorry, Wren." The drill grinds on.
+
+But the colony is watching you, not the station. After a long moment, it seems to decide something. The tendrils around the Kestrel go slack. Priya drifts free, and you bring her home.
+
+Three weeks later, the drill strikes something that screams with light, and the trench floor collapses. Meridian is evacuated in a day. Priya's report is published, and nobody listens. You still wonder what the colony would have said if you had been given more time.
+END neutral
+
+# cut_free
+You fire up the plasma cutter on the manipulator arm and slice through the nearest tendril. It parts in a burst of light.
+
+The colony convulses. Every thread in the trench flares white, then red, then black. The Kestrel lurches free, its engines coughing to life, but the walls of the trench are shaking. Rocks the size of houses tumble from above.
+
+"Go!" Priya shouts. "Go, go, go!"
+* {teo} Hold on while Teo flies -> neutral_escape
+* {!teo} Try to fly and tow at once -> bad_cut
+
+# neutral_escape
+Teo flies like a man possessed, weaving the Petrel through falling rock with the Kestrel tethered behind. You burst out of the trench with seconds to spare.
+
+Priya is alive, and so are you. But behind you, the trench has gone dark. Here and there a few scattered threads still flicker, faint and alone.
+
+Meridian is abandoned within the month. Priya never speaks to Lind again. Sometimes, late at night, she plays back her recordings of the colony's light and says nothing at all. You saved her. You are just not sure what else you broke.
+END neutral
+
+# neutral_lights
+You flick the Petrel's floodlights on and off. Two slow pulses: no danger. Then a steady glow: here.
+
+The colony pauses. Slowly, cautiously, it loosens its grip on the Kestrel, just enough for Priya to back free. You try to say more, but the floodlights are crude, and every complex pattern comes out as noise. The colony's light dims, puzzled, then turns away.
+
+You bring Priya home. The drill keeps running for another month, until Halcyon decides the trench is too unstable to be worth the trouble. The colony never knocks on the hull again. You will always wonder what it was trying to tell you.
+END neutral
+
+# bad_garble
+You tap out a quick, cheerful sequence of flashes. It feels like waving hello.
+
+The whole trench goes dark. Then every thread flares at once, blinding white, the pattern Priya's notes would have told you means danger. Danger. Danger.
+
+The tendrils whip tight around both subs and drag them down into the glowing web. You are found three days later by a Halcyon recovery team, alive and half frozen, the Petrel's air nearly gone. Priya is not found at all. You never learn what you said.
+END bad
+
+# bad_crush
+You extend the manipulator arm, clamp onto the Kestrel's frame, and pull.
+
+The colony reacts instantly. Light floods the trench, harsh and red, and the tendrils snap tight around the Petrel. Metal shrieks. The arm tears off at the shoulder joint, and a crack spiders across the acrylic dome in front of your face.
+
+You make it back to Meridian with a ruined sub and a pounding heart. The Kestrel, and Priya, are drawn down into the deep, beyond the reach of any sonar. Some questions should be asked before they are forced.
+END bad
+
+# bad_flood
+You brace your feet and heave. The conduit shifts an inch, then settles back. You try again, and again, while the water climbs past Lind's chin, then past yours.
+
+The spray hits a power junction, and every light in ring C goes out. In the dark, the hatch behind you slams shut automatically, sealing the flood in.
+
+Teo and the rescue team cut through hours later. They find you both alive in a pocket of trapped air, barely. By then, Kestrel's air has run out, and the trench below has gone dark and silent.
+END bad
+
+# bad_cut
+You wrench the controls, trying to steer the Petrel and haul the Kestrel's tow line at the same time. You are an engineer, not a pilot, and the trench knows it.
+
+A falling slab clips the Petrel's thruster. The sub spins, the tow line snaps, and the Kestrel tumbles away into the dark. Alarms flash across your panel as the trench closes in.
+
+The Petrel's emergency float lifts you to the surface three days later. Nobody ever finds the Kestrel. And down in the Kerrigan Trench, nothing glows anymore.
+END bad

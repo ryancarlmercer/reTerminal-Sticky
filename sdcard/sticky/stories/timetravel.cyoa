@@ -1,0 +1,357 @@
+TITLE: The Skiff Out of Time
+BLURB: A broken time machine, a missing scientist, and a history you must not break.
+START: start
+
+// Flags: letter (read Calloway's notebook), coil (found the spare coil),
+//        ally (told Theo the truth), ripple (stole the regulator; history changed)
+
+# start
+Night shift at the Marsh Institute, 2047. You are Sasha Kade, junior technician, and you are alone in Lab Nine when every alarm in the building goes off at once.
+
+In the center of the room, the Skiff flickers back into existence: a brass-and-glass pod the size of a phone booth, smoking at the seams. Yesterday Dr. Ines Calloway climbed inside it for a ten-minute test hop. Now it is back, and it is empty.
+
+The console blinks a single line: RECALL COMPLETE. PILOT BEACON: ACTIVE. RETURN WINDOW CLOSING IN 90 SECONDS.
+
+Calloway's battered notebook lies open on the workbench.
+* Grab the notebook and skim it -> notebook
+* No time. Climb into the Skiff -> launch
+
+# notebook
+You flip pages fast. Equations, coffee rings, and then, in Calloway's cramped hand, a page headed IF THE COIL FAILS.
+
+There is a wiring diagram: a way to bypass the temporal coil using the Skiff's own lamp filaments. Beneath it she has written, and underlined twice: "Unstable. Follow EXACTLY. No shortcuts."
+
+On the last page: "Note to self. Do not touch anything in 1893. The whole Institute hangs on one young man and one medal."
+
+The countdown hits thirty seconds. You shove the notebook into your jacket.
+~set letter
+* Climb into the Skiff -> launch
+
+# launch
+The hatch seals behind you with a hiss. The cockpit smells of scorched wiring. Dials spin in every direction, and the beacon light pulses a weak, steady green: Calloway is out there, somewhere, somewhen.
+
+The Skiff begins to shake. The countdown reaches zero, and the lab outside the glass smears into streaks of light.
+
+There are two ways to fly this thing. The big brass lever overrides everything and lets you steer by hand. Or you can trust the autopilot to follow the beacon on its own.
+* Grab the manual lever -> manual
+* Trust the autopilot -> autopilot
+
+# manual
+You haul the lever back. The Skiff bucks like a startled horse, and the year counter spins down through the centuries: 2000, 1950, 1900.
+
+You aim straight for the beacon and slam the lever home. The Skiff drops out of the time stream with a bang that rattles your teeth. Something under the floor crackles and dies, and the cabin fills with the smell of burnt copper.
+
+Through the fogged glass you see gas lamps, bunting, and the white domes of a grand exhibition. The counter reads: OCTOBER 11, 1893.
+* Climb out -> fair
+
+# autopilot
+You take your hands off the controls. The autopilot chatters and clicks, hunting for the beacon, and the year counter spins wildly backward, far past where it should stop.
+
+Hundreds. Thousands. Millions.
+
+The Skiff lands with a wet thump. Outside the glass, enormous ferns drip in a hot green haze, and something very large calls out in the distance with a sound like a foghorn.
+
+The counter reads a number with too many zeros. The autopilot has followed an old echo of Calloway's trail, not the trail itself.
+* Step outside -> swamp
+
+# swamp
+The air is thick enough to drink. Dragonflies the size of your hand zip past, and the ground squelches under your boots. The Skiff ticks and smokes behind you while it cools down for another jump.
+
+Then you see them: boot prints in the mud. Modern treads, pressed deep. Calloway was here before you, on some earlier hop. They lead toward a rise of dry ground a short way off.
+
+Far away, the ground trembles in a slow, steady rhythm.
+* Follow the boot prints -> camp
+* Stay close to the Skiff -> stampede
+
+# camp
+The prints end at a little camp on the rise: a scorched patch where a stove sat, a foil wrapper, and a dented metal case wedged between two rocks.
+
+Inside the case, packed in foam, is a spare temporal coil. A paper tag hangs from it in Calloway's handwriting: "Emergency only. If you are reading this, I probably needed it."
+
+You tuck the coil under your arm. The trembling in the ground is no longer far away. Through the ferns, a herd of huge duckbilled dinosaurs is coming, and they are not slowing down.
+~set coil
+* Run back to the Skiff -> stampede
+
+# stampede
+The herd crashes out of the ferns, dozens of them, each as big as a bus, honking in panic. Something behind them is driving them on, something you would really rather not meet.
+
+The Skiff's ready light blinks green. The jump coil has cooled just enough. Mud sprays as the first animals thunder past, close enough to touch.
+* Dive into the Skiff and hit RETURN TO BEACON -> fair_jump
+* Sprint for the shelter of the ferns -> ferns
+
+# ferns
+You throw yourself into the ferns as the herd pounds by. The ground shakes, then slowly goes still. When you lift your head, the Skiff is still standing, splattered with mud but upright.
+
+Off to your left, deeper in the swamp, an odd blue glow pulses between the trees. It looks almost like the Skiff's own light. Another traveler? Another echo?
+* Get back to the Skiff while you can -> fair_jump
+* Investigate the blue glow -> bad_swamp
+
+# bad_swamp
+The glow is farther than it looks. You wade on, mud to your knees, and the light keeps drifting away like a reflection on water.
+
+By the time you understand it was only marsh gas catching the sunset, you have lost your way completely. Every direction is ferns and steam. You hear, faintly, the whine of the Skiff's recall circuit as it gives up waiting and jumps home without you.
+
+Sixty-six million years later, a paleontologist will find a single, impossible boot print in a slab of rock, and spend the rest of her career arguing about it.
+END bad
+
+# fair_jump
+You slam the RETURN TO BEACON button. The swamp folds away into light, and the counter races forward until it shudders to a stop.
+
+The landing is rough. Something under the floor crackles and dies, and the cabin fills with the smell of burnt copper. The Skiff will not be going anywhere without repairs.
+
+Through the fogged glass you see gas lamps, bunting, and the white domes of a grand exhibition. The counter reads: OCTOBER 11, 1893.
+* Climb out -> fair
+
+# fair
+You are in a dark alley behind a pavilion. Banners overhead announce the PORT HALDEN ELECTRICAL EXPOSITION. Beyond the alley, a midway glows with thousands of new electric bulbs, and crowds in bowler hats and long skirts stroll past, eating roasted nuts.
+
+"Good heavens," says a voice behind you.
+
+A lanky young man of about nineteen stands there with an oil can, staring at the smoking Skiff. His sleeves are rolled up and his fingers are black with grease.
+
+"Is that a dynamo? What sort of dynamo is that?"
+* Talk to the young man -> theo
+* Mumble an excuse and slip into the crowd -> crowd
+
+# crowd
+You duck past him and lose yourself on the midway. Barkers shout about moving pictures and electric belts. Everyone stares at your clothes, but the fair is so strange already that no one stops you.
+
+A poster on a lamppost catches your eye: TOMORROW AT NOON, THEO MARSH DEMONSTRATES HIS HARMONIC DYNAMO, FOR THE GRAND MEDAL OF SCIENCE.
+
+Marsh. As in the Marsh Institute. Your stomach drops. Nearby, two guards grumble about "that peculiar woman in trousers" who has been loitering in the Hall of Electricity all evening.
+* Head for the Hall of Electricity -> hall
+* Go back and find the young man -> theo
+
+# theo
+"I'm Theo," he says, wiping his hand on his trousers before offering it. "Theo Marsh. That's my dynamo in the Hall, if you've heard of it. Well, you haven't. Nobody has yet."
+
+He circles the Skiff, peering at the gauges. "These aren't any units I know. Where on earth did you come from?"
+
+His eyes are bright and honest. This is the man whose name is carved over the door of your lab, more than a century from now. You could tell him. Or you could protect him from knowing.
+* Tell him the truth -> truth
+* Make up a cover story -> fib
+
+# truth
+You tell him everything: 2047, the Skiff, the missing doctor, the Institute that bears his name.
+
+He is silent so long you think he is about to call the police. Then he laughs, a startled, delighted laugh. "I knew it. I knew the future would be wonderful." He grips your arm. "Whatever you need, I'll help."
+
+He frowns, remembering. "There's a woman in the Hall. Burned hands, strange clothes. She's been asking me a great many questions about my regulator crystal. I thought she was a rival."
+~set ally
+* Go to the Hall with Theo -> hall
+
+# fib
+You tell him you are an acrobat with a traveling show, and this is a stage prop.
+
+"Oh," says Theo politely. He clearly does not believe a word of it, and his friendly smile cools a few degrees. "Well. Good luck with your act."
+
+As he turns away, he adds, "If you're with that woman in the Hall, the one asking about my regulator, tell her the answer's still no." He walks off into the crowd, shoulders stiff.
+* Go to the Hall of Electricity -> hall
+
+# hall
+The Hall of Electricity is closed for the night, but a side door is propped open with a brick. Inside, great dynamos crouch in the dark like sleeping beasts, their copper windings gleaming in the light from the windows.
+
+At the far end, a small lantern glows beside a machine draped with a banner: MARSH HARMONIC DYNAMO. A figure kneels beside it, working at a brass housing with a screwdriver.
+
+She looks up. Gray-streaked hair, a lab coat torn at the hem, both hands wrapped in bandages. Dr. Ines Calloway.
+* Go to her -> calloway
+
+# calloway
+"Sasha?" She stares at you, then sags with relief. "The recall worked. Thank goodness. And I'm sorry, but we're in serious trouble."
+
+She explains in a rush. The Skiff's temporal coil burned out when she landed here. The only thing in 1893 that can stand in for it is the regulator crystal inside Theo's dynamo.
+
+"If I take it, his demonstration fails tomorrow. He never wins the medal, never gets his funding, and the Marsh Institute is never built." She looks at the screwdriver in her bandaged hand. "And neither is the Skiff. I know. But I can't see another way home."
+* {coil} Hand her the spare coil from the swamp -> give_coil
+* {ally} Ask Theo to build a second regulator -> ask_theo
+* {letter} Try the bypass diagram from her notebook -> rewire
+* Help her take the regulator -> steal
+* Refuse. History matters more than going home -> neutral_1893
+
+# give_coil
+You hold out the dented coil. Calloway reads her own tag on it and laughs until she has to wipe her eyes. "I left that for myself on a test hop last spring. I completely forgot."
+
+The two of you slip back to the alley, and she fits the coil into the Skiff with practiced bandaged fingers. The cabin hums back to life, warm and steady.
+
+Theo's dynamo stands untouched in the Hall. Tomorrow at noon, he will have his chance. You squeeze into the Skiff beside Calloway, and she sets the dial for home.
+* Launch -> jump_home
+
+# ask_theo
+Theo listens with his chin in his hand. "A second regulator? I have spare crystals in my workshop. The cutting is the hard part." He rolls up his sleeves even higher. "I've never had a better reason to stay up all night."
+
+You hold the lamp while he grinds and polishes. Calloway, despite her bandages, calls out measurements. By dawn there is a second crystal, as clear as water.
+
+"Keep the original for your demonstration," Calloway tells him. "You're going to need it." Theo grins, exhausted and proud, and waves you both off from the alley.
+~clear ripple
+* Launch -> jump_home
+
+# rewire
+You open the notebook to the page headed IF THE COIL FAILS. Calloway peers at it and groans. "My own diagram. I wrote that six months ago."
+
+You pull the lamp filaments and start rerouting. It is slow, fiddly work, and the diagram demands that every wire be doubled and every joint wrapped three times. Halfway through, you notice you could save an hour by skipping the doubling.
+
+Dawn is coming. Guards will open the Hall soon.
+* Follow the diagram exactly -> jump_home
+* Take the shortcut to save time -> bad_scatter
+
+# bad_scatter
+You twist the single wires together and flip the switch. For one glorious second the Skiff hums.
+
+Then the bypass overloads. The cabin fills with blue light, and you feel yourself stretch, thin as a soap bubble, smeared across a dozen moments at once: the swamp, the fair, your lab, places you have never seen.
+
+Calloway's voice echoes from very far away: "No shortcuts, Sasha!"
+
+People at the Port Halden Exposition will talk for years about the ghost girl who flickers in the Hall of Electricity on autumn nights. She always seems to be looking for a wire.
+END bad
+
+# steal
+You hold the lantern while Calloway unscrews the brass housing. The regulator crystal slides free, faintly glowing. Every bulb in the Hall dims for a heartbeat, then brightens again.
+
+You run back to the alley. The crystal fits the Skiff's coil socket, almost as if it had been made for it. The engine coughs and catches.
+
+As you seal the hatch, you glimpse Theo at the end of the alley, staring at you. He doesn't shout. He just looks at the Hall, and at you, and his face goes very still.
+~set ripple
+* Launch -> jump_home
+
+# neutral_1893
+"No," you say. "We don't get to trade his life for our ride home."
+
+Calloway looks at you for a long time, then sets down the screwdriver. "You're right. I hate that you're right."
+
+At noon the next day, you watch from the crowd as Theo Marsh wins the Grand Medal. Within a year, he hires two mysterious assistants with peculiar ideas about physics. Calloway becomes a legend of nineteenth-century science under a borrowed name, and you build a quiet life in an age of gaslight.
+
+You never go home. But the Institute gets built, right on schedule.
+END neutral
+
+# jump_home
+The Skiff screams into the time stream. The counter races forward, past 1900, past 2000, past 2047, and keeps going. Calloway wrestles the lever. "The calibration's off! We're overshooting!"
+
+With a lurch and a bang, the Skiff stops. The counter reads 2190.
+
+The hatch hisses open onto bright morning air.
+* {!ripple} Step outside -> spire
+* {ripple} Step outside -> ripple_city
+
+# spire
+You are standing in a rooftop garden on a tower of green glass. Bridges lined with trees arc between skyscrapers, and quiet aircraft drift between them like jellyfish.
+
+Across the plaza, a domed building bears a familiar name in letters of light: MARSH MUSEUM OF CHRONAL STUDIES, FOUNDED 1901.
+
+"He won," Calloway breathes. "Theo won his medal. We didn't break anything."
+
+A tall woman in a silver coat is already striding toward you, holding a glowing tablet. "Unscheduled chronal arrival," she says. "Please don't touch anything."
+* Talk to her -> curator
+* Slip away into the museum -> museum
+
+# museum
+While Calloway distracts the woman, you slip into the museum. The halls are full of history you know and history you don't: Theo's dynamo behind glass, early Skiff blueprints, and a display of shining devices labeled CHRONAL STABILIZERS, 2150.
+
+One of them would fix your overshoot problem instantly. The case isn't even locked. It just has a sign: PLEASE DO NOT REMOVE.
+* Pocket a stabilizer -> bad_frozen
+* Leave it, and go find the woman in silver -> curator
+
+# bad_frozen
+Your fingers close around the stabilizer. Instantly the air around you turns solid and golden, like amber, and you freeze mid-step.
+
+It is a stasis field, the museum's security system, and in 2190 nobody is in a hurry to switch it off. Taking objects out of their proper time is the most serious crime there is.
+
+Calloway pleads for days. Eventually you are released, but your sentence is served in the only place they trust you: behind glass, as a living exhibit labeled TIME TOURIST, 2047. Schoolchildren wave at you. You learn to wave back.
+END bad
+
+# curator
+"Curator Wren," says the woman in silver. "We get one or two of you a decade. Usually Skiff pilots, usually lost." She scans your machine and winces. "Your calibration is a mess. I can fix it, though."
+
+She looks at you both with something like fondness. "You're from the founding era. Before the first Marsh Institute pilot ever came home. You have no idea how famous you are."
+* Ask what became of Theo Marsh -> theo_fate
+* Ask her to fix the Skiff -> calibrate
+
+# theo_fate
+Wren brings up a portrait on her tablet: Theo as an old man, white-haired, laughing, a medal on his chest.
+
+"He founded the Institute in 1901 and ran it for fifty years. Brilliant. Generous. A little odd." She hesitates. "He said he'd met people from the future when he was young. Everyone assumed he was joking."
+
+She scrolls further and blinks. "Oh. There's a note in the archive. A sealed letter, left in his will, addressed to 'the girl from the sky machine.'"
+* {ally} Ask to read the letter -> letter_read
+* {!ally} Ask Wren to fix the Skiff -> calibrate
+
+# letter_read
+The paper is yellow and soft with age. The handwriting is shaky but clear.
+
+"Dear Sasha. If this reaches you, then my wildest guess was right, and you came looking. You told me the truth when you didn't have to. It gave me the courage to build everything that came after. Every time I doubted myself, I remembered that the future was real, because I had shaken its hand.
+
+Thank you. Go home. Build something wonderful. Your friend always, Theo."
+
+Calloway pretends she has something in her eye.
+* Fold the letter carefully and go home -> good_friends
+
+# calibrate
+Wren works on the Skiff for an hour, humming and swapping parts you don't recognize. When she closes the panel, the engine purrs like a contented cat.
+
+"Set for 2047, Lab Nine, ten seconds after you left," she says. "Or..." She gestures at the gardens and the gliding aircraft. "You could stay. We'd find a place for people who've seen what you've seen."
+
+Calloway is already climbing in. She looks back at you, waiting.
+* Go home -> good_home
+* Stay in 2190 -> neutral_future
+
+# good_home
+The Skiff lands in Lab Nine with a soft, polite thump. The alarms are still ringing. Ten seconds have passed.
+
+Calloway climbs out, stretches, and starts laughing. "Write it all down," she says. "Every detail. And then we never, ever tell the board about the dinosaurs."
+
+Above the lab door, the brass letters still read MARSH INSTITUTE. History held. You helped it hold.
+
+The next morning, Calloway puts in a request to promote you from junior technician to co-pilot.
+END good
+
+# good_friends
+The Skiff lands in Lab Nine ten seconds after you left. The alarms are still ringing. Calloway shuts them off with one smack of her palm.
+
+You walk out into the main hall and stop under the portrait of the Institute's founder, the one you have passed every day for two years without really looking. A young man with greasy sleeves and bright, honest eyes.
+
+You take out the letter and read it again. Then you go back to Lab Nine, where the Skiff is waiting, and you start to build something wonderful.
+END good
+
+# neutral_future
+"I'll stay," you hear yourself say.
+
+Calloway hugs you hard, then climbs into the Skiff alone. With a ripple of light, she is gone, back to 2047 and a story no one there will quite believe.
+
+Wren finds you an apartment overlooking the sky bridges and a job in the museum archives, sorting the records of an age you lived in for one wild night. It is a good life, strange and bright. Sometimes, though, you stand by the Skiff blueprints and wonder what your own century did next.
+END neutral
+
+# ripple_city
+You step out into gray drizzle. A low, grim city sprawls under smoky skies. There are no glass towers, no garden bridges. Coal smoke hangs in the air.
+
+A cracked plaque on a nearby wall reads: SITE OF THE FAILED PORT HALDEN EXPOSITION, 1893.
+
+Calloway is staring at her own hands. They are fading, the bandages showing the wall behind them. So are yours. "No Institute," she whispers. "No Skiff. No us. The future is unwriting us, Sasha."
+
+The Skiff's engine is still warm. The stolen crystal glows faintly in its socket. One more jump, maybe.
+* Jump back to 1893 and return the crystal -> undo
+* Accept it. There is no fixing this -> bad_erased
+
+# bad_erased
+You sit down on the wet curb beside Calloway. Neither of you speaks. The rain falls straight through your fingers now.
+
+In a world without the Marsh Institute, there was never a Lab Nine, never a Skiff, never a night shift where a junior technician heard the alarms go off. Theo Marsh, you will never know, became a bitter clockmaker who never built anything again.
+
+The last thing you feel is the warmth of the Skiff's engine fading beside you. Then there is no Skiff, no rain, and no you.
+END bad
+
+# undo
+You punch in the date, the night of October 11, 1893, and pray. The Skiff lands in the alley behind the Hall with a bang, minutes after you left. You can see your hands clearly again, for now.
+
+You sprint inside with the crystal. Theo is kneeling beside his gutted dynamo, staring at the empty socket. He looks up as you skid to a stop.
+
+"You," he says quietly. "Why?"
+* {ally} Remind him you told him the truth once, and ask for help -> ask_theo
+* {!ally} Finally tell him the truth -> truth_late
+
+# truth_late
+You put the crystal in his hand, and then you tell him everything: the future, the Skiff, the Institute, and the gray city that waits if he loses tomorrow.
+
+He listens without interrupting. When you finish, he turns the crystal over in his fingers. "You came back," he says at last. "You didn't have to. A thief wouldn't have come back."
+
+He sets the crystal back into his dynamo and wipes his hands. "I have spare crystals in my workshop. If you'll hold the lamp, I'll make you one of your own."
+~set ally
+* Help him cut a new crystal -> ask_theo

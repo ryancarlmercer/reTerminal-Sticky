@@ -1,0 +1,340 @@
+TITLE: The Heron of Prague
+BLURB: A scientist wants out. A traitor sits in your office. Cross the border by dawn.
+START: start
+
+// Flags: film (you hold the microfilm), papers (forged passports from Benes),
+// told (Pryce learned the real plan), bait (you fed Pryce a false plan),
+// mole (you have proof Pryce is the traitor)
+
+# start
+Prague, November 1963. You are Ellis Rook, listed on the embassy roster as an assistant trade attache, which is a polite way of saying spy.
+
+At seven in the morning a chalk mark appears on the lamppost outside your flat: a small circle with a line through it. It is the signal you have waited three months to see. Dr. Irina Sokol, the finest rocket engineer in the Eastern bloc, is ready to defect.
+
+Her instructions will be waiting in the dead drop on Petrin Hill. Before you can put on your coat, the telephone rings. It is Gerald Pryce, your deputy at the station, sounding far too awake.
+
+"Saw the mark on my way in, old boy. Come to the office. We should plan this together."
+* Go to the office and see Pryce -> pryce_brief
+* Ignore the call and go straight to Petrin Hill -> drop
+
+# pryce_brief
+Pryce's office smells of pipe smoke and wet wool. He is a thin, tidy man with a silver tie pin shaped like a wading bird, and he has already poured two cups of tea.
+
+"Look, Ellis, you're known to the StB. Half their watchers have your photograph. Let me service the drop. Nobody looks twice at a dull fellow like me." He smiles. "You can plan the exit while I fetch the note."
+
+It is a sensible offer. Pryce has twelve years in the Service and has never put a foot wrong. Still, something in the way he leans forward makes the back of your neck prickle.
+* Let Pryce service the drop -> pryce_drop
+* Insist on going yourself -> drop
+
+# pryce_drop
+Pryce is gone for two hours. When he returns, his shoes are muddy and he holds out a small square of paper, folded twice.
+
+"Just this, I'm afraid. Hotel Orlov, room 312, midnight. She says to bring passage." He shrugs. "The brick was empty otherwise."
+
+You read the note. It is in Sokol's careful hand, and at the bottom she has written: "With the film, you will have everything." Film? There was supposed to be microfilm in the drop. Pryce says nothing about it, and he does not meet your eyes as he hangs up his coat.
+
+He now knows exactly where she will be tonight.
+~set told
+* Search Pryce's desk while he is at lunch -> desk
+* Visit Benes the clockmaker for papers -> clockmaker
+* Go to the Hotel Orlov tonight -> hotel_lobby
+
+# drop
+Petrin Hill is gray with mist. You climb past the orchards to the old stone wall below the lookout tower, where the third brick from the drainpipe is loose.
+
+You are not alone. On a bench forty yards away sits a young man in a gray raincoat, reading a newspaper he has not turned in five minutes. A watcher, and not a very good one.
+
+If he sees you touch that brick, Sokol is finished.
+* Lead him on a walk and lose him -> tail
+* Walk over and confront him -> watcher
+
+# tail
+You stroll down the hill like a tourist, stopping to admire the view of the castle. The gray raincoat follows at a careful distance.
+
+At the bottom you hop onto a crowded tram, ride two stops, and step off just as the doors close. Through the window you see the young man's face fall as the tram carries him away toward the river.
+
+You double back through the back streets of Mala Strana, past baroque doorways and shuttered shops, and climb the hill again by the steep stairs. The bench is empty now. The mist has thickened. Nobody is watching.
+* Retrieve the contents of the dead drop -> drop_get
+
+# watcher
+You sit down beside him on the bench. He stiffens. Up close he is barely twenty, with a nervous mustache and cheap shoes.
+
+"Your newspaper is upside down," you say in Czech. It is not, but he checks anyway.
+
+He swallows hard. "I am only told to watch the wall," he whispers. "They say the order comes from inside your own house. From the Heron. I do not even know what that means." He stands, leaves the paper behind, and walks quickly away into the mist without looking back.
+
+The Heron. You think of a silver tie pin shaped like a wading bird, and your mouth goes dry.
+* Retrieve the contents of the dead drop -> drop_get
+
+# drop_get
+You work the brick loose with your fingertips. Behind it, wrapped in oilcloth, are two things: a folded note and a tiny steel canister, the kind that holds microfilm.
+
+The note reads: "Hotel Orlov, room 312, midnight. Bring passage. With the film, you will have everything." The canister holds the first half of Sokol's guidance system designs. She will carry the second half herself.
+
+You slip both into the lining of your coat and replace the brick. Your heart is hammering. Now you need a way to get her out of the country, and you need to decide who to trust.
+~set film
+* Report to the station -> station
+* Visit Benes the clockmaker for papers -> clockmaker
+* Go straight to the Hotel Orlov tonight -> hotel_lobby
+
+# station
+The station is three rooms on the embassy's top floor, behind a door marked ARCHIVES. Pryce looks up from his desk as you come in.
+
+"Ah, there you are. Well? Where's she meeting you? I'll need to arrange cover for tonight."
+
+He waits, pen ready. His tea has gone cold beside an ashtray full of Czech cigarette ends, though he always tells everyone he smokes only a pipe.
+* Tell him the truth about the hotel -> station_told
+* Feed him a false meeting place -> station_lie
+* Say nothing now and search his desk later -> desk
+
+# station_told
+"Hotel Orlov, room 312, midnight," you say. Pryce writes it down in his neat hand and nods.
+
+"Good show. I'll keep the evening clear in case you need me." He tucks the paper into his breast pocket and pats it twice, like a man securing a winning ticket.
+
+You tell yourself he is your colleague and this is how the job is done. But as you leave, you hear him lift the telephone receiver before the door has even closed behind you.
+~set told
+* Visit Benes the clockmaker for papers -> clockmaker
+* Go to the Hotel Orlov tonight -> hotel_lobby
+
+# station_lie
+"She wants the river," you say. "Two in the morning, the old coal quay below the railway bridge."
+
+Pryce writes it down. "The quay. Rather dramatic. I'll keep my evening free." He folds the paper and tucks it away with great care.
+
+You leave the office with a cold feeling in your stomach. If Pryce is honest, no harm is done. If he is not, then the StB will spend tonight standing in the freezing fog by an empty coal quay, and the Hotel Orlov may be left unguarded.
+~set bait
+* Visit Benes the clockmaker for papers -> clockmaker
+* Go to the Hotel Orlov tonight -> hotel_lobby
+
+# desk
+At one o'clock Pryce leaves for his usual long lunch. You lock the station door and slide a thin blade into his desk drawer.
+
+Inside, under a tin of pipe tobacco that has never been opened, you find a matchbook from a bar in the Zizkov district with a telephone number written inside. Beneath it lies a carbon copy of your own secret cable to London about Sokol, a cable Pryce was never cleared to see.
+
+You photograph both with your pocket camera and put everything back exactly as it was. Your hands are shaking. Pryce is the Heron. You are sure of it now, and you can prove it.
+~set mole
+* {!film} Search the back of the drawer -> desk_film
+* Visit Benes the clockmaker for papers -> clockmaker
+* Go to the Hotel Orlov tonight -> hotel_lobby
+
+# desk_film
+You run your fingers along the back of the drawer and feel a small lump taped to the wood. It is a steel canister, still beaded with mud from Petrin Hill.
+
+Sokol's microfilm. Pryce kept it, probably meaning to hand it to his masters tonight along with the scientist herself.
+
+You peel off the tape and slip the canister into your coat lining. In its place you leave an empty film tin from the station supply cupboard. With luck, he will not check before midnight.
+~set film
+* Visit Benes the clockmaker for papers -> clockmaker
+* Go to the Hotel Orlov tonight -> hotel_lobby
+
+# clockmaker
+Benes keeps a tiny shop in a crooked lane below the castle, its window full of cuckoo clocks and dusty pocket watches. A bell jingles as you enter. A hundred clocks tick around you, none of them agreeing.
+
+The old man looks at you over his half-moon glasses. "Mr. Rook. You only come when someone needs a new name."
+
+"Two passports," you say. "Austrian. Tonight." He whistles softly and taps his counter with a pencil.
+
+"Tonight is expensive. And dangerous. A thin Englishman with a bird pin on his tie came asking about you last week. I told him nothing. But someone is asking."
+* Pay him with station funds -> papers_made
+* Ask what he really wants -> benes_price
+
+# benes_price
+Benes takes off his glasses and polishes them slowly.
+
+"Money, I have enough. What I do not have is my daughter. She went to Vienna in fifty-six, during the troubles, and I have not seen her since." He pulls a sealed envelope from beneath the counter. "Carry this to her when you cross. Tell her that her father still winds the big clock every Sunday."
+
+You take the envelope. It is thin and light, but it feels heavy in your hand.
+* Agree and wait for the passports -> papers_made
+* Refuse, it is too risky, and leave -> hotel_lobby
+
+# papers_made
+Benes works for three hours in his back room under a green-shaded lamp while you watch the street through the clocks. When he is done, he hands you two Austrian passports, aged and creased and stamped with entry visas that look exactly right.
+
+Inside one is a photograph of you with a mustache you do not have. Inside the other, Irina Sokol as a schoolteacher from Linz.
+
+"The ink is still a little soft," he says. "Do not let anyone rub the stamps. And Mr. Rook? Trust nobody tonight. Not even your friends."
+~set papers
+* Go to the Hotel Orlov -> hotel_lobby
+
+# hotel_lobby
+The Hotel Orlov is faded grandeur: chipped gilt mirrors, a dead palm in a brass pot, and a night clerk dozing behind the desk. It is twenty minutes to midnight.
+
+You stand in the revolving door and study the lobby. Two men in heavy overcoats might be drinking coffee by the window, or they might be waiting for you. The lift is old and slow. The service stairs lie past the kitchen door.
+* {told} Look more closely at the men by the window -> lobby_trap
+* {!told} Slip past the kitchen and up the service stairs -> room312
+* {bait} Notice how empty the hotel feels -> lobby_empty
+
+# lobby_empty
+There are no men by the window after all, only coats left draped over the chairs. The night clerk snores. Nobody sits in the cars parked outside. For a hotel where a valuable defector is hiding, it is far too quiet.
+
+Then you understand. Every watcher in the city has been sent to an empty coal quay by the river, at two in the morning. The only person you told about the quay was Gerald Pryce.
+
+That is your proof. You climb the main staircase, almost giddy.
+~set mole
+* Go up to room 312 -> room312
+
+# lobby_trap
+The men by the window are not drinking their coffee. One wears a hearing aid that is not a hearing aid. The other glances at his watch, then at the stairs, then at you. A third man stands outside on the pavement, smoking and watching the door.
+
+Colonel Ruzek of the StB is a careful man. He knew exactly where to put his people. Someone told him the room and the hour.
+
+You have perhaps two minutes before they decide you are worth stopping.
+* Pull the fire alarm by the kitchen door -> alarm
+* Bluff past them as a hotel inspector -> bad_bluff
+
+# bad_bluff
+You straighten your tie and march toward the stairs with a clipboard you lifted from the desk. "Fire inspection," you announce in your best Czech. "Nobody move."
+
+The man with the hearing aid smiles. "At midnight, Mr. Rook?" He knows your name.
+
+Hands grip your arms. In the struggle the microfilm and passports spill onto the carpet. You are bundled into a black car and driven to a gray building on Bartolomejska Street. Weeks later you are traded across a bridge in Berlin for a Soviet agent. Of Irina Sokol, you hear nothing at all.
+END bad
+
+# alarm
+You smash the glass and yank the lever. Bells shriek through every floor of the Hotel Orlov.
+
+Within seconds the lobby fills with sleepy guests in dressing gowns and curlers, a furious opera singer, and a waiter carrying a tray of soup. The men by the window are swept apart by the crowd, shouting at each other over the din.
+
+You fight your way up the service stairs against the tide of evacuating guests and reach the third floor, breathing hard. Room 312 is at the end of the corridor.
+* Knock on the door of room 312 -> room312
+
+# room312
+You tap three times, then twice. The door opens a crack on its chain, and a pair of tired gray eyes looks out at you.
+
+Irina Sokol is smaller than her photographs, in a plain brown coat with a battered suitcase at her feet. She lets you in and locks the door behind you.
+
+"You came," she says. "I was sure no one would." Her hands are trembling, but her voice is steady. "Before we go anywhere, Mr. Rook, you must know something. It is about your own people."
+* Listen to what she has to say -> sokol_story
+
+# sokol_story
+"Two months ago, my ministry received a full copy of your embassy's staff files," Irina says. "The source is called the Heron. He has sold your people for years. If I go with you and he learns the route, we will both disappear."
+
+She opens her coat lining to show a second steel canister, the other half of the designs. "This is my price. But I need passage first."
+
+Outside, a siren wails somewhere across the river. You run through the possibilities. The night train to Vienna. The embassy car with its hidden compartment. Or the old smugglers' path through the forest to the Austrian frontier.
+* {papers} Take the night train to Vienna -> train
+* Smuggle her in the embassy car -> embassy_car
+* Head for the forest border on foot -> forest
+
+# train
+At one in the morning you board the night train at the main station, a schoolteacher from Linz and her mustached husband. Irina knits furiously and says nothing.
+
+The train rattles south through dark villages. At four it shudders to a halt at the border station at Ceske Velenice. Floodlights blaze. Guards with dogs walk the platform, and a border officer begins working his way down the corridor, checking papers compartment by compartment.
+
+You hear his boots stop outside your door.
+* {!told} Present the passports calmly -> good_train
+* {told} Look past the officer down the corridor -> train_ruzek
+
+# good_train
+The officer flips through your passports, holds a page to the light, and grunts. He does not rub the stamps. "Purpose of your visit to Prague?"
+
+"Museums," Irina says sweetly, without looking up from her knitting. "My husband adores baroque churches." You manage to look like a man who adores baroque churches.
+
+He stamps both passports and moves on. Twenty minutes later the train crosses into Austria, and Irina finally puts down the needles and weeps silently into her hands. In Vienna, Irina walks into a safe house with her designs, and London finally starts asking hard questions about the Heron.
+END good
+
+# train_ruzek
+Behind the border officer stands a stout man in a leather coat: Colonel Ruzek of the StB, smiling as if he has just won at cards.
+
+"Doctor Sokol. Mr. Rook. What a pleasant surprise." He knew. He knew the train, the time, everything. Pryce's telephone call has followed you all the way to the border.
+
+Two guards block the corridor behind him. The window is the only other way out, and beyond it lies a dark field and a line of trees.
+* {film} Offer Ruzek the microfilm for her freedom -> neutral_trade
+* Pull the emergency brake and run for the trees -> forest
+* Raise your hands and surrender -> bad_train
+
+# neutral_trade
+You hold up the steel canister. "The first half of the designs. Useless to anyone without her, but your masters will want it back. Let her go, and it is yours."
+
+Ruzek weighs it in his palm for a long moment. A lost defector is an embarrassment, but recovered secrets mean a promotion. "Go," he says at last. "Before I change my mind."
+
+Irina reaches Vienna alive and free, but with only half her work. London is not pleased. The Heron is never caught, and you spend the next ten years at a desk in a basement, wondering.
+END neutral
+
+# bad_train
+You raise your hands slowly. Irina closes her eyes.
+
+Ruzek takes the passports, rubs one stamp with his thumb, and watches the soft ink smear. "Good work, but not good enough." The guards lead you both off the train into the floodlights.
+
+You are expelled from the country within a week, your career finished. Irina is sent to a closed research town in the east, and no letter from her ever reaches the West. In Prague, Gerald Pryce is promoted to station chief.
+END bad
+
+# embassy_car
+The embassy's black sedan has a compartment behind the rear seat, just large enough for a small woman with her knees drawn up. Diplomatic plates mean the border guards may not search it.
+
+You hurry Irina down the back stairs to the alley where you left the car. She folds herself into the hiding place without complaint, clutching her canister, and you close the panel over her.
+
+You drive through the empty streets toward the embassy to collect the travel documents and a second driver. The headlights sweep across wet cobblestones. As you turn into the embassy lane, you see a figure waiting under the lamp by the gate.
+* Pull up at the embassy gate -> embassy_gate
+* Turn around and head for the forest instead -> forest
+
+# embassy_gate
+It is Gerald Pryce, collar up against the cold, his silver heron tie pin glinting in the lamplight.
+
+"Ellis! Thank heaven. Is she with you? Let me take her inside and get her warm. You've done enough tonight." He opens the rear door and peers in. "I've arranged everything. A car from London is coming."
+
+Behind him, at the end of the lane, a black car sits with its engine running and its lights off.
+* {mole} Confront Pryce with your proof -> good_mole
+* {!mole} Trust Pryce and hand her over -> bad_handover
+* Slam the door and drive away -> forest
+
+# good_mole
+"There is no car from London, Gerald," you say. "There's an StB car at the end of the lane. And I know exactly who has been feeding Colonel Ruzek. I can prove it, Heron."
+
+Pryce's face goes slack. For a long moment he says nothing. Then he sags against the gate, suddenly an old man. The black car at the end of the lane quietly reverses and disappears.
+
+The ambassador, woken in his pajamas, takes it from there. Irina leaves for Vienna in a diplomatic convoy at dawn, both halves of her designs intact. Pryce leaves for London in handcuffs. The Heron has finally been caught.
+END good
+
+# bad_handover
+You open the panel, and Irina climbs out, stiff and pale. Pryce takes her arm gently. "This way, Doctor. You're safe now."
+
+He leads her toward the gate, then past it, and down the lane toward the waiting black car. By the time you understand, the doors have slammed and the car is gone into the fog.
+
+Pryce strolls back with his hands in his pockets. "Terribly sorry, old boy. She'll be well looked after." Three days later he fails to appear at the office. A postcard arrives from Moscow, unsigned, showing a heron standing in a river.
+END bad
+
+# forest
+By four in the morning you are deep in the black pine forest near the Austrian frontier. Irina stumbles behind you through the snow, her suitcase abandoned miles back. Through the trees ahead you see the border: a ploughed strip of earth, a double fence of wire, and a wooden watchtower.
+
+A searchlight sweeps slowly across the strip, left to right, then back again. Somewhere to the north, dogs are barking.
+
+Irina grips your sleeve. "They are coming," she whispers. "We must go now."
+* Wait and time the searchlight -> forest_wire
+* Run for the fence now -> bad_dogs
+
+# bad_dogs
+You grab Irina's hand and sprint into the open. Halfway across the strip, the searchlight swings back and pins you both in blinding white.
+
+A whistle shrieks. The dogs reach you before you reach the wire. Guards haul you up out of the mud, and Irina's canister is pried from her frozen fingers.
+
+You spend six months in a cell before you are exchanged. Irina's name appears once more, years later, on a Soviet rocket patent. She looks very tired in the photograph.
+END bad
+
+# forest_wire
+You force yourself to count. The light takes forty seconds to cross and forty to return. There is a gap of twelve seconds when the watchtower faces away.
+
+You wait for the third pass, then the fourth, the dogs growing louder. On the fifth you move. You run low across the ploughed earth, wire cutters in hand. Snip, snip, snip. Irina squeezes through, then you, tearing your coat on the barbs.
+
+You stumble down a bank and into a frozen stream. On the far side stands a white post with a red stripe and a small painted sign: REPUBLIK OSTERREICH. You are in Austria.
+* {film} Hand her the canister you carried -> good_forest
+* {!film} Help her up the bank -> neutral_forest
+
+# good_forest
+At dawn an Austrian farmer finds you both shivering in his barn and brings you hot coffee in a dented tin pot.
+
+You take the steel canister from your coat lining and press it into Irina's hand next to her own. Two halves of one design, together at last. She stares at them, then laughs out loud for the first time since you met.
+
+"Everything," she says. "You brought everything."
+
+By noon you are in Vienna. London calls it the finest operation of the decade. You call it a long, cold night, and you go to sleep for fourteen hours.
+END good
+
+# neutral_forest
+You help Irina up the bank and into a farmer's barn, where you both collapse in the hay as the sun rises over the hills.
+
+She is free, and she has her half of the designs. But the other half is still in Prague, somewhere in the hands of the man who sold it, and without it her work will take years to rebuild.
+
+London thanks you warmly for the defector and asks pointed questions about the missing film. Back in Prague, nobody ever finds out who the Heron was. Some nights you still wonder.
+END neutral

@@ -1,0 +1,336 @@
+TITLE: The Sunstone of Queen Ashaya
+BLURB: 1924. A lost desert tomb, deadly traps, and a rival who will stop at nothing.
+START: start
+
+// Flags: rope (packed the long rope), glyph (knows the moon-tile secret),
+// tarek (earned your guide's full trust), pip (Crale's assistant owes you),
+// weight (spotted the counterweight under the Sunstone's cradle)
+
+# start
+Spring, 1924. You are Dr. Nell Hartigan of the Brightwater Museum, and for six years you have chased a rumor: the lost tomb of Queen Ashaya, buried somewhere in the Kharuun desert with the fabled Sunstone on her breast.
+
+Tonight, at the oasis of Bir Salma, your guide Tarek Bel-Amin ducks into your tent, sand on his boots.
+
+"Sir Desmond Crale left at dusk," he says. "Twelve men, forty camels, and crates marked DYNAMITE. He goes to the Valley of Whispers. He knows, Doctor."
+
+Crale is a collector, not a scholar. Whatever he finds will vanish into his private vault forever.
+* Ask Tarek what he knows of the queen -> legend
+* Study your papyrus fragment once more -> papyrus
+* Ride out at once and travel light -> night_ride
+
+# legend
+Tarek sits cross-legged by the lamp and, for the first time in three months, speaks freely.
+
+"My grandmother said Ashaya was a builder queen, not a warrior. She loved puzzles. Her tomb is a riddle that kills the foolish and spares the patient." He studies you. "Why do you want it? Gold?"
+
+You tell him the truth: you want the Sunstone in a museum where anyone can see it, with a plaque that names his people, not a rich man's shelf.
+
+Tarek nods slowly and offers his hand. "Then I am with you. All the way down."
+~set tarek
+* Study the papyrus fragment -> papyrus
+* See to the supplies -> supplies
+
+# papyrus
+You unroll the brittle fragment under the lamp. You bought it from a Cairo dealer who had no idea what it was. Half the signs are lost to worms, but one line is whole.
+
+"Who walks to the queen must walk where the moon sleeps. The sun burns all who tread on it."
+
+You puzzle over it until the lamp gutters. Moon and sun. A path, perhaps, or a floor. You copy the line into your notebook and underline it twice.
+~set glyph
+* See to the supplies -> supplies
+* Ride out now -> night_ride
+
+# supplies
+The supply tent smells of canvas and lamp oil. Water skins, lanterns, picks, a medical kit. And in the corner, a heavy coil of good hemp rope, sixty feet of it.
+
+"It will slow the camels," Tarek warns. "But in the old places, a rope is worth more than a rifle."
+
+You heave it onto your shoulder. Outside, the moon is rising over the dunes, and somewhere ahead, Crale is pulling away from you.
+~set rope
+* Mount up and ride -> night_ride
+
+# night_ride
+You ride through the cold blue night, the camels grumbling, the dunes like frozen waves. Near midnight Tarek reins in at a fork in the ground.
+
+To the left, the churned sand of a big caravan heads north: Crale's tracks, plain as a road. To the right, half buried, the old salt-caravan path cuts straight through the deep dunes.
+
+"Crale's way is safe and slow," Tarek says. "The old path is fast. But the wind is rising, and I do not like the smell of it."
+* Follow Crale's tracks -> crale_camp
+* Take the old caravan path -> sandstorm
+
+# crale_camp
+Two hours later you crest a ridge and see Crale's camp below: a ring of fires, tethered camels, and one large striped tent glowing with lamplight. A sentry dozes against a crate.
+
+Through the tent wall you can see a shadow bent over a table, a man studying something spread before him. A map, perhaps.
+
+"We could pass them in the dark," Tarek whispers. "By dawn we would be first in the valley."
+* Sneak down to the striped tent -> crale_tent
+* Slip past the camp in the dark -> valley
+
+# crale_tent
+You leave Tarek with the camels and creep down between the fires. The sentry snores. You lift the tent flap and slide inside.
+
+The tent is empty now; the lamp still burns. On the table lies a hand-drawn survey of the Valley of Whispers. A red X marks the main entrance, and beside it Crale has scrawled: "Blast seal. No time for niceties." A second, smaller mark shows a shaft high on the eastern cliff.
+
+Outside, footsteps crunch toward the flap.
+* Dive under the camp cot -> pip_caught
+* Slash the back wall and run -> valley
+
+# pip_caught
+You roll under the cot just as someone enters. A pair of scuffed boots stops beside you, and then a face peers down: a young man with spectacles and an ink-stained collar.
+
+"Dr. Hartigan," he whispers. "I read your paper on the Heron Gates. Twice." He glances at the flap. "I am Pip Okafor. Crale hired me to read the inscriptions so his men could blow them to bits."
+
+He helps you up and points to the back of the tent. "Go. I never saw you. But if it comes to it in there, I am not on his side."
+~set pip
+* Slip out and ride for the valley -> valley
+
+# sandstorm
+The old path is fast, until it is not. An hour before dawn the horizon turns brown, then black. The wind screams. Sand needles every inch of bare skin.
+
+Tarek grabs your sleeve and shouts over the roar. "There are rocks to the east! We shelter, or we lose our way!"
+
+But shelter means hours, and Crale's dynamite will not wait. The valley cannot be more than a few miles ahead.
+* Shelter in the rocks with Tarek -> shelter
+* Press on through the storm -> press_on
+
+# shelter
+You huddle in the lee of a great slab of stone, the camels kneeling around you like a wall, scarves wrapped over your faces.
+
+In the howling dark, Tarek talks to keep you both awake. He tells you of his father, who dug for foreigners for forty years and was never once named in their books. You promise him that this time will be different, and you mean it.
+
+When the storm dies at sunrise, you find the slab you sheltered against is an ancient waymarker, carved with a heron. It points straight to the valley.
+~set tarek
+* Follow the heron to the valley -> valley
+
+# press_on
+You lower your head and push into the storm. The camels balk, then bolt. Tarek's shouts fade behind you. You walk with one hand on your compass until the sand fills its glass.
+
+A French survey patrol finds you two days later, sunburned and raving, forty miles off course. Tarek finds his own way back to Bir Salma, angry but alive.
+
+By the time you recover, the papers report that Sir Desmond Crale has discovered the tomb of Queen Ashaya. The photographs show a blasted doorway and a smiling man holding a glowing stone.
+END bad
+
+# valley
+The Valley of Whispers is a narrow gorge of red stone, and the wind moans through its cracks exactly as the name promises.
+
+At its head, half buried in drift, you find what you have hunted for six years: the top of a carved stone lintel with a sun and a crescent moon. Steps lead down into the sand.
+
+High on the eastern cliff, a dark slot in the rock might be a ventilation shaft, or another way in. On the horizon, a plume of dust tells you Crale is perhaps an hour behind.
+* Dig out the main entrance -> entrance
+* Climb to the shaft on the eastern cliff -> shaft
+
+# entrance
+You and Tarek dig like mad things. By the time the sun is fully up, you have cleared a stairway of twenty steps leading down to a door of plastered stone, its royal seal intact for three thousand years.
+
+The plaster is covered with tiny painted signs. Most are prayers. One panel at eye height looks different, a set of instructions perhaps.
+
+Tarek glances back up the stairs at the dust on the horizon. "Doctor. We do not have long."
+* {!glyph} Decipher the panel first -> inscription
+* Break the seal and go in -> hall_of_tiles
+
+# inscription
+You force yourself to work slowly, notebook on your knee, tracing each sign with a fingertip while Tarek watches the horizon.
+
+It is a warning to tomb robbers, and a clever one. "The queen loves the moon, her mother. Walk on the moon and live. Step on the sun and the sun will bite."
+
+You close the notebook. Sun and moon. Whatever lies past this door, you think you know how to cross it. Then you lift your hammer and break the seal.
+~set glyph
+* Enter the tomb -> hall_of_tiles
+
+# shaft
+The climb up the cliff is hot and slow, but the slot is real: a square shaft, cut by human hands, plunging straight down into darkness. Cool air breathes out of it, smelling of dust and old cedar.
+
+You drop a pebble. It falls a long time before it clicks on stone. Forty feet at least.
+* {rope} Tie off the rope and lower yourself down -> upper_gallery
+* {!rope} Climb down using the handholds -> fall
+* Go back down to the main entrance -> entrance
+
+# fall
+The handholds are shallow and crumbling. Ten feet down, one gives way under your boot. Then another.
+
+You wake at the bottom with Tarek's face above you, lantern shaking, and a white-hot pain in your leg. He has climbed down after you, somehow. It takes him all day to haul you out.
+
+You watch from a stretcher as Crale's men blast the main entrance. A week later you read his account of the find in The Times. Your name does not appear in it.
+END bad
+
+# upper_gallery
+The rope holds. You descend hand over hand into a narrow gallery that runs along the top of a great hall, a kind of walkway for the builders who once worked here.
+
+Below you, lit by your lantern, the hall floor is a checkerboard of tiles: golden suns and silver crescent moons. From up here, the pattern is plain. The moon tiles form a winding safe path. Around the sun tiles you can see tiny holes in the walls, dark mouths waiting.
+
+At the far end the gallery opens onto a ledge. You and Tarek climb down, safely past the trap entirely.
+~set glyph
+* Continue into the tomb -> antechamber
+
+# hall_of_tiles
+Beyond the door lies a long hall, its walls painted with stars. The floor is laid in a checkerboard of square tiles, golden suns and silver crescent moons, stretching forty feet to a far doorway.
+
+In the walls on both sides, at knee height, you notice rows of small round holes.
+
+Tarek's lantern trembles. "I do not like those holes, Doctor."
+* {glyph} Walk only on the moon tiles -> antechamber
+* {!glyph} Test the floor with a stone first -> tile_test
+* {!glyph} Walk straight across, quickly -> dart_trap
+
+# tile_test
+You pick up a fist-sized chunk of broken plaster and toss it onto the nearest sun tile.
+
+Click. A hiss. A dozen bronze darts spit from the walls and rattle against the far side, their tips dark with something sticky. Tarek swears softly.
+
+You toss a second stone onto a moon tile. Nothing. You try another, and another. The moons are safe. Slowly, stepping from crescent to crescent, the two of you cross.
+~set glyph
+* Continue to the far doorway -> antechamber
+
+# dart_trap
+You stride onto the floor. Three steps, four. Your boot comes down on a golden sun.
+
+Click.
+
+Something stings your shoulder like a hornet. Then your arm goes numb, then cold. Tarek drags you back through the door and up the stairs into the sunlight, pouring water over the wound and cursing in three languages.
+
+You live, but you spend a week in fever at Bir Salma. When you can walk again, the tomb is a blasted ruin, and Crale is sailing home with the Sunstone.
+END bad
+
+# antechamber
+The antechamber is a square room painted from floor to ceiling. Queen Ashaya, tall and calm, offers her hands to a jackal-headed god on the left wall and a heron-headed god on the right. Beneath each figure is a low doorway.
+
+Above the jackal door is written "Here is all she owned." Above the heron door: "Here is all she was."
+
+Faintly, from far above, you hear voices and the clink of tools. Crale has arrived.
+* Go through the Jackal door -> jackal_room
+* Go through the Heron door -> heron_room
+* Go back up and face Crale -> confront_crale
+
+# jackal_room
+Your lantern blazes back at you from a hundred surfaces. Gold. Gilded chariots, chests of rings, jeweled collars piled like firewood, statues with lapis eyes. It is more treasure than you have ever seen in one place.
+
+Tarek whistles low. Then he points to a line of text carved around the doorframe on the inside: "The greedy shall stay with her forever."
+
+The ceiling, you notice, is a single slab of stone. It does not seem to be resting on anything.
+* Fill your satchel, just a little -> sealed_in
+* Leave it all and take the Heron door -> heron_room
+
+# sealed_in
+You lift one small gold ring from the nearest chest. It weighs almost nothing.
+
+The floor beneath the chest rises a fraction of an inch. Somewhere in the walls, sand begins to pour, and the great ceiling slab groans and starts to sink.
+
+Tarek hauls you through the doorway as the slab thunders down behind you, sealing the treasure room and the passage beyond it under a hundred tons of stone. The only way deeper is buried. Crale's men will dig for a month and find nothing. Neither will you.
+END neutral
+
+# heron_room
+The Heron passage slopes down until it ends at the edge of black water. A flooded channel runs under a low stone arch. On the far side, faintly, you see the gleam of more painted walls.
+
+Tarek tests the water with his lantern pole. "Deep. And the arch is long. We must swim beneath it in the dark."
+
+You strip off your boots and jacket. The water is cold as a cellar.
+* {rope} Tie the rope between you and swim across -> burial_chamber
+* {!rope} Take a deep breath and swim blind -> swim_blind
+
+# swim_blind
+You plunge under the arch. The darkness is total. Your lungs burn. Your hand scrapes along the stone ceiling, feeling for an end that does not come.
+
+Then, just as your vision starts to spark, the ceiling lifts away and you burst into air, gasping. A moment later Tarek surfaces beside you, coughing and laughing at the same time.
+
+Your lantern is gone, but Tarek kept his matches dry in a wax-sealed tin. He strikes one. In its tiny light, gold glints ahead.
+* Climb out and go on -> burial_chamber
+
+# confront_crale
+You climb back to the stairway. Sir Desmond Crale stands at the top in a spotless white suit, flanked by four men with rifles. He smiles like a man greeting a dinner guest.
+
+"Dr. Hartigan. How very industrious. Let us be civilized. You know this tomb and I have the men. Lead us to the burial chamber, and I shall see your name in the papers beside mine. Half the credit. None of the risk."
+
+His men shift their rifles, just slightly.
+* Accept his offer -> deal_end
+* Refuse and retreat into the tomb -> heron_room
+
+# deal_end
+You shake his hand. It is soft and dry.
+
+You lead Crale's men through the tomb, and they are not gentle. Painted walls are scraped for souvenirs. In the burial chamber, Crale lifts the Sunstone and holds it to the light, and for one moment even you forget to hate him.
+
+He keeps his word, in a way. Your name appears in the newspapers, in small print. The Sunstone goes into his private vault in Surrey and is never displayed. Tarek leaves your employ without a word, and you understand why.
+END neutral
+
+# burial_chamber
+The burial chamber is small and perfect. Stars of gold leaf cover the blue ceiling. In the center rests a sarcophagus of pale stone, its lid carved with the face of a woman smiling faintly, as if at a private joke.
+
+On a pedestal before the sarcophagus, in a cradle of bronze, sits the Sunstone: a sphere of amber crystal the size of an orange. It glows with its own warm light, catching every flicker of the lantern.
+
+You have dreamed of this moment for six years.
+* Examine the cradle before touching anything -> cradle
+* Reach for the Sunstone -> crale_arrives
+
+# cradle
+You kneel and study the pedestal. The bronze cradle does not rest on the stone. It sits on a hidden shaft, held up by the weight of the Sunstone itself.
+
+Lift the stone, and the cradle rises. You trace a seam in the floor around the pedestal, and another in the ceiling directly above. A counterweight trap. Whoever takes the Sunstone without replacing its weight will bring the ceiling down on their own head.
+
+Ashaya loved puzzles. You smile back at her stone face. Then you hear footsteps behind you.
+~set weight
+* Turn around -> crale_arrives
+
+# crale_arrives
+"I'll take that, Doctor."
+
+Sir Desmond Crale stands in the doorway, dripping wet, a pistol in his hand. Behind him come two of his men, and at the back, Pip Okafor, spectacles fogged. They must have found their own way through.
+
+"I really am grateful," Crale says. "You did all the hard work. Now step away from the pedestal, there's a good woman."
+
+Tarek stands tense at your shoulder. Your lantern hisses on the floor beside you.
+* Step aside and let him have it -> surrender
+* {pip} Catch Pip's eye -> pip_turns
+* {tarek} Give Tarek the signal you agreed on -> tarek_plan
+* {weight} Invite Crale to take it himself -> trick
+* Kick over the lantern and run -> dark_run
+
+# surrender
+You step back. Crale lifts the Sunstone from its cradle with a sigh of pleasure.
+
+At once the floor shudders. Sand hisses from the ceiling. Crale shouts, his men scatter, and all of you run for the water as the chamber groans and the roof comes down behind you.
+
+Everyone gets out alive. Crale has his stone, but the tomb is sealed under tons of rubble, its paintings and its queen lost for good. You keep your notebooks, and you publish everything you saw. It is something. It is not enough.
+END neutral
+
+# pip_turns
+You meet Pip's eyes across the chamber and give the smallest nod.
+
+Pip takes one step forward and, with a scholar's clumsy courage, knocks the pistol from Crale's hand. It skids across the floor to Tarek's feet. Tarek picks it up and points it at the ceiling. The two hired men look at the gun, then at each other, then quietly raise their hands.
+
+"You're fired, Okafor!" Crale splutters.
+
+"I resign," Pip says. "Effective three seconds ago."
+
+The Sunstone goes to the national museum, beside a plaque bearing three names: Hartigan, Bel-Amin, and Okafor. Crale goes home with nothing but his white suit, which is ruined.
+END good
+
+# tarek_plan
+You touch your left ear. It is the signal you and Tarek agreed on long ago, for a day when trust would matter, and he does not hesitate.
+
+He hurls his wet jacket over the lantern. Darkness slams down. In the confusion you hear a thud, a grunt, and the clatter of a pistol. When Tarek strikes a match, Crale is sitting on the floor, rubbing his jaw, and Tarek is holding the gun.
+
+"My grandmother said Ashaya spares the patient," Tarek tells him. "You were not patient."
+
+Crale's men, who have not been paid in a month, decide they work for you now. The Sunstone goes to the national museum. Tarek's name is the first one on the plaque.
+END good
+
+# trick
+You raise your hands and step back. "By all means, Sir Desmond. It's yours. Take it."
+
+Crale strides forward, eyes bright, and lifts the Sunstone high. The cradle rises with a click. Sand roars from the ceiling seam. His men flee for the water without a backward glance.
+
+You snatch a heavy stone jar from a niche and drop it into the cradle. The roaring stops. The ceiling settles with a groan, inches lower, and holds.
+
+Crale stands frozen, buried to the knees in sand and shaking. He hands you the Sunstone without a word.
+
+Months later the queen's tomb opens to the public, every painting intact. Above the Sunstone's case, a sign reads: "Discovered by Dr. N. Hartigan and T. Bel-Amin. Saved by Queen Ashaya."
+END good
+
+# dark_run
+You kick the lantern. Glass shatters, and the chamber plunges into blackness. A shot cracks and whines off the stone.
+
+You run, one hand on the wall, but the tomb is a maze in the dark. You take a wrong turn, then another. By the time you find Tarek again by the sound of his voice, hours have passed.
+
+When you reach the surface at last, Crale's camp is gone. So is the Sunstone. Deep below, you hear the slow grinding of the counterweight trap that Crale triggered on his way out, sealing the queen away forever.
+END bad
