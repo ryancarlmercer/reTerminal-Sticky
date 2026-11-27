@@ -1,0 +1,359 @@
+TITLE: The Severance of Quillhaven
+BLURB: A young clocksmith uncovers a plot to cut the lower city loose.
+START: start
+
+// Flags: cipher (decoded the punch-card), ally (Captain Mira joins),
+//        union (stokers pledge to hold the vents), keystone (stolen key)
+
+# start
+Rain hisses on the copper roofs of the Underflue, the lowest tier of Quillhaven, where the Great Boiler breathes heat up through every street. You are sweeping brass filings in Master Pell's clock shop when the door bangs open.
+
+A courier in a torn blue coat staggers in, clutching his side. He presses a warm brass cylinder into your hands. "The Severance," he gasps. "Festival night. Tell the stokers." Then he slips out the back as boots ring on the cobbles outside.
+
+The cylinder is a punch-card case, sealed with the gilt crest of the Gilded Assembly.
+* Open the cylinder at your workbench -> workshop_decode
+* Hide it and find a sky captain -> tavern
+* Take it to the constables -> constables
+
+# workshop_decode
+You lock the shutters and unroll the punch-card. The holes make no sense until you notice the pattern repeats every nineteen columns. Master Pell taught you that trick on music-box drums. You rig a cipher wheel from spare gears and feed the card through.
+
+Words click out onto paper. On Lantern Festival night, at the stroke of midnight, the Severance Engine will release the Great Chains. Upper Quillhaven, floating on its gasbags, will rise free. The Boiler vents will be sealed, and the Underflue will choke on its own steam.
+
+You fold the decoded orders into your vest.
+~set cipher
+* Carry the news to the Stokers' Union -> union_hall
+* Find a captain with an airship -> tavern
+
+# constables
+The constabulary post smells of lamp oil and wet wool. Sergeant Dace turns the cylinder in his thick fingers, and his face goes pale when he sees the gilt crest.
+
+"Leave it with me," he says, too quickly. "Go home, apprentice."
+
+You step outside but linger at the window. Within a minute a gentleman in a silver half-mask enters by the side door. Dace hands him the cylinder without a word, and the masked man tucks it away and heads for the funicular that climbs to the upper tiers.
+* Follow the masked man uphill -> follow_mask
+* Go find a sky captain instead -> tavern
+
+# follow_mask
+You ride the funicular's rear bumper, clinging to a rail as the car groans up the cliff. At the top the masked man enters the Brass Exchange, a palace of glass and gears. You squeeze through a coal chute and crouch behind a ventilation grille.
+
+Below, Magistrate Orrin Velk lifts a glass. "At midnight on Festival night, the Engine releases the Chains. We rise, and the Underflue's vents seal behind us. No more soot, no more strikes." The gentlemen laugh.
+
+Your knees ache from crouching. You have heard enough.
+* Slip away to the Stokers' Union -> union_hall
+* Slip away to the airship docks -> tavern
+
+# tavern
+The Leaky Gauge hangs off the dockside like a barnacle, its windows fogged with pipe smoke. Captain Mira Tolloway sits by the stove, mending a leather glove with a needle and a frown. Her airship, the Gannet's Folly, is the only free-flying vessel in the Underflue not owned by the Assembly.
+
+"Apprentice," she says. "You look like someone with a problem and no money."
+
+You tell her there is trouble coming on Festival night. She raises one eyebrow and waits.
+* {cipher} Show her the decoded orders -> mira_joins
+* {!cipher} Tell her what you saw and heard -> mira_doubts
+* Leave and try the Stokers' Union -> union_hall
+
+# mira_joins
+Mira reads the decoded orders twice. Her jaw sets. "My mother runs a laundry three streets from the Boiler," she says quietly. "If those vents seal, she has minutes."
+
+She stands and pulls on her glove. "The Gannet's Folly is yours on Festival night. I can put you on any roof in the Crown, and lift you off again if it all goes wrong."
+
+She spits in her palm and offers it. You shake. It is disgusting, and it is the best deal you have ever made.
+~set ally
+* Rally the stokers before the festival -> union_hall
+* Wait and prepare for Festival night -> festival_eve
+
+# mira_doubts
+Mira listens to the whole story without interrupting, then shakes her head. "A masked man and a sealed tube. Half the Underflue tells stories like that after two pints."
+
+She drums her fingers on the table. "Here is my offer. I have a crate that needs to reach the Gearwright Docks tonight, past the Assembly inspectors. Carry it for me, and if you are still alive in the morning, I will listen properly."
+* Accept the smuggling job -> smuggle_job
+* Refuse and go to the Stokers' Union -> union_hall
+
+# smuggle_job
+The crate is heavier than it looks. You push it on a handcart through the fog, past an inspector who waves you on when you mutter about clock parts. At the docks, a crowbar slips and the lid cracks open.
+
+Inside are Assembly ledgers, stolen from the Exchange. Page after page lists orders for gasbag fabric, chain-release springs, and vent seals sized for the Underflue. Mira arrives, sees your face, and reads over your shoulder.
+
+"Well," she says softly. "You were telling the truth." She closes the lid. "Festival night. The Folly is yours."
+~set ally
+* Rally the stokers before the festival -> union_hall
+* Wait and prepare for Festival night -> festival_eve
+
+# union_hall
+The Stokers' Union meets in a vaulted hall beneath the Boiler, where the walls sweat and the air tastes of iron. Forewoman Bettany Groat sits on an upturned coal scuttle, arms crossed, soot in every line of her face.
+
+"A clocksmith's apprentice," she says. "You lot fix toys for the Crown. Why should we listen to you?"
+
+A dozen stokers watch you in silence, shovels resting on their shoulders.
+* {cipher} Lay the decoded orders before her -> union_convinced
+* {!cipher} Plead with them to believe you -> union_doubt
+* {!ally} Leave and find a sky captain -> tavern
+* Leave and prepare for the festival -> festival_eve
+
+# union_convinced
+Bettany reads the orders aloud, slowly, so every stoker hears. When she reaches the part about the vent seals, someone drops a shovel and the clang echoes through the vault.
+
+"They mean to cook us," she says. She stands and looks down at you. "On Festival night, every stoker will be at the vent valves with crowbars and chains. If the Assembly tries to seal them, we hold them open by hand. You go up and stop that Engine."
+
+The hall roars its agreement.
+~set union
+* Prepare for Festival night -> festival_eve
+* Visit Captain Mira at the Leaky Gauge -> tavern
+
+# union_doubt
+Bettany listens, then snorts. "Words are cheap down here. Show me what your hands can do."
+
+She leads you to the number four pressure governor, a tangle of flywheels and spring valves that has been shuddering for a week. Its needle trembles near the red line. "Assembly engineers will not come down to fix it. If you can calm that beast, I will believe you are worth hearing."
+
+The governor screams like a kettle the size of a house.
+* Work slowly and carefully -> governor_careful
+* Work fast before it bursts -> governor_rush
+* Refuse and walk away -> festival_eve
+
+# governor_careful
+You make yourself breathe. You listen to the governor the way Master Pell taught you to listen to a sick clock, counting the stutter in its beat. There: a bent tooth on the third flywheel, catching once per turn.
+
+You wedge a brass shim into the gap, ease the spring valve a quarter turn, and wait. The scream drops to a hum. The needle settles back to green.
+
+Bettany claps a heavy hand on your shoulder. "All right, clocksmith. Tell me everything." By the end, the stokers have pledged to hold the vents open on Festival night.
+~set union
+* Prepare for Festival night -> festival_eve
+* Visit Captain Mira at the Leaky Gauge -> tavern
+
+# governor_rush
+You grab the nearest wrench and attack the spring valve. Steam bursts from a seam and scalds your forearm. You yelp, twist harder, and the valve finally seats. The needle drops, but a flywheel now wobbles on its axle.
+
+Bettany wraps your arm in a wet rag. "You stopped it bursting. I will give you that." She shakes her head. "But you nearly took my stokers with it. We will not stake our lives on your story."
+
+Your arm throbs as you climb back to the street.
+* Prepare for Festival night alone -> festival_eve
+* Visit Captain Mira at the Leaky Gauge -> tavern
+
+# festival_eve
+Festival night. Paper lanterns rise from every tier of Quillhaven, hundreds of tiny lights drifting up past the Great Chains, each link as large as a tram carriage. High above, the Crown glitters with gala lights, and somewhere inside the Anchor House, the Severance Engine is counting down to midnight.
+
+You have perhaps two hours. There are three ways up that you can think of.
+* {ally} Fly up aboard the Gannet's Folly -> sky_approach
+* Ride the funicular disguised as a footman -> disguise
+* Climb the Great Chain by hand -> climb_chain
+
+# sky_approach
+The Gannet's Folly rises through the drifting lanterns, its propellers chopping the smoke. Mira steers with her knees while she trims the gas valves. The Crown swings into view: the Brass Exchange, the Anchor House with its great glass skylight, and the tall pipes of the Announcing Organ, which carries a voice to every tier of the city.
+
+"Pick a roof," Mira shouts over the wind. "I can only hover for a minute before the watch spots us."
+* Drop through the Anchor House skylight -> engine_room
+* Land on the Announcing Organ tower -> broadcast
+
+# disguise
+A borrowed footman's coat, a powdered wig two sizes too big, and a silver tray: nobody looks twice at a servant. The funicular carries you up with a crate of champagne, and soon you are weaving through the gala in the Brass Exchange.
+
+Magistrate Velk holds court beneath a chandelier of crystal gears. On a chain at his waistcoat hangs a brass key with a tiny spinning gyroscope set into its bow. The guests call it his lucky charm. You recognize it from Master Pell's catalogues: a governing key.
+* Lift the key from his waistcoat -> pickpocket
+* Accuse him in front of everyone -> public_accuse
+* Slip down the service stairs -> engine_room
+
+# pickpocket
+You offer the magistrate a glass. As he reaches for it, you stumble, apologize, and steady yourself on his waistcoat. Your clever fingers find the clasp. By the time he has finished scolding you, the key is warm in your glove and you are bowing your way back into the crowd.
+
+The gyroscope hums faintly against your palm. Whatever lock it fits, it is the last thing Velk would want you to have.
+~set keystone
+* Find the Severance Engine -> engine_room
+* Head for the Announcing Organ -> broadcast
+
+# public_accuse
+You set down your tray and climb onto a chair. "Magistrate Velk means to drown the Underflue in steam tonight!" you shout.
+
+The music stops. A hundred masked faces turn toward you. Then someone laughs, and the laughter spreads. Velk smiles thinly and lifts two fingers. Guards in brass breastplates begin pushing through the crowd toward you.
+* {cipher} Read the decoded orders aloud -> broadcast
+* Bolt for the service stairs -> engine_room
+* Stand your ground and keep shouting -> end_captured
+
+# climb_chain
+You start up the Great Chain where it enters the Underflue, hooking your boots into the grooves of each giant link. The iron is slick with condensation. Lanterns float past your face, warming your cheeks for an instant before drifting on.
+
+Halfway up, the wind finds you. The chain sways, and the whole city tilts beneath your boots. Just ahead, a maintenance hatch is set into the side of a link, its wheel crusted with rust.
+* Keep climbing to the top -> chain_top
+* Crack open the maintenance hatch -> chain_hatch
+
+# chain_top
+You haul yourself onto the anchor platform at the edge of the Crown, arms shaking and palms raw from the iron. Two guards in brass breastplates are warming their hands at a brazier, not ten paces away. One of them turns, squinting into the dark.
+
+"Who goes there?" he calls, lifting a lantern on a long pole.
+* {ally} Fire a flare to call Mira -> sky_approach
+* Bluff that you are the chain inspector -> engine_room
+* Freeze and hope they look away -> end_captured
+
+# chain_hatch
+The hatch wheel shrieks but turns. Inside the link is a narrow crawlway lined with pipes, put there by the chain's builders. You wriggle forward by the light of a tiny clockwork lantern from your pocket.
+
+The crawlway branches. One duct, newer and polished, climbs toward the Anchor House, ticking faintly with the rhythm of a giant escapement. The other carries a bundle of speaking-tubes that sing with distant music: they must lead to the Announcing Organ.
+* Follow the ticking duct to the Engine -> engine_room
+* Follow the speaking-tubes to the Organ -> broadcast
+
+# engine_room
+The Severance Engine fills the heart of the Anchor House: a wall of brass drums, flywheels and release arms, each arm clamped around the end of a Great Chain. A punch-card drum turns slowly at its center. A great dial reads eleven forty.
+
+A lean man in an engineer's leather apron turns from the controls. Corvane Ashby, chief engineer of the Assembly. Beneath his soot-proof goggles you see an Underflue tattoo on his wrist.
+
+"You should not be here," he says, more tired than angry.
+* {cipher} Rewrite the punch-card drum -> reprogram
+* {keystone} Turn the stolen key in its lock -> keystone_lock
+* {!keystone} Smash the main escapement -> smash
+* Talk to Ashby -> bargain_ashby
+
+# reprogram
+You know this cipher now as well as your own name. You pull the punch-card from the drum, borrow Ashby's awl, and punch new holes nineteen columns at a time. Release becomes hold. Hold becomes lock.
+
+You feed the card back in. The great drum shudders, and every release arm clamps tighter around its chain with a sound like a cathedral door slamming. The dial ticks past midnight. Nothing lets go.
+
+But somewhere far below, the vent seals were on their own timer.
+* {union} Trust the stokers to hold the vents -> end_bound
+* {!union} Race down to the Boiler -> boiler_race
+* Tell the whole city from the Organ -> broadcast
+
+# keystone_lock
+Beneath the dial is a small brass lock shaped like a gyroscope housing. You slide Velk's key into it. The tiny gyroscope spins up to a whine, and the whole Engine seems to hold its breath.
+
+You turn the key. Every release arm locks shut with a sound like a cathedral door slamming. The dial ticks past midnight. Nothing lets go. Ashby stares at you, then at the key, and slowly lowers his wrench.
+
+But somewhere far below, the vent seals were on their own timer.
+* {union} Trust the stokers to hold the vents -> end_bound
+* {!union} Race down to the Boiler -> boiler_race
+* Tell the whole city from the Organ -> broadcast
+
+# smash
+You seize a crowbar from a tool rack and drive it into the main escapement. Gears shriek, a spring snaps, and the punch-card drum grinds to a halt. The dial stops at eleven fifty-one.
+
+Ashby swears and bends over the damage. "Ten minutes," he mutters. "I can mend this in ten minutes." Bells begin to clang across the Crown. Boots pound up the stairs toward the engine room.
+
+You have bought the city a little time, and spent your own.
+* {ally} Leap from a window for Mira's ship -> escape_sky
+* Run for the Announcing Organ -> broadcast
+* Stand and face the guards -> end_captured
+
+# bargain_ashby
+"You were born down there," you say, pointing at his tattoo. "Why help them?"
+
+Ashby wipes his hands. "Because they pay, and because I got out. I can get you out too." He leans closer. "Walk away now, say nothing, and I will report a fault in the Engine. It buys a year, maybe more. And there is a room in the Crown for a clever apprentice."
+
+Above you, the dial creeps toward midnight.
+* Accept his offer -> end_bargain
+* Remind him who he used to be -> ashby_turns
+
+# ashby_turns
+"Your family still lives down there," you say. "Doesn't it? Somebody taught you to fix things before the Assembly ever paid you."
+
+Ashby is quiet for a long moment. Then he pulls off his goggles. "My grandmother," he says. "Tanner's Row. Right beside a vent." He takes a breath. "Fine. We do this properly, and we do it fast."
+
+He opens the control panel and hands you an awl.
+* Lock the Engine together -> reprogram
+* Expose them on the Announcing Organ -> broadcast
+
+# escape_sky
+You leap from the window into nothing. For one long heartbeat there is only wind and lantern-light. Then the Gannet's Folly swoops beneath you and you crash onto its canvas deck.
+
+"Thought you might do something stupid," Mira says. Behind you, the Anchor House is alive with lamps. Ashby is surely already at work on the escapement.
+
+"Where to?" Mira asks. "We can still make the Organ. Or we can be over the mountains by dawn."
+* Fly to the Announcing Organ -> broadcast
+* Flee Quillhaven for good -> end_exile
+
+# broadcast
+The Announcing Organ is a forest of brass pipes rising above the Crown, built so the Assembly's proclamations reach every tier at once. In the control loft, a single speaking-horn hangs beside a lever marked ALL QUARTERS.
+
+You throw the lever. The pipes groan to life. Across the city, the festival music stops, and a hundred thousand people look up toward the sound of your breathing.
+
+Your voice will go everywhere. You must choose what to say.
+* {cipher} Read the Assembly's own orders aloud -> end_voice
+* {union} Call the stokers to the Anchor House -> end_stokers
+* Tell them simply what you have seen -> end_adrift
+* {!union} Lose your nerve and run -> end_captured
+
+# boiler_race
+You take the express chain-lift down, plummeting through fog and lantern-light, and burst out into the Underflue at five past midnight. The air is already thick. Along every street, the great vent shutters are grinding closed on their own clockwork, and steam is pooling waist-deep in the gutters.
+
+Families stumble out of doorways, coughing. The number one master valve stands at the heart of the Boiler district, its wheel taller than you are.
+* Ring the old fire bells -> bells_warn
+* Throw your weight on the valve alone -> end_choked
+
+# bells_warn
+You climb the old fire tower and haul on the bell rope until your palms burn. The bells boom across the Underflue, a sound older than the Assembly itself.
+
+Doors open. Stokers stumble out, rubbing their eyes. Bettany Groat shoulders through the fog and looks up at you. "This had better be real, clocksmith!"
+
+Below, the vent shutters grind ever lower, and the steam keeps rising.
+* Beg the stokers to help you -> end_mended
+* Run back and hold the valve alone -> end_choked
+
+# end_bound
+You run to the window. Far below, the vent shutters of the Underflue are frozen half-closed, each one wedged with crowbars and wrapped in chain. Tiny figures cling to them, and you can hear the stokers singing even from up here.
+
+By dawn the gentlemen of the Crown wake to find their city still chained to the one beneath it, and the Engine locked so firmly no one can undo it. Magistrate Velk is arrested by his own guards before breakfast.
+
+That spring, Master Pell's shop gets a new sign: Pell and Apprentice, Clocksmiths. Quillhaven stays one city, for better and for worse.
+END good
+
+# end_voice
+You unfold the decoded orders and read them word for word: the chain-release springs, the vent seals, the hour of midnight, the Magistrate's own signature.
+
+Across the Crown, guests rip off their masks and stare at one another. Not all of them knew. Down in the Underflue, a roar rises that you can hear through the pipes. By the time Ashby mends the Engine, a crowd of uppers and lowers together is packed around it, and nobody will let him touch the controls.
+
+Velk flees by private airship and is never seen again. The Gilded Assembly is dissolved within the month, and its first open council meets in the Boiler hall.
+END good
+
+# end_stokers
+"Stokers of the Underflue!" you cry. "Bettany Groat, it is time!"
+
+Within minutes the chain-lifts are crowded with soot-blackened workers, shovels on their shoulders, pouring into the Crown. The gala guests scatter. Bettany herself kicks open the doors of the Anchor House and plants herself before the Engine, arms folded, until the Magistrate's guards decide they are not paid enough for this.
+
+Midnight comes and goes. The Chains hold. In the morning the stokers' demands are posted on the Exchange door, and for once the Assembly reads them carefully.
+END good
+
+# end_captured
+Brass-gloved hands seize you by both arms. You struggle, but the guards are twice your size and have done this many times before.
+
+They lock you in a cell beneath the Exchange, where the walls hum with the Engine's ticking. At midnight the ticking stops. The whole building lurches upward, and through the barred window you watch the lights of the Underflue sink away beneath the clouds.
+
+Months later, the Crown drifts above a foreign sea. You are released into a city that no longer has anywhere to be, carrying a secret nobody wants to hear.
+END bad
+
+# end_choked
+You throw yourself against the master valve wheel. It moves an inch, then stops. The clockwork behind it is stronger than any one pair of arms.
+
+Steam rolls over you, hot and blinding. Someone drags you clear, coughing, into a cellar with a working air pump. Above, the Underflue fills with white fog that does not lift for three days.
+
+Most people get out through the drainage tunnels, but many homes are ruined, and Master Pell's shop is gone. The Crown stays chained, thanks to you, but the stokers never forgive the Assembly, and Quillhaven slides toward a long and bitter winter of strikes.
+END bad
+
+# end_mended
+"Please," you shout down. "The vents, the valves, all of them. I cannot do it alone!"
+
+Bettany looks at the shutters, then at you, then turns to her stokers. "You heard the clocksmith!" They swarm the valves with crowbars and chain. Some shutters jam open. Some do not. By dawn, half the Underflue is soaked and steaming, but no one has been lost.
+
+The Chains held, but the Assembly blames a mechanical fault, and Velk keeps his seat. Still, the stokers now nod to you in the street. It is not justice yet. It might be the start of it.
+END neutral
+
+# end_bargain
+You set down your tools. Ashby nods and keys a fault code into the Engine. The release arms disengage. The dial goes dark.
+
+A week later you move into a narrow room in the Crown with a window full of clouds. You fix clocks for gentlemen who never learn your name. Each night you look down through the haze toward the Underflue's glow.
+
+The Severance never comes that year. But Velk still holds his seat, the Engine still sits in the Anchor House, and you know that one day someone will mend that fault. You only hope you will be brave enough to stop it then.
+END neutral
+
+# end_adrift
+You speak plainly about the masked man, the Engine, the vents. But without proof, your voice sounds very young in the brass pipes, and Velk's men are already pounding on the loft door.
+
+Some people listen. Across the Underflue, families climb toward the high streets, away from the vents. At midnight the Chains release, and the Crown rises into the clouds with you aboard it.
+
+Below, the vents seal and the steam rises, but the streets you warned are empty. The Underflue survives, battered and furious. You spend the rest of your days in a drifting city, wondering if you said enough.
+END neutral
+
+# end_exile
+Mira turns the Gannet's Folly toward the mountains. Behind you, the lights of Quillhaven shrink to a smudge of gold.
+
+At dawn you look back and see a second smudge, higher than the first, drifting slowly east. The Crown is free. Through Mira's spyglass, the Underflue is a lake of white steam, though you can make out lines of people streaming out of the drainage tunnels.
+
+You and Mira fly cargo between distant cities for years. Every so often, you hear rumors of a floating city that never lands. You tell yourself you could not have stopped it. Most nights, you believe it.
+END neutral

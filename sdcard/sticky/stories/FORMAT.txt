@@ -1,0 +1,19 @@
+STICKY STORY FORMAT (.cyoa)  -- plain ASCII text, one file per story
+
+Header lines (top of file, before the first node):
+  TITLE: <story title, max 40 chars>
+  BLURB: <one-line description, max 80 chars>
+  START: <node id>
+
+Nodes:
+  # <node_id>            node ids: lowercase letters, digits, underscore
+  Body text. Wrap freely; the device re-wraps. A blank line starts a new paragraph.
+  ~set <flag>            (optional, own line) sets a flag when the reader enters this node
+  ~clear <flag>          (optional) clears a flag
+  * Choice text -> target_id
+  * {flag} Choice shown only if flag is set -> target_id
+  * {!flag} Choice shown only if flag is NOT set -> target_id
+  END                    marks the node as an ending (no choices). Optional: "END good" / "END bad" / "END neutral"
+
+Lines starting with // are comments.
+Every node must have at least one visible choice OR be an END.

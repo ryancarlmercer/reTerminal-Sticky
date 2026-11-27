@@ -1,0 +1,320 @@
+TITLE: The Portrait at Greyvale
+BLURB: A wasting girl, a gracious widow, and a gallery of faces that never age.
+START: start
+
+// Flags: lore (you know the frame is her anchor), ally (Reverend Penrose
+// stands with you), marked (you drank Lady Hester's cordial).
+
+# start
+Wyndmere, November 1891. The last train leaves you on an empty platform as the fog rolls up from the river, thick and yellow under the gas lamps. You are a young physician, and the letter in your coat is from Colonel Ashby: his ward, Miss Agnes Pell, is wasting away and no London man can say why.
+
+The station clock has stopped at a quarter to twelve. Beyond it the cathedral spire is only a darker shape in the murk, and somewhere a dog will not stop barking.
+
+* Go straight to the Colonel's house -> arrive
+* Take a room at the inn and ask questions -> inn
+
+# inn
+The Bell and Lantern is warm, low-beamed and nearly empty. Mrs. Dunning, the landlady, pours you tea and listens to your errand with a tight mouth.
+
+"Miss Pell," she says. "Pretty thing. Sat for her likeness up at Greyvale this summer, and she's been fading since. Lady Wraxall's very kind to the young ones." She says kind the way one says fever.
+
+In the corner an old man in a sexton's coat watches you over his pipe.
+
+* Join the old sexton by the fire -> sexton
+* Thank her and go on to the Colonel's -> arrive
+
+# sexton
+His name is Gideon Marsh, and he has dug graves at St. Aldric's for fifty years. He speaks low.
+
+"Greyvale's Long Gallery is full of faces, doctor. Painted over a hundred years, all by one hand. Not one of them has faded. And not one of those folk ever got a proper burial." He taps the pipe. "Her ladyship keeps them in the frames, see. Gilt frames, all the same. My grandfather said the canvas is only the face. The frame is the cage. Break the cage and the bird flies home."
+~set lore
+* Thank him and go to the Colonel's house -> arrive
+* Go to St. Aldric's to learn more -> curate
+
+# arrive
+Ashby House is cold despite the fires. Colonel Ashby, stiff-backed and grey, takes you up to a sickroom where a girl of nineteen lies against the pillows, pale as candle wax.
+
+A lady sits beside her, holding her hand: tall, dark-haired, in mourning silk, with a face of extraordinary calm. "Lady Hester Wraxall," the Colonel says. "Our neighbour. She has been an angel."
+
+Lady Hester rises and offers a gloved hand. "You must dine with me at Greyvale tomorrow, doctor. We shall put our heads together for poor Agnes."
+* Examine Agnes at once -> exam
+* Accept the invitation and call on Greyvale -> dinner
+
+# exam
+Her pulse is thread-thin and slow. There is no wound, no rash, no fever. But her lips are rimed with a faint frost, and when you hold a hand mirror to her mouth the mist of her breath forms and then drains away toward the window, as if pulled.
+
+Her pillow smells of linseed oil and turpentine. Agnes opens her eyes and whispers, "She is finishing me. One more sitting and I shall be done."
+
+Then she sleeps, and will not be woken.
+* Search her room for some explanation -> diary
+* Sit watch beside her through the night -> vigil
+
+# diary
+In the writing desk you find a little leather diary. The early pages are full of parties and bonnets. Then, in July: "Lady H. is painting me. She says I have a face worth keeping."
+
+Later, shakier: "Each time she adds colour to the canvas I feel it leave my cheeks. She told me the frame was made for me alone, gilt and carved with ivy. She said a frame holds what a body cannot."
+
+The last entry is a single line. "She asks at the window now. I keep saying yes."
+~set lore
+* Keep watch over Agnes tonight -> vigil
+* Go to Greyvale and see this painting -> dinner
+
+# dinner
+Greyvale stands above the town in its own private fog. The dining room glitters with candles, and a dozen guests talk of hunting, the Queen's health and the price of coal. No one seems to notice that their hostess eats nothing.
+
+Lady Hester seats you at her right hand. When the plates are cleared she pours you a small glass of something dark and fragrant from a crystal decanter.
+
+"A cordial of my family's," she says. "It keeps the river damp from the chest. I insist." Every eye at the table turns politely toward you.
+* Drink it, so as not to give offence -> drink
+* Decline as gracefully as you can -> decline
+
+# drink
+It tastes of plums and cold iron, and it goes down like warm honey. For a moment the candles swim. When they steady, Lady Hester is smiling at you as though you have just told her a secret.
+
+The room feels very close. You are suddenly aware of her voice under the chatter, as clear as if she spoke into your ear, though her lips do not move. Such a good guest, it says.
+
+"Come," she says aloud, rising. "You must see my gallery. Everyone must see my gallery."
+~set marked
+* Follow her to the Long Gallery -> gallery_tour
+* Plead a headache and slip off to the church -> curate
+
+# decline
+"You are very kind, but a doctor must keep a clear head." You set the glass down untouched.
+
+The table goes quiet for half a breath. Then Lady Hester laughs, a pretty and perfectly measured laugh, and the conversation flows again. But her eyes rest on you a moment too long, the way a cat watches a door.
+
+"How prudent," she says. "Then you shall have the clearest view of my gallery. Come."
+* Follow her to the Long Gallery -> gallery_tour
+* Excuse yourself and go to the parish church -> curate
+
+# gallery_tour
+The Long Gallery runs the length of the house, lit by gas jets turned low. Faces line both walls in identical gilt frames carved with ivy: a boy in a powdered wig, a girl in a Regency gown, a young officer in scarlet. Every one is fresh and vivid. Every one looks frightened.
+
+At the far end, on an easel, stands a portrait of Agnes Pell. It is nearly finished. Her cheeks in the paint are rosier than you have ever seen them in life.
+
+"My little family," Lady Hester murmurs. "I do so hate to lose anyone."
+* {lore} Study the Agnes canvas and its frame -> canvas_study
+* Admire it politely and take your leave -> feign
+* Leave at once and seek out the parish priest -> curate
+
+# canvas_study
+You lean close to the easel. The paint is wet, and faintly warm, and as you watch, the colour in the painted cheek deepens by the smallest degree. The frame is not quite closed: one corner of the gilt ivy is still unjoined, the last piece lying on the ledge beside a little pot of gold leaf.
+
+The cage is not yet shut. There is still time.
+
+You feel a breath of cold on your neck. Lady Hester stands directly behind you, though you heard no step on the boards.
+
+"You have an eye for detail, doctor," she says softly.
+* Praise the work and feign innocence -> feign
+* Tell her you know what she is -> confront_early
+
+# feign
+"Remarkable," you say. "One would swear she might step out of it."
+
+"One would," Lady Hester agrees. She walks you to the door herself, her hand light as frost on your sleeve. "Do come back. I should so like to paint you. You have such a lively face."
+
+The front door closes behind you. The fog has thickened while you were inside, and every gas lamp on the hill wears a halo like a drowned moon. Somewhere behind you, a window at Greyvale goes dark.
+* Hurry back to sit with Agnes tonight -> vigil
+* Go to the church and find the parish priest -> curate
+
+# confront_early
+"I know what you are," you say. "And I know what that frame is for."
+
+She does not deny it. Her face does not change at all, which is worse. "Then you know you are a guest under my roof," she says, "and that I would never harm a guest. Manners, doctor. They are all that separate us from the beasts."
+
+She opens the gallery door for you. "But you are not under my roof at Ashby House. Do sleep well."
+
+You walk out into the fog with her laughter following you down the stairs.
+* Run to Agnes before nightfall deepens -> vigil
+* Find the parish priest first -> curate
+
+# curate
+St. Aldric's is cold and smells of damp stone and candle wax. The Reverend Thomas Penrose is young, short-sighted and deeply sceptical, until you mention Greyvale. Then he goes pale and fetches the parish registers.
+
+His finger stops on a line from 1794. Hester Anne Wraxall, aged thirty-one, laid to rest in the family vault. Beneath it, in another hand, someone long dead has written: vault found open.
+
+"I have heard things from my old parishioners," he says. "I took them for stories." He lifts a heavy brass hand bell from the vestry shelf. "No more stories. Tell me what you need."
+~set ally
+* Plan to enter Greyvale tonight together -> night_return
+* Ask him to join your watch over Agnes -> vigil
+
+# vigil
+Midnight at Ashby House. The fire has burned low, and Agnes breathes in tiny, shallow sips. The fog presses white against the window glass until the room feels like the inside of a pearl.
+
+Then, very gently, someone taps on the pane. A woman's voice, warm and coaxing, speaks through the glass. "Agnes, darling. May I come in?"
+
+Agnes stirs. Her lips begin to shape a word.
+* Bar the window and hold it shut until dawn -> hold_window
+* {marked} The voice is calling your name now -> marked_call
+* {ally} Signal Penrose, waiting in the hall below -> bell_watch
+
+# hold_window
+You throw the sash lock, drag the washstand across, and press your back to the shutters. "No," you say aloud, over and over, whenever Agnes tries to speak. "She says no."
+
+The tapping becomes scratching, and the scratching becomes a long, patient silence that is worse than either. Then, at last, a grey dawn seeps through the fog and the presence goes.
+
+Agnes is alive, but greyer than before. You understand now that you cannot win by waiting. The painting must be dealt with, and soon.
+* {!ally} Go to the church and seek help first -> curate
+* Go to Greyvale tonight and end this -> night_return
+
+# marked_call
+The voice slides from the window into your own head, warm as the cordial. Doctor. You are so tired. Come and sit for me, and I shall leave the girl be. Is that not a fair exchange? You are a physician. You save lives.
+
+Your hand is already on the latch. It would be so easy. The fog outside is soft and white and kind.
+
+Somewhere far off, the cathedral bell tolls one.
+* Plunge your hands into the cold washbasin -> hold_window
+* Open the window and go to her -> sitting
+
+# bell_watch
+You rap on the floor. Penrose bounds up the stairs with the brass bell in his fist and rings it at the window, loud and clean and furious.
+
+The voice outside breaks off into a hiss. Through the fog you glimpse a tall shape in mourning silk recoil as though struck, then dissolve back into the white.
+
+"Church bells," Penrose pants. "The old parishioners said she would never come to service. I thought it was a joke about her piety." He sets the bell down, his hands shaking. "She will be back. We should go to her, before she does."
+* Go to Greyvale with Penrose tonight -> night_return
+* Bar the window and wait out the night -> hold_window
+
+# night_return
+Greyvale at night is a black shape with a single lit window, high in the Long Gallery. The gardener's door is unlocked, as though you are expected. Inside, the house smells of beeswax, lilies and something older underneath.
+
+The great staircase rises into darkness. Beside it, a narrow servants' stair leads down toward the cellars, and from below comes a faint sound, like many people breathing very slowly together.
+* Climb the stairs to the Long Gallery -> gallery_night
+* Creep down to the cellars first -> cellar
+
+# cellar
+The cellar is a long vaulted room, and it is full of people. They stand in rows like wine bottles in a rack, men and women and children in the clothes of a dozen decades, eyes open, utterly still. Their chests rise once a minute.
+
+These are the sitters from the gallery, kept but not alive. As you pass, a young officer in faded scarlet turns his eyes toward you. His lips move without sound, and you read them.
+
+Not the canvas. The frame. Break the frame.
+
+Then his eyes slide past you, toward the stairs, and fill with fear.
+~set lore
+* Hurry up to the Long Gallery -> gallery_night
+* Flee back to Ashby House to guard Agnes -> vigil
+
+# gallery_night
+The gallery is lit by a single candle on the easel. The portrait of Agnes is finished now except for one small corner of the gilt frame, which lies unjoined on the ledge with a brush still wet beside it. A painter's knife rests on the palette.
+
+Lady Hester is not here. Through the tall windows you see the fog moving against the wind, drifting down toward Ashby House. She has gone to fetch her sitter for the last time.
+
+You have minutes, perhaps less.
+* {lore} Take the fire iron to the gilt frame -> frame_break
+* Slash the canvas with the painter's knife -> slash
+* Lift the painting and carry it out of the house -> carry
+
+# frame_break
+You bring the iron down on the carved ivy. The gilt cracks with a sound like a bone, and every portrait in the gallery shudders on its nail. You strike again. Down in the cellar, someone begins to weep.
+
+A shriek splits the fog outside. The windows burst inward in a gust of cold white air, and Lady Hester is in the room, her hair loose, her face no longer calm. Lines are spreading across her skin like crazing on old varnish.
+
+"Stop," she says, and her voice is a command.
+* {marked} Her voice stills your hands -> thrall_end
+* Bring the iron down one last time -> hester_unmade
+
+# slash
+You drive the knife into the canvas. It goes in like cutting cold butter, and the paint bleeds darker colour around the blade.
+
+Far below, through the fog, you hear a girl scream. Agnes. Your stomach turns over. You pull the knife free and watch the slash close slowly, like a ripple on still water, the painted face unharmed.
+
+The canvas is not the thing. You have only hurt her.
+
+Behind you, the gallery door clicks softly shut.
+* Turn and face whoever has come in -> hester_returns
+* Snatch up the painting and run -> carry
+
+# hester_returns
+Lady Hester stands in the doorway with fog curling from her skirts. She regards the knife in your hand with mild reproach, as one might regard a child with muddy boots on the carpet.
+
+"You came into my house uninvited," she says. "You have damaged my property and wounded my guest. In my mother's day such a person would be horsewhipped. But I am a modern woman, doctor. Let us be civilised."
+
+She takes one gliding step toward you.
+* {marked} Do as her voice tells you -> thrall_end
+* {ally} Shout for Penrose on the stairs -> bell_rescue
+* Ask what she wants in exchange for Agnes -> bargain
+
+# bargain
+"A fair question." Lady Hester touches the frame on the easel lovingly. "Agnes is a sweet face, but a little dull. Yours is far more interesting. Sit for me, doctor, and I shall unpaint her tonight. She will wake tomorrow with roses in her cheeks and no memory of me."
+
+She lifts a fresh canvas, already primed, already framed in gilt ivy. "One life for one life. You have taken an oath to preserve life, have you not?"
+
+Behind her, the candle gutters. The oil lamp on the side table burns steadily.
+* Accept, and sit for her portrait -> sitting
+* Hurl the oil lamp into the paintings -> fire
+
+# fire
+The lamp shatters across the easel and the canvases beside it. Old varnish catches like dry straw. Lady Hester screams, not in pain but in grief, and throws herself at the burning frames, trying to beat out the flames with her bare hands.
+
+You run. Smoke chases you down the stairs and out into the fog, and behind you Greyvale lights the sky orange for miles.
+
+By morning the house is a shell. No body is found. Agnes lives, but she wakes strange and silent, and sometimes she stands at her window at dusk, as if waiting for a knock. The town whispers that the young doctor set the fire. You leave Wyndmere within the month, and you never sleep with a window unlatched again.
+END neutral
+
+# sitting
+You sit in the velvet chair. The candlelight is soft, and Lady Hester's brush moves with long, caressing strokes, and the tiredness you have carried for years drains gently out of you into the canvas.
+
+She keeps her word. Agnes wakes the next morning with roses in her cheeks, and never remembers Greyvale at all.
+
+You remember everything. You remember it from a gilt frame carved with ivy, at the end of the Long Gallery, while guests stroll past with their glasses of cordial and say what a lively face you have.
+END bad
+
+# thrall_end
+Your fingers open of their own accord. The iron falls to the boards with a dull clang. The cordial you drank at her table is in your blood, and her voice is in your blood with it.
+
+"Good," she says, quite gently. "Such a good guest."
+
+Agnes dies in her sleep before the week is out, and the Colonel thanks you for all you did. You stay on in Wyndmere. Lady Hester needs a physician, after all, someone discreet to sign certificates for the young ones who fade. You sign them in a neat, steady hand, and every night you dream of fog.
+END bad
+
+# bell_rescue
+"Penrose!" you shout. The brass bell answers from the stairwell, clanging fit to wake the dead, and the young priest bursts in ringing it with both hands.
+
+Lady Hester reels as though the sound were fire. She claws at her ears, her careful face cracking into something older and hungrier. "The frame," Penrose gasps between peals. "The old register said she was buried with an empty gilt frame. It is her anchor. Break it!"
+
+You seize the fire iron, and while the bell holds her at bay, you swing.
+* Smash the gilt frame to splinters -> hester_unmade
+* Snatch the painting while she reels -> carry
+
+# hester_unmade
+The frame flies apart. Lady Hester gives a long, soft cry, and the cracks race across her face until she is nothing but a fine dust of old pigment, ochre and lead white and vermilion, drifting to the floor in the candlelight.
+
+One by one the portraits on the walls fade to blank canvas. Down in the cellar, the kept ones lie down at last, and sleep.
+
+At Ashby House, Agnes Pell sits up in bed and asks, quite crossly, for toast. By spring she is walking in the cathedral close with colour in her cheeks, and the fog that comes up from the river is only fog again.
+END good
+
+# carry
+You lift the painting, frame and all, and stagger with it down the great staircase and out into the night. It is heavier than wood and canvas ought to be, as though a sleeping girl were folded inside it.
+
+The fog swallows Greyvale behind you. You make for the town, for the cathedral, for anywhere with stone walls and old prayers. Your boots ring on the cobbles. Ahead lies the old river bridge, and on the far side, faintly, the dark bulk of St. Aldric's.
+
+Behind you, a woman's voice is calling, sweet and reasonable.
+* Hurry on to the river bridge -> bridge
+* Hide in an alley until her voice passes -> bridge
+
+# bridge
+Halfway across the bridge, the fog parts. Lady Hester stands at the far end, between you and the church, her mourning silk stirring in a wind you cannot feel.
+
+"Give her back to me, doctor," she says. "She is mine. I made her lovely. What will she be without me? A plain girl in a cold house, growing old."
+
+The black water slides past beneath you. The painting is so heavy in your arms.
+* {!marked} Charge past her toward the church doors -> church
+* {marked} Her voice turns your feet back to Greyvale -> thrall_end
+* Throw the painting into the river -> river_end
+
+# church
+You lower your head and run straight at her. She does not move aside; she simply is not there when you arrive, and her scream follows you up the church steps. You crash through the doors of St. Aldric's and lay the painting on the altar.
+
+You keep vigil until dawn. When the sun breaks through the fog and pours through the east window, the coloured light falls across the canvas, and the paint begins to pale. By full morning it is blank, and the gilt frame has tarnished to dull brass.
+
+Agnes wakes that day, hungry and laughing. Greyvale stands empty from then on. No one in Wyndmere ever sees Lady Hester again, though for years the old sexton leaves the church bell rope within easy reach.
+END good
+
+# river_end
+You heave the painting over the parapet. It strikes the black water flat, turns once, and sinks without a ripple. Lady Hester's cry is terrible, and then she is simply gone, and the fog with her.
+
+Agnes lives. She recovers slowly, and never quite fully, a quiet woman who feels the cold too much. Greyvale is shut up and sold.
+
+Two years later, in a London gallery, you pass a new portrait of a young man, painted in a familiar sure hand, framed in gilt carved with ivy. The card says it is the work of a Mrs. H. Ware, newly come from the country. You stand before it a long time.
+END neutral

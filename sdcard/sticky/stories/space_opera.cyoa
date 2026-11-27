@@ -1,0 +1,329 @@
+TITLE: The Lantern of Ise
+BLURB: A salvager, a stolen key, and an ancient engine that can close the stars.
+START: start
+
+// Flags: mercy (rescued Lt. Pell Hesk), ally (joined Odile Marrow),
+//        glyphs (learned the truth of the Choir)
+
+# start
+You are elbow-deep in the gutted engine bay of a Concord cruiser, three hundred kilometers into the Varrow Drift, when the crystal starts to hum. It is the size of your fist and it sings in a key your teeth do not enjoy.
+
+"Captain," says Abacus, your ship's mind, over the suit channel, "that object is either priceless or a bomb. I am contractually obliged to recommend we find out which from a distance."
+
+Your little hauler, the Low Expectations, waits outside the hull breach. Somewhere below, a distress beacon pings from an escape pod that has no business still working.
+* Bag the crystal and scan it -> key_scan
+* Follow the beacon to the escape pod -> pod
+
+# pod
+The pod is wedged between two buckled ribs of the cruiser, frost thick on the viewport. You wipe it clear with a glove. Inside, a young officer in Concord blue blinks back at you, lips cracked, oxygen gauge kissing zero.
+
+His name patch reads HESK. Abacus whistles. "That is the surname of Admiral Corvane Hesk, the Iron Comb of the Meridian Concord. Rescuing his relatives is either very wise or very stupid."
+
+Clipped to the pod's console is a Concord fleet codebook, the kind smugglers would trade a moon for.
+* Haul the officer aboard -> pod_rescue
+* Pocket the codebook, leave the beacon on -> pod_codes
+
+# pod_rescue
+~set mercy
+You cut him out and drag him through your airlock. He drinks half your water ration before he can talk.
+
+"Lieutenant Pell Hesk," he rasps. "Sixth Picket. We were carrying that crystal to my uncle when the reactor went. Thank you. Truly. He will want it back, you know."
+
+"He can file a claim," you say.
+
+Pell laughs, then winces. He is younger than you thought, and much less smug than his uniform. He looks at the crystal in your salvage bag the way a man looks at a storm he once tried to bottle.
+* Ask Abacus to scan the crystal -> key_scan
+* Skip the scan and burn for Calloway -> freeport
+
+# pod_codes
+You unclip the codebook and tuck it in your suit. The officer watches you through the frost, eyes wide, but the beacon is strong and a Concord picket will surely be along. Surely.
+
+"Very pragmatic," says Abacus, in the tone it reserves for things it will bring up later.
+
+Back aboard, you flip through the codebook. Patrol routes. Recognition ciphers. Half of it is the Concord's dreary poetry about order and obedience. You set it aside and turn to the real prize humming in your salvage bag.
+* Scan the crystal -> key_scan
+* Burn for Freeport Calloway now -> freeport
+
+# key_scan
+The scanner chirps, then sulks, then produces a picture that makes Abacus go very quiet.
+
+"That is a seed-key of the Hollow Choir," it says at last. "The Choir built the starlanes, Captain. Every jump route in the galaxy. They vanished eight thousand years ago and left one engine behind: the Lantern of Ise, adrift past the Varrow. This key wakes it. The legends say it can open lanes, or close them."
+
+Your sensor board lights up like a festival. Twelve Concord warships drop out of the lane, led by the flagship Unbending Verdict.
+
+"I believe," Abacus adds, "they would like their rock back."
+* Run hot for Freeport Calloway -> freeport
+* Kill power and hide in the wreck -> hide
+
+# hide
+You nose the Low Expectations into the cruiser's cracked spine and power down to a whisper. The cabin goes cold. Through the viewport you watch the Unbending Verdict slide past, a cathedral of guns, its searchlights combing the debris.
+
+"They are running a fine-grain sweep," Abacus whispers, which is pointless, since sound does not carry in vacuum. "We have perhaps four minutes before they find our heat signature."
+
+Your hand rests on the throttle. Your other hand finds the flare launcher.
+* {mercy} Let Pell call his uncle -> parley
+* Dump flares and bolt for Calloway -> freeport
+
+# parley
+Pell takes the comm like it might bite him. "Uncle. It is Pell. I am alive. The salvager saved me."
+
+The screen fills with Admiral Corvane Hesk: silver hair, a jaw like a closed door. "Then I owe them a courtesy," he says. "Captain, give me the seed-key and I will give you a full pardon, a new ship, and my thanks. With the Lantern I will lock every lane but ours. No more pirates. No more rebel fleets. Peace, at last."
+
+"Peace with one door," Pell mutters, "and he holds the key."
+
+The Admiral waits. He is not a man used to waiting.
+* Accept the Admiral's offer -> hesk_deal
+* Refuse politely, then run for it -> freeport
+
+# hesk_deal
+They bring you aboard the Unbending Verdict with full honors, which is to say a great many marines stand very straight near you. Pell is whisked off to the infirmary with a look over his shoulder you cannot quite read.
+
+Admiral Hesk walks you through the flagship's spotless halls. "Sentiment is a luxury," he explains, "and the galaxy cannot afford it. One authority. One set of lanes. You will be remembered as the salvager who ended the age of chaos."
+
+The fleet jumps for the Lantern. You notice the bridge's lane-drive junction is guarded by exactly one bored ensign.
+* Slip away and sabotage the lane drive -> sabotage
+* Stand at the Admiral's side -> end_iron
+
+# sabotage
+You excuse yourself to find the facilities, which is technically true, and then find the lane-drive junction instead. The bored ensign is easily distracted by Abacus, who calls him from a fake supply office about a missing crate of boots.
+
+Three cut cables later, the Unbending Verdict will not be jumping anywhere for a while. Nobody notices yet. The fleet settles into orbit around the Lantern of Ise, and the Admiral takes you and a squad of marines across in his shuttle.
+
+The Lantern is impossible: a moon of glass and music, every surface ringing faintly. Hesk leads you straight into its depths.
+* Follow Hesk to the Lantern's heart -> hesk_heart
+* Wander off toward a glowing side hall -> gallery
+
+# hesk_heart
+The heart chamber is a sphere of light around a single empty socket. Hesk's marines fan out. Pell is here too, pale but standing, having talked his way out of the infirmary.
+
+"Insert the key, Captain," the Admiral says. "Set the Lantern to seal every lane but the Concord's routes."
+
+The walls around you are covered in murals of the Choir, tall and thin and sorrowful, and the murals seem to be telling a story. Hesk is too busy gloating to look at them. You could stall him a while.
+* Insert the key as ordered -> end_iron
+* Stall and study the murals -> gallery
+* Step to the socket on your own terms -> heart
+
+# freeport
+Freeport Calloway is a hollowed comet stuffed with ten thousand people who dislike authority, and you arrive with sirens still ringing behind you. The Concord will not storm Calloway, not yet. That would take paperwork.
+
+In the docking market, two people want to see you. Odile Marrow, captain of the Tidewright Compact's raider flotilla, sends a note that says only: I hear you have something shiny. And old Brother Quillon, the station's archivist, sends a cup of tea and a sketch of Choir glyphs that match the markings on your key.
+* Meet Odile Marrow -> odile
+* Visit Brother Quillon's archive -> archivist
+
+# odile
+~set ally
+Odile Marrow has a scar through one eyebrow and a laugh you can hear across a cantina. "The Concord wants to lock the lanes," she says. "We want to throw them all open. Every world free to trade, travel, run, rebel. Help us and my flotilla rides with you to the Lantern."
+
+She sticks out a hand. Her grip is warm and absolutely certain. You find yourself shaking it before you have entirely decided to.
+
+"Two hours," she says. "Then we fly."
+* {!glyphs} Visit Brother Quillon first -> archivist
+* Head for the Lantern of Ise -> lantern_approach
+
+# archivist
+~set glyphs
+Brother Quillon's archive is a cave of paper, a stubborn rebellion of its own. He pours tea and studies your key through a magnifier.
+
+"Everyone thinks the Lantern is a weapon," he says. "It is a lock. The Choir did not vanish, Captain. They became the lock. Beyond the galaxy's edge lives a hunger they called the Unsung, and the starlanes are woven into a ward against it. Open them all and the ward frays. Close them for one empire and it frays too, just slower."
+
+He taps a glyph. "There is a third song. A renewal. It takes many voices."
+* {!ally} Seek out Odile Marrow -> odile
+* Head for the Lantern of Ise -> lantern_approach
+
+# lantern_approach
+The Lantern of Ise hangs in the dark past the Varrow like a chandelier for giants, a moon of glass that catches starlight and gives it back as slow, humming color. A debris ring of broken Choir sentinels circles it.
+
+And there, already, are the Concord's warships, fanning into a blockade with the Unbending Verdict at their center.
+
+"Good news," says Abacus. "We found it. Bad news: so did everyone."
+* {ally} Signal Odile's flotilla to engage -> battle
+* Thread through the debris ring -> sneak
+
+# battle
+Odile's raiders come screaming out of the lane, mismatched, patched, glorious, and slam into the Concord's flank. The blockade buckles. Through the chaos you see a gap to the Lantern's docking spires.
+
+Then Odile's flagship, the Grinning Debt, takes a broadside and starts to tumble, venting air in a long white plume.
+
+"Captain," says Abacus, "I can get us to the Lantern or to her. Not both. Not in time."
+* Break off and rescue Odile's crew -> rescue_odile
+* Trust her to survive and dock -> inner_gate
+
+# rescue_odile
+You swing the Low Expectations around in a turn that makes Abacus file a formal complaint. Grapples catch the Grinning Debt's escape hatch and you haul thirty raiders aboard, including Odile, who is swearing magnificently and bleeding from one ear.
+
+"You idiot," she says, and hugs you so hard your ribs creak. "You beautiful idiot."
+
+By the time you finally dock at the Lantern, the Admiral's shuttle is already moored at the main spire. Hesk got there first.
+* Hurry to the Lantern's heart -> hesk_first
+* Take the quieter back passages -> inner_gate
+
+# sneak
+You kill the running lights and thread the Low Expectations through a graveyard of broken sentinels, each one a hundred meters of shattered glass and silent limbs. Abacus counts the gaps aloud in a soothing voice that is not at all soothing.
+
+Halfway through, one of the sentinels is not broken. Its single great eye kindles and swings toward you, and a pulse of light washes over your hull, slow and questioning, almost like a voice. It is waiting for an answer.
+* {glyphs} Answer in Choir glyphs -> sentinel_talk
+* Fire on the sentinel -> sentinel_fight
+* Power down and drift past it -> drift
+
+# sentinel_talk
+You flash the sentinel the renewal glyph Brother Quillon showed you, pulsing your running lights in its rhythm: long, short, long, a held breath.
+
+The sentinel's eye dims to a gentle gold. Then, with the dignity of a very old butler, it turns and leads you through the debris, past the Concord blockade, which cannot see you in its shadow, and straight to a hidden aperture at the Lantern's core.
+
+"I take back everything I ever said about archivists," Abacus murmurs.
+* Enter the Lantern's heart -> heart
+* Detour through the lit side passage -> gallery
+
+# sentinel_fight
+Your little forward cannon spits light. The sentinel's eye cracks, flares, and goes dark, and for a moment you feel quite pleased with yourself.
+
+Then every broken sentinel in the ring twitches. A low note rolls through the Lantern, felt in the deck plates more than heard. Far off, the Concord fleet turns toward the disturbance.
+
+"You have rung the doorbell," says Abacus, "with a hammer. We should go inside before the neighbors arrive."
+* Dock at the nearest spire -> inner_gate
+* Dock and follow the cold air vents -> gallery
+
+# drift
+You cut everything: engines, lights, even Abacus, who protests until the very last millisecond. The cabin goes black and cold. The sentinel's eye sweeps over you, lingers, and moves on, as if deciding you are just more debris.
+
+You coast on momentum for eleven long minutes, breath fogging, until the Lantern's glass flank looms up close enough to touch. When you bring the systems back online, Abacus says, "I dreamed of sheep. Is that normal?"
+* Dock at a quiet spire -> inner_gate
+* Slip in through a dark maintenance vent -> gallery
+
+# inner_gate
+Inside, the Lantern sings. The halls are glass worn smooth by nothing you can name, and every step you take rings like a bell in a distant room. The air is thin but breathable, as if the place had been expecting guests.
+
+The corridor ends at a great door carved with spiraling glyphs. A faint draft of cold air breathes from a side passage to your left, carrying the smell of dust and old stone.
+* {glyphs} Read the glyphs aloud -> heart
+* Force the door with your cutter -> trap
+* Follow the cold draft -> gallery
+
+# trap
+Your cutter bites into the door and the whole Lantern answers with a shriek. The floor flips like a coin. You tumble into a sealed chamber where light pours through you, full of memories that are not yours: tall singers on a dying world, a darkness at the galaxy's edge, a choice.
+
+When the visions let you go, an hour has passed. You crawl out, dizzy, and find the main passages full of Concord bootprints. The Admiral has beaten you inward.
+* Stumble on toward the heart -> hesk_first
+* Chase the source of the visions -> gallery
+
+# gallery
+~set glyphs
+The passage opens into a long gallery of murals, glass-on-glass, lit from within. They tell the story without words: the Hollow Choir, tall and thin, singing the starlanes into being. A darkness pressing at the galaxy's rim, the Unsung, all teeth and silence. The Choir giving their voices, their very selves, to weave the lanes into a ward.
+
+The final panel shows a key, a socket, and many small figures from many worlds singing together to renew the ward. You understand. The Lantern is not a weapon. It is a lock that needs a choir.
+* Go to the Lantern's heart -> heart
+* Hum the murals' melody and walk on -> heart
+
+# hesk_first
+The heart chamber is a sphere of light around an empty socket. Admiral Hesk stands before it, flanked by marines, and turns as you enter with a smile like a closed drawer.
+
+"Captain. You have something of mine. The Lantern will not wake without it, and I will not leave without it." The marines raise their rifles, politely.
+
+You hold the seed-key up where everyone can see it. It hums against your palm, faster now, as if it knows it is home.
+* {mercy} Look to Pell, standing behind you -> pell_speaks
+* Threaten to shatter the key -> bluff
+* Surrender the key -> end_iron
+
+# pell_speaks
+Pell steps out from behind you. "Uncle. Lower the rifles."
+
+"Pell. Step aside."
+
+"No. This captain pulled me out of a dead pod when there was nothing to gain from it. That is more than the Concord did. If peace means one empire holding every door, it is not peace. It is a very large prison with excellent paperwork."
+
+For a long moment the Admiral says nothing. Then, slowly, he gestures, and the rifles lower. "Very well," he says, sounding older. "Show me, Captain. Show me there is another way."
+* Step up to the socket -> heart
+* Show the Admiral the murals first -> gallery
+
+# bluff
+"Back off," you say, "or I crack it on the floor. Nobody gets the Lantern."
+
+Hesk studies you the way a chess player studies a pawn that has started making speeches. "You will not," he says. "You are a salvager. You cannot bear to break something valuable."
+
+He takes a step forward. The key screams in your hand. You have perhaps two seconds to decide which of you is right.
+* Smash the key -> end_shatter
+* Lose your nerve and hand it over -> end_iron
+
+# heart
+You step to the socket. The seed-key leaps from your hand and locks into place, and the Lantern of Ise wakes all at once: a sound like every bell on every world ringing together, light pouring through the glass in rivers.
+
+A voice speaks inside your skull, soft and enormous. CHOOSE THE SHAPE OF THE ROADS.
+
+Three patterns bloom in the air before you: every lane thrown open, every lane sealed save the Concord's, and a third, faint and strange, a pattern that does not look like a road at all.
+* {glyphs} Sing the Choir's song of renewal -> renew
+* Throw every starlane open -> open_lanes
+* Seal the lanes for the Concord -> end_iron
+
+# renew
+You reach for the faint third pattern and sing it, badly, in a voice that has mostly been used for haggling. The Lantern takes your voice and makes it vast.
+
+Across the galaxy the starlanes shimmer. At the rim, something huge and silent recoils. But the song is wavering. One voice is not enough to hold it. The Choir needed thousands.
+
+The Lantern speaks again: WHO WILL SING WITH YOU?
+* {ally} Call Odile's flotilla to relay the song -> end_chorus
+* {mercy} Ask Pell to rally the Concord fleet -> end_truce
+* Hold the song alone -> end_keeper
+
+# open_lanes
+You slam your will into the open pattern. Every starlane in the galaxy flares wide. On a thousand worlds, blockades fail and borders blur. For one wild moment it feels like freedom.
+
+Then the stars at the galaxy's rim begin to go out, one by one, as if something enormous is drinking them. The Lantern shudders. Its voice comes thin and cracked: THE WARD FRAYS. THE UNSUNG WAKES.
+
+The key is hot as a coal in its socket. You could still rip it free.
+* Tear the key out of the socket -> end_patchwork
+* Hold the lanes open, come what may -> end_unsung
+
+# end_iron
+The key settles into the Concord's pattern, and the Lantern sings a single cold note. Across the galaxy, starlanes snap shut like doors in a long hallway, until only the Concord's routes remain.
+
+Hesk gets his peace. Freeports starve. Rebel worlds go dark. You get a pardon, a medal, and a fine apartment on a capital world you are not allowed to leave.
+
+Years later, on clear nights, you notice stars at the galaxy's rim winking out, one by one. Nobody else seems to care. Order, after all, is very good at not looking up.
+END bad
+
+# end_shatter
+You bring the key down on the glass floor with all your strength. It breaks with a sound like a choir drawing its last breath, and the Lantern of Ise goes dark around you, light draining from its walls like water from a sink.
+
+Nobody gets the Lantern. The lanes stay exactly as they were: messy, contested, alive. Hesk goes home empty-handed and furious. You go home to a bounty on your head.
+
+The ward will hold for a few more centuries, Brother Quillon tells you later. Probably. Someone else's problem. You try very hard to believe that.
+END neutral
+
+# end_chorus
+"Odile," you gasp into the comm. "Sing. Everyone sing. Patch your comms into the Lantern and follow me."
+
+A pause. Then thirty patched-up raider ships open their channels, and a ragged, off-key chorus of smugglers, mechanics and pilots pours into the Lantern. Then Freeport Calloway joins. Then a hundred free worlds along the open lanes.
+
+The ward blazes whole. At the rim, the Unsung retreats into the long dark. The lanes stay free, guarded now by a living choir of ordinary people. Odile names her new flagship the Off-Key, in your honor. You decide to take that as a compliment.
+END good
+
+# end_truce
+"Pell," you gasp. "Get the fleet singing. All of them."
+
+Pell grabs his uncle's comm. For a terrible second the Admiral hesitates. Then Corvane Hesk, Iron Comb of the Concord, clears his throat and begins to sing, gruff and tuneless, and twelve warships of disciplined crews follow their admiral's lead.
+
+The ward blazes whole. The Unsung retreats. The lanes stay open, and the Concord now guards them as wardens rather than jailers, under a treaty Pell drafts himself. He sends you a copy with a note: It has a clause about salvage rights. You are welcome.
+END good
+
+# end_keeper
+You hold the song alone. It should be impossible, but the Lantern helps, folding your voice into its own until you cannot tell where you end and the engine begins.
+
+The ward steadies. The lanes stay as they are, free and fractious. Far away, ships keep flying, never knowing why the stars at the rim stopped going out.
+
+You stay. The Lantern needs a keeper, and you have become one. Abacus stays too, refusing to leave, reading you station gossip from Calloway every evening. It is not the life you planned. But the view is extraordinary.
+END neutral
+
+# end_patchwork
+You wrench the key free with both hands, burning your palms through your gloves. The Lantern howls, and half the lanes snap shut while the rest stay ragged and wide. The rim stops going dark. Mostly.
+
+The galaxy that follows is a patchwork: some worlds suddenly free, others suddenly cut off, every empire and rebel blaming every other. Historians will call it the Tangle and argue about whose fault it was.
+
+It was yours. You keep the cooling key on a shelf aboard the Low Expectations, just in case someone ever learns the right song.
+END neutral
+
+# end_unsung
+You hold the lanes open. Freedom, you tell yourself. Whatever comes, people will face it free.
+
+What comes is silence. It flows down the open lanes from the rim, quiet and patient, and where it passes, starlight dims and comm channels fill with nothing at all. The Lantern's voice fades to a whisper, then stops.
+
+The Concord, the Compact, the freeports: all of them turn their guns outward at last, together, against a dark they do not understand. Abacus is the last voice you hear before the hush, saying, very gently, "Captain, I think we should have read the instructions."
+END bad

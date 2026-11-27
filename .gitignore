@@ -1,0 +1,11 @@
+# Build output
+build/
+
+# Notes specific to one PC
+LOCAL_SETUP.md
+
+# Editor / OS clutter
+.vscode/
+*.tmp
+Thumbs.db
+.DS_Store

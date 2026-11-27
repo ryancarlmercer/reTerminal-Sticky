@@ -1,0 +1,311 @@
+TITLE: Snowbound on the Northern Comet
+BLURB: A sapphire vanishes from a train stuck in a blizzard. Find the thief by dawn.
+START: start
+
+// Flags: cup (drugged cocoa), keys (copied key), snow (outside tracks), gem (sapphire found)
+
+# start
+Winter, 1951. You are Sergeant Odile Fenn of the railway police, and the overnight express Northern Comet has been stuck in a snowdrift high in Harrow Pass since midnight.
+
+At two in the morning a fist pounds on your door. It is Amos Thibodeau, the conductor, gray-faced in his nightshirt and uniform cap.
+
+"Sergeant, it's the jewel courier, Mr. Arbogast. He won't wake, and his case is open. The Caldera Sapphire is gone." He glances down the dark corridor. "The plow can't reach us before dawn. Whoever took it is still aboard."
+* Go straight to the courier's compartment -> compartment
+* Question the conductor first -> conductor
+
+# conductor
+You make Amos sit on your bunk and tell it slowly.
+
+He found Arbogast at a quarter to two, on his rounds, when he noticed the compartment door unlatched. Before that he spent the night in the baggage car with the guard, playing dominoes and listening to the wind. The guard will swear to it.
+
+"The sleeper doors lock from inside, or with a master key," he says, tapping the brass key chained to his belt. "There's only the one master on this train, and it never leaves my chain. Company rules."
+
+You note that he says it with total confidence.
+* Go to the courier's compartment -> compartment
+* Check on the other passengers first -> corridor
+
+# compartment
+Compartment 7 smells of wool and lamp oil. Felix Arbogast lies slumped against the window, breathing slow and deep, a heavy sleep that is not natural. A leather case lies open on the seat, its velvet lining pressed with the empty shape of a large stone.
+
+On the shelf by the bunk sits a china cup with a dining car crest, a skin of cold cocoa in the bottom. The door lock looks undamaged.
+
+Down the corridor you hear other passengers stirring and whispering.
+* Examine the cocoa cup -> cup_exam
+* Examine the door lock -> lock_exam
+* Try to wake the courier -> courier
+
+# cup_exam
+You lift the cup and sniff. Under the chocolate there is a strong scent of cloves, and beneath that something bitter and medicinal, like the taste of a sleeping powder.
+
+Cloves are odd in cocoa. You remember the dining car menu: the steward makes his mulled wine with cloves, and keeps the spice tin in his pantry.
+
+A slip under the saucer reads in neat pencil: "Cpt 7 - cocoa - 11:00 - M.P." The dining car steward is Marcus Pell. You wrap the cup in a handkerchief and pocket the slip.
+~set cup
+* Examine the door lock -> lock_exam
+* Try to wake the courier -> courier
+* Step out into the corridor -> corridor
+
+# lock_exam
+You crouch with your pocket torch. The lock is a sturdy sleeper-car mortise, and there is not a single fresh scratch on the brass. No one picked this. The bolt was turned with a key.
+
+Arbogast would have locked himself in; couriers always do. So the thief either had the conductor's master key, or a key that works just as well.
+
+On the carpet near the threshold you spot a few tiny curls of bright metal, like shavings from a new-cut key.
+* Examine the cocoa cup -> cup_exam
+* Try to wake the courier -> courier
+* Step out into the corridor -> corridor
+
+# courier
+You fetch Dr. Ilya Brandt from compartment 4. The doctor checks Arbogast's pulse, frowns, and holds smelling salts under his nose until the courier groans awake.
+
+"Cocoa," Arbogast mumbles. "The steward brought it at eleven. I locked the door after him. I always lock it. Then... nothing."
+
+"Chloral, or something like it," Brandt says quietly. "A good dose. He will sleep it off, but someone meant him to sleep very soundly." He snaps his bag shut a little too fast, and you notice it.
+* Step out into the corridor -> corridor
+* Follow the doctor to his compartment -> brandt
+
+# corridor
+The sleeper corridor is lit by one swaying lamp. Snow ticks against the windows. Passengers peer out of their doors in dressing gowns: a stout lady in pearls, a young man with ink-stained fingers, and Dr. Brandt, watching you.
+
+Forward lies the dining car, dark except for a light in the pantry. Behind you, the lounge car where you could gather everyone together.
+
+The clock on the wall says half past two. Dawn and the plow come at seven.
+* Go forward to the dining car -> dining
+* Speak with the sleeper passengers -> passengers
+* Gather everyone in the lounge car -> gather
+
+# passengers
+Three passengers share the sleeper with the courier tonight.
+
+Lady Constance Vane, a widow in faded pearls, traveling to sell what she calls "a few old trinkets." Dr. Ilya Brandt, a physician going home from a conference, who carries a medical bag. And Tobias Reed, a young newspaper man, who has been trying to interview Arbogast since the train left the city.
+
+Each of them is awake, and each of them looks as if they would rather you talked to someone else first.
+* Talk to Dr. Brandt -> brandt
+* Talk to Lady Vane -> vane
+* Talk to Tobias Reed -> reed
+
+# brandt
+Dr. Brandt receives you in compartment 4, his bag on his knees like a shield.
+
+"Yes, I carry chloral hydrate," he says before you ask. "I am a doctor. I also know how this looks." He admits he slept poorly and walked the corridor around one o'clock, but says he saw no one.
+
+He is nervous, but nervous people are not always guilty. He offers you the bag. "Look, if you must."
+* Examine the chloral bottle -> brandt_vial
+* Thank him and return to the corridor -> corridor
+
+# brandt_vial
+The brown bottle of chloral is sealed with the chemist's wax, the seal unbroken, the label dated last week. The bottle is full to the neck. Nothing has been taken from it.
+
+You sniff the cork anyway. A sharp, pear-like smell, nothing of cloves. Whatever went into the cocoa was masked with spice, and the doctor's bag holds none.
+
+"I walked the corridor because I cannot sleep on trains," Brandt says, relieved. "I have not slept on one in twenty years."
+* Return to the corridor -> corridor
+* Go forward to the dining car -> dining
+
+# vane
+Lady Vane sits upright in compartment 6, still fully dressed, her pearls clutched in one hand.
+
+"I spent the whole evening in the lounge with that young reporter, playing rummy until past one," she says. "He cheats, by the way."
+
+A pawn ticket peeks from her handbag. She sees you notice it and closes the bag with a snap. Her face goes pink with something between anger and shame.
+* Press her about the pawn ticket -> vane_debt
+* Return to the corridor -> corridor
+
+# vane_debt
+For a long moment she says nothing. Then she sighs and lets her shoulders fall.
+
+"My late husband left debts, Sergeant. I am going to the city to sell my pearls, and I pawned the rest last month. Yes, I knew about the sapphire. Everyone on this train did. But I would not know how to steal a teacup."
+
+She hesitates. "At half past one, going back to bed, I saw the steward in the vestibule with a lantern. There was snow all over his sleeves. I thought it strange, on a night like this."
+* Check the vestibule between cars -> vestibule
+* Return to the corridor -> corridor
+
+# reed
+Tobias Reed is scribbling in a notebook by candlelight. "Sergeant! Is it true? The Caldera Sapphire, stolen on a snowbound train? This is the story of my life."
+
+He confirms the rummy game with Lady Vane until one. Afterward he could not sleep for excitement and lay listening to the storm.
+
+"About twenty to two I heard the vestibule door bang, the outside door between our car and the dining car. Somebody went out into that weather. I thought I dreamed it."
+* Check the vestibule between cars -> vestibule
+* Return to the corridor -> corridor
+
+# vestibule
+The vestibule between the sleeper and the dining car is freezing. You crack the outer door and hold up your torch.
+
+Fresh footprints, half filled with blowing snow, lead along the side of the train toward a small hatch on the dining car wall: the outside ice locker, where the steward keeps his ice cold all winter.
+
+A second, fainter line of marks wanders off toward the black pines. Wind, or a deliberate false trail? The cold bites through your coat.
+~set snow
+* Follow the faint tracks into the trees -> bad_storm
+* Follow the prints to the dining car -> dining
+* Go back inside to the corridor -> corridor
+
+# dining
+The dining car is dark except for the pantry lamp. Marcus Pell, the steward, is polishing glasses at this hour, his white jacket buttoned to the throat. A heavy ring of keys hangs at his belt.
+
+"Can't sleep either, Sergeant? Terrible business," he says smoothly. "Can I get you something hot? Cocoa, perhaps?"
+
+You decline the cocoa.
+* Question the steward -> pell_talk
+* Search the pantry -> pantry
+* Return to the corridor -> corridor
+
+# pell_talk
+Pell sets down his cloth. "I brought Mr. Arbogast his cocoa at eleven, as he asked. Then I closed up and went to my bunk behind the pantry. Slept like a baby until the conductor started shouting."
+
+You ask whether he went outside tonight. He laughs. "In this? I'd freeze."
+
+His cuffs, you notice, are damp and darker than the rest of his sleeves, as if something wet has dried there.
+* Ask to see his ring of keys -> pell_keys
+* Search the pantry -> pantry
+* Return to the corridor -> corridor
+
+# pell_keys
+Pell hesitates a heartbeat too long, then hands over the ring. "Pantry, linen, wine cellar, ice locker. Nothing exciting."
+
+You count them under the lamp. Four keys are old, dull, and worn smooth. The fifth is unmarked brass, its edges bright and sharp, freshly cut by hand with a file. Its shape matches the sleeper-car locks exactly.
+
+"Spare for the linen cupboard," Pell says. You do not believe him. You slip the bright key off the ring and keep it.
+~set keys
+* Search the pantry -> pantry
+* Return to the corridor -> corridor
+
+# pantry
+The pantry is narrow and spotless. On the shelf stands a tin of whole cloves, the lid loose, a few spilled on the counter. Beside it is a small brown bottle labeled "Sleeping Draught - M. Pell - take as directed." It is nearly empty.
+
+Behind the shelves, a small iron hatch is bolted shut. It opens onto the outside of the car. Through a gap you feel the freezing wind.
+* {snow} Open the hatch to the outside ice locker -> ice_locker
+* Search the linen shelves -> linen
+* Return to the dining car -> dining
+
+# ice_locker
+You draw back the bolt. The hatch opens onto a tin-lined box bolted to the outside of the car, packed with ice and drifted snow. Pell's footprints you saw from the vestibule end right beneath it.
+
+You dig with your bare hands until your fingers ache. Under the top layer of ice, wrapped in a dining car napkin, is something hard and heavy.
+
+You unfold the cloth. The Caldera Sapphire glows deep blue in your torchlight, cold as the night itself.
+~set gem
+* Return to the dining car -> dining
+* Go back to the corridor -> corridor
+
+# linen
+The linen shelves hold neatly folded napkins, tablecloths, and towels. Tucked between two tablecloths you find a train timetable with one stop circled in pencil: Kessel Junction, the first station after the pass.
+
+On the back, in the same neat pencil as the note under the cocoa saucer, someone has written: "R. will wait with the car. 8 a.m."
+
+It is not proof of anything by itself, but it tells you someone plans to leave the train in a hurry.
+* Search the rest of the pantry -> pantry
+* Return to the dining car -> dining
+
+# gather
+You ask Amos to gather everyone in the lounge car. One by one they come: Lady Vane, Dr. Brandt, young Reed, a sleepy Arbogast leaning on the conductor, and finally Marcus Pell, still in his white jacket.
+
+The lamps sway. Everyone watches you. Once you speak, you cannot unsay it. An accusation without proof will let the real thief walk off this train at Kessel Junction.
+
+Are you ready?
+* Make your accusation -> accuse
+* Not yet, keep investigating -> corridor
+
+# accuse
+You stand in the middle of the lounge car, hands in your coat pockets, feeling the weight of what you carry there.
+
+"The sapphire did not leave this train," you say. "No one could walk out into that storm and survive. The thief is in this room."
+
+Every face turns toward you. Lady Vane grips her pearls. Dr. Brandt holds his bag. Reed's pencil hovers. Pell folds his hands behind his back.
+* Accuse Marcus Pell, the steward -> acc_pell
+* Accuse one of the passengers -> acc_passenger
+
+# acc_passenger
+You turn toward the passengers. Each one had a reason to be suspected tonight: debts, a bag of sleeping medicine, a hunger for a sensational story.
+
+You weigh them one last time. The room is very quiet. Outside, the wind howls against the stalled train, and the lamp above you swings on its chain.
+
+You raise your hand and point.
+* Accuse Lady Vane -> bad_vane
+* Accuse Dr. Brandt -> bad_brandt
+* Accuse Tobias Reed -> bad_reed
+
+# acc_pell
+"Marcus Pell," you say. "You took Mr. Arbogast's cocoa to him tonight. You are the one who stole the Caldera Sapphire."
+
+Pell's smile does not move. "I bring cocoa to half the train, Sergeant. That makes me a waiter, not a thief. Unless you have something more than a suspicion, I'd like to get back to my glasses."
+
+Everyone waits to see what you will lay on the table.
+* {gem} Set the sapphire on the table -> good_gem
+* {cup} Explain what was in the cocoa -> pell_cup
+* {!cup} Insist he did it, on instinct -> neutral_hunch
+
+# pell_cup
+You set the wrapped cup on the table. "Cloves in cocoa, Mr. Pell. To hide the bitter taste of a sleeping draught. Your own draught, from the bottle in your pantry, labeled with your own name. You wrote the order slip yourself."
+
+Pell shrugs, but his hands have tightened. "So someone drugged him. The door was locked, Sergeant. You heard him. He locked it after I left. How did I get in?"
+
+Every eye turns back to you.
+* {keys} Produce the freshly cut key -> good_keys
+* {!keys} Admit you cannot explain the lock -> neutral_slip
+
+# good_gem
+You unfold the napkin. The Caldera Sapphire blazes blue in the lamplight, and the whole lounge gasps.
+
+"Wrapped in your napkin, buried in your ice locker, under your footprints in the snow," you say. "Lady Vane saw you come in from outside with snow on your sleeves."
+
+Pell looks at the stone for a long moment, then at the door, then at the storm beyond it. There is nowhere to go. He sits down heavily. "It was going to be a new life," he says.
+
+At dawn the plow breaks through, and Arbogast hugs you like a long-lost niece.
+END good
+
+# good_keys
+You lay the bright brass key beside the cup. "From your ring, Mr. Pell. Cut by hand, filed to fit the sleeper locks. The shavings are still on the carpet outside compartment 7."
+
+Pell's composure finally cracks. He glances toward the pantry, and that glance is enough. Amos and Reed hold him while you search, and you find the sapphire buried in the ice locker, right where his eyes went.
+
+The plow arrives at dawn. At Kessel Junction, the police collect Pell and the friend who was waiting with a car. Your report is short and perfect.
+END good
+
+# neutral_hunch
+"I know it was you," you say. "I can feel it."
+
+Pell turns to the room with an injured air. "You heard her. She feels it." Lady Vane sniffs. Reed writes it down with delight.
+
+With no evidence, you cannot hold him. At dawn the plow arrives, and at Kessel Junction Pell steps off the train with a small bag and a cheerful wave. Months later the sapphire turns up in a foreign auction catalog. You were right, and it did not matter. Next time, you tell yourself, look harder.
+END neutral
+
+# neutral_slip
+You open your mouth and find nothing to say about the lock. A master key? Amos never let his out of sight. A picked lock? There were no scratches.
+
+Pell smiles. "Thought so. Anyone could have doctored that cocoa on its way down the corridor."
+
+You have him for the drugging, perhaps, but not the theft. The sapphire is never found aboard, and a sharp lawyer has Pell free within the week. Somewhere, a copied key is melted down and gone. You had half the answer, and half was not enough.
+END neutral
+
+# bad_vane
+"Lady Vane. You are in debt, and you knew about the sapphire."
+
+She goes white, then furious. "How dare you!" Her bags are searched in front of everyone. There is nothing but pearls and pawn tickets.
+
+By the time the plow arrives, the lounge is in uproar and no one is watching the steward. At Kessel Junction, Pell slips quietly away into a waiting car. Lady Vane's lawyer writes to your superiors, and your career in the railway police ends with a very short letter.
+END bad
+
+# bad_brandt
+"Dr. Brandt. You carry chloral, and you were in the corridor at one."
+
+The doctor closes his eyes. "Search my bag, Sergeant. The bottle is sealed." It is. There is no sapphire anywhere among his things.
+
+While everyone argues over the doctor, the steward quietly clears the cups and slips away. At dawn, in the confusion of the plow arriving, Pell steps off at Kessel Junction and vanishes. The Caldera Sapphire is never seen again, and neither, frankly, is your promotion.
+END bad
+
+# bad_reed
+"Mr. Reed. You have hounded Mr. Arbogast for days, and you were awake all night."
+
+Reed's jaw drops. "I wanted a story, not a jewel!" His notebooks are full of headlines and nothing more. Lady Vane confirms the rummy game, loudly.
+
+The morning papers have a story after all: SERGEANT ACCUSES REPORTER, THIEF ESCAPES. Pell is long gone from Kessel Junction by the time anyone thinks to ask about him, and Reed's article about you is the most widely read thing he ever writes.
+END bad
+
+# bad_storm
+You step down into the knee-deep snow and follow the faint marks toward the pines. Within twenty steps the wind swallows the train's lights behind you.
+
+The marks vanish. Just drifting snow, shaped by the wind. You turn back, but every direction looks the same: white and roaring and black.
+
+The guard finds you an hour later, half frozen against a pine, and you spend the rest of the night wrapped in blankets by the baggage car stove. By the time you can stand, the plow has come, and the thief has left the train at Kessel Junction.
+END bad

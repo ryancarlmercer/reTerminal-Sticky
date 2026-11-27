@@ -1,0 +1,355 @@
+TITLE: The Moth Who Ate Names
+BLURB: The lamps of remembering are going dark, and something pale is hungry.
+START: start
+
+// Flags: dust (you can understand moths), ledger (you hold the old pact),
+// oath (you swore to keep Venn's secret), pledge (the town offered memories)
+
+# start
+In Quillmarrow every family has a lamp in the Lantern House, and every lamp burns with the family's names. As long as the flame lives, mothers know their children and old friends know each other's faces. You are the night keeper. You trim the wicks and you never let one die.
+
+Tonight the Morrow lamp gutters out while you watch.
+
+On the glass sits a moth as pale as milk, wings trembling, its tiny face almost a face. Somewhere below, in the sleeping street, a child begins to cry for a mother she no longer recognizes.
+* Trap the moth under your lamp-glass -> catch
+* Follow it as it slips out the window -> rooftops
+* Wake Registrar Venn downstairs -> venn
+
+# catch
+You drop the empty chimney glass over the moth. It beats against the inside, and silver dust sheds from its wings onto your fingers. The dust is cold, like frost that forgot to melt.
+
+Then you hear it. Not with your ears. A whisper settles behind your eyes, small and dry as paper turning: "Let me go, keeper. I only ate what was owed."
+
+You rub your fingers together. The dust will not wipe off. The whisper does not stop.
+~set dust
+* Listen to what it has to say -> whisper
+* Carry the jar down to Registrar Venn -> venn
+
+# whisper
+"Thirty winters," the moth says. "Thirty winters the tithe has gone unpaid. Our Mother starves. When she starves, the Fog comes up from the mere, and the Fog eats everything, not one name at a time but all of them at once. We eat lamps to keep her alive. We are sorry. We are hungry."
+
+Its voice is thin and frightened. You realize it is very young.
+
+"Ask the old man with the keys," it whispers. "Ask him why the Lantern Fair has no lottery anymore."
+* Lift the glass and follow it into the night -> rooftops
+* Keep it, and go ask the old man -> venn
+
+# rooftops
+You climb out onto the slate roofs, the town spread beneath you in blue moonlight. The moth flutters ahead, never quite out of reach, as though it wants to be followed.
+
+It leads you to the Morrow house. Through the window you see the family standing in their kitchen in nightclothes, staring at one another like strangers at a crossroads. Little Pell Morrow is crying. Beyond the house, the moth wavers and turns south, toward the reeds of Sallowmere.
+* Climb down and help the Morrows -> morrows
+* Keep following the moth to the mere -> marsh_edge
+
+# morrows
+The Morrows let you in because you wear the keeper's grey coat, and they are too frightened to refuse. None of them know each other's names. Mr. Morrow keeps apologizing to his own wife.
+
+You do the only thing the keepers are taught: you dip your thumb in lampblack and write each name on the back of each hand. Pell. Hanna. Edwin. It will not bring the memories back, but it gives them something to hold.
+
+Pell grips your sleeve. "Will it come back?" she asks. You don't know.
+* Go to Registrar Venn for answers -> venn
+* Go south to the mere, where the moth went -> marsh_edge
+
+# venn
+Registrar Osric Venn sleeps in the room beneath the lamps, as registrars always have. He is old and stooped, and when you tell him about the Morrow lamp, his face goes the color of candle wax.
+
+"Moths," he says. "Pests. Nothing more." But his hands are shaking, and his eyes keep sliding to the locked drawer of his writing desk.
+
+"We'll smoke them out," he says quickly. "Lampsmoke and bitterwort. We seal the House and drive them back into the mere where they belong."
+* Ask what he keeps in the locked drawer -> venn_drawer
+* Agree to help with the smoke -> smoke_plan
+* Slip away to search the old archive -> archive
+
+# venn_drawer
+Venn looks at you for a long time. Then he takes a small key from around his neck, but he does not open the drawer.
+
+"There is something in there that would break this town," he says. "Something I did when I was young and afraid. I did it for love, and I would do it again. If I show you, you must swear on your keeper's coat never to speak of it. Not to the town. Not to anyone."
+
+The lamps hiss softly overhead. One of them, the Farrow lamp, has begun to dim.
+* Swear the oath -> oath_sworn
+* Refuse, and demand the truth anyway -> venn_truth
+
+# oath_sworn
+You lay your hand on the grey coat and swear. Venn nods, satisfied, and opens the drawer just long enough to show you a bundle of lottery tokens, all carved with the same name: Ilse. His daughter.
+
+"She was drawn, once," he whispers. "Long ago. I burned the lottery and never held another. Now you know, and now you are bound."
+
+He presses a brass key into your palm. "The Smoke Room. Do what must be done." The oath sits on your chest like a stone.
+~set oath
+* Prepare the smoke as he asks -> smoke_plan
+* Search the archive for what he isn't saying -> archive
+
+# venn_truth
+"No," you say. "Families are forgetting their own children. I won't swear to anything I haven't seen."
+
+Venn's shoulders sag, and suddenly he looks a hundred years old. He opens the drawer and gives you a ledger bound in moth-grey leather.
+
+"The founders made a pact with the Mother of Moths," he says. "Each year, one name freely given at the Lantern Fair, chosen by lot. Thirty years ago the lot fell on my Ilse. She was six. I burned the tokens and I never held the lottery again." He covers his face. "And now the bill has come due."
+~set ledger
+* Ring the bell and tell the whole town -> town_square
+* Take the ledger to the mere yourself -> marsh_edge
+
+# archive
+The archive is a crooked room under the eaves, full of dust and the smell of old wax. You search by candlelight until, behind a loose board, you find a ledger bound in grey leather that feels faintly soft, like wings.
+
+The founders' handwriting fills the first page. A pact with the Mother of Moths: she and her children hold back the Fog of Sallowmere, and in return the town gives one name each year, freely, chosen by lot at the Lantern Fair.
+
+The last entry is thirty years old. The handwriting is Venn's.
+~set ledger
+* Confront Venn with the ledger -> venn_confront
+* Take the ledger south to the mere -> marsh_edge
+
+# venn_confront
+You set the ledger on Venn's desk. He doesn't even pretend.
+
+"Ilse," he says. "My daughter. The lot fell on her when she was six years old. Do you know what it means, to give a name? She would have lived, but she would have been no one's. Not mine. Not even her own."
+
+He looks at you with wet, stubborn eyes. "So I stopped it. And for thirty years the moths were patient. I thought perhaps they had forgotten us."
+
+Overhead, another lamp flickers.
+* Ring the bell and tell the whole town -> town_square
+* Go to the mere and face the Mother yourself -> marsh_edge
+
+# smoke_plan
+The Smoke Room is a cramped chamber at the top of the Lantern House, lined with copper pipes that run into every corner. You pack the braziers with bitterwort and lamp-tallow, the way Venn instructs.
+
+"By morning they'll be gone," he says. "Every last one."
+
+As you work, you notice pale shapes clinging to the outside of the windows. Dozens. Hundreds. They are watching you. They are not attacking. They are only waiting, the way beggars wait at a door.
+* Light the braziers -> smoke_night
+* Stop. Go to the mere before you do this -> marsh_edge
+
+# smoke_night
+The bitterwort catches and thick grey smoke rolls through the pipes. Outside, the moths whirl up like a blizzard in reverse. Some of them fall. Many of them fall.
+
+Then the whole cloud draws together into something vast, a shape like a woman made of ten thousand wings, pressed against the glass. Her face is patient and terribly tired.
+
+Venn shouts at you to add more fuel. Your hands hover over the bellows.
+* {dust} Listen. Something is pleading with you -> plead
+* Pump the bellows and finish this -> smoke_burn
+* Douse the braziers and go to the mere -> marsh_edge
+
+# plead
+The frost-dust on your fingers burns cold, and her voice fills your head, enormous and gentle.
+
+"Keeper. We stood between your names and the Fog for two hundred years. We asked one name a year. It was never stolen from you. It was given. Then the giving stopped, and we grew hungry, and we did what hungry things do. If you burn us, the Fog will have nothing to stop it."
+
+Behind you, Venn is shouting. Before you, a mother of moths is asking you to be fair.
+* Douse the fire and go to her at the mere -> marsh_edge
+* Harden your heart and keep burning -> smoke_burn
+
+# smoke_burn
+You pump the bellows until your arms ache. The smoke thickens, the great shape tears apart, and pale bodies drift down over Quillmarrow like snow. By dawn there is not a moth left alive in the valley.
+
+The Fog comes three nights later.
+
+It rolls up from Sallowmere without a sound, and nothing stands in its way. It does not eat one lamp at a time. It eats them all. By the end of the week the people of Quillmarrow walk the streets politely, kindly, as strangers. You keep trimming the wicks of lamps that no longer mean anything. You cannot remember why.
+END bad
+
+# town_square
+You haul on the curfew bell until the whole town stumbles into the square in nightclothes and shawls. You tell them everything: the pact, the Mother of Moths, the thirty years without a tithe, and the name of the man who stopped it.
+
+Venn stands beside you and does not deny a word.
+
+The crowd is frightened, and frightened people turn sharp. "He owes it," someone shouts. "Let it be his name." Others murmur agreement. Tamsin Burl, the chandler's daughter, climbs onto the well and waits for you to speak.
+* Propose that everyone gives a small memory -> crowd_offer
+* Let the crowd decide Venn's fate -> crowd_venn
+
+# crowd_venn
+You step back. It is not your place to judge, you tell yourself. The crowd decides quickly. Venn broke the pact; Venn will pay it.
+
+He doesn't fight. He only asks, quietly, whether someone will write to Ilse in the city and tell her he was sorry. No one answers.
+
+They march him to the edge of Sallowmere with torches. Tamsin catches your arm as you go. "This isn't justice," she says. "This is just relief." You walk on beside the old man anyway.
+* Let it happen -> venn_given
+* Stop them. There must be another way -> crowd_offer
+
+# venn_given
+At the edge of the reeds, the great pale Mother rises from the water and takes Osric Venn's name the way you might take a coin from an open hand.
+
+He blinks. He looks at the torches and the faces with mild, polite confusion. The lamps of Quillmarrow flare back to life one by one, and by morning every family knows itself again.
+
+Venn lives on in a little room by the mill, a gentle stranger no one visits. The town is saved. Sometimes, trimming the wicks, you wonder if it was the town that paid, or only the person easiest to blame.
+END neutral
+
+# crowd_offer
+"No one should give their whole name," you tell them. "But what if we each gave something smaller? One memory. Your first song. The smell of your grandmother's kitchen. Freely given, all of us together."
+
+The square is silent. Then Tamsin Burl unwinds a ribbon from her hair, whispers a memory into it, and ties it to an empty lantern. Pell Morrow goes next, then her mother, then the baker, then a hundred more. Even Venn adds a ribbon, his hands shaking.
+
+The lantern glows with a soft, many-colored light. They place it in your hands.
+~set pledge
+* Carry the lantern south to the mere -> marsh_edge
+* Ask Tamsin to walk the road with you -> marsh_edge
+
+# marsh_edge
+Sallowmere lies south of town, a flat silver mirror of water broken by reeds taller than a house. A low white Fog sits on the far side, very still, like an animal that is pretending to sleep.
+
+Where the causeway meets the water stands a figure made entirely of woven reeds, a lantern of marsh-fire hanging where its heart should be. It turns its head with a sound like wind through grass.
+
+"Keeper," it says. "No one has come this way in thirty years. The chapel road has a toll."
+* Speak with the reed figure -> reed_warden
+* Ignore it and wade into the fog alone -> fog_wade
+
+# fog_wade
+You step off the causeway and into the white. The water is only knee-deep, but the Fog is colder than water. It slides into your sleeves, into your ears, into the backs of your thoughts.
+
+Halfway across you try to remember your mother's face and find only a blur. You try to remember your own name and have to reach for it, like a word on the tip of your tongue.
+
+Behind you, very faintly, the reed figure's marsh-fire still glows. Ahead, the Fog thickens into a wall.
+* Turn back toward the glow while you still can -> reed_warden
+* Push on. You are nearly there -> fog_lost
+
+# fog_lost
+You push on, and on, and the Fog is kind about it. It does not hurt. It simply takes things, one at a time, so gently you barely notice: the Lantern House, the Morrows, the color of your coat, the reason you came.
+
+When the Fog finally thins, you are standing in reeds under a grey sky, and you do not know which way is home or whether you ever had one.
+
+Years later, children in a distant town tell stories about the quiet wanderer of the mere, who smiles at everyone and answers to no name at all.
+END bad
+
+# reed_warden
+"I am the Reedman," the figure says. "I keep the chapel road. The toll is a true thing, spoken aloud, that you would rather keep hidden. The marsh is built on such things. They hold the causeway up."
+
+Its marsh-fire heart flickers, waiting. You think of all the things you have never said to anyone. You think, too, of the things you have promised not to say.
+* Confess a true thing about yourself -> warden_self
+* {oath} Speak Venn's secret aloud -> warden_secret
+
+# warden_secret
+"Registrar Venn burned the lottery to save his daughter," you say. "He broke the pact. I swore I would never tell."
+
+The words leave you like a held breath. The oath that sat on your chest lifts away, and you feel lighter, and also a little ashamed, and both feelings are true.
+
+The Reedman bows. "An oath that hides a harm is a lock on the wrong door," it says. "You have opened it. Go on." The causeway rises dry and firm out of the water before you, all the way to the drowned chapel.
+~clear oath
+* Walk the causeway to the chapel -> chapel
+* Distrust it, and wade the fog instead -> fog_wade
+
+# warden_self
+You tell it something you have never told anyone: that you took the night keeper's post not out of duty but because you were afraid of being forgotten, and the Lantern House was the one place where your name was always burning.
+
+The Reedman is quiet a long moment. "That is a good toll," it says at last. "Fear honestly spoken is strong enough to stand on."
+
+The causeway rises out of the water, dry and firm, leading straight through the Fog to a drowned chapel whose steeple leans like a tired old man.
+* Walk the causeway to the chapel -> chapel
+* Distrust it, and wade the fog instead -> fog_wade
+
+# chapel
+The chapel is half sunk in the mere. Water laps across the floor, and every wall, every beam, every broken pew is covered in pale moths, so many it looks like the inside of a snowdrift.
+
+At the altar they rise together into the shape of a woman taller than the doorway, with a face woven of soft wings. The Mother of Moths. Up close you can see how thin she is, how her edges fray and drift away like ash.
+
+She bends toward you. Her many eyes are not cruel. They are hungry.
+* {dust} Speak to her in the whisper-tongue -> hesk_talk
+* {!dust} Try to speak to her anyway -> hesk_mute
+* {pledge} Hold out the town's lantern of ribbons -> hesk_pledge
+
+# hesk_mute
+You speak, but she only tilts her great head. Your words are just noise to her, the way a moth's wingbeat is just noise to you. She reaches a long, many-winged hand toward your face, and you understand what she wants. A name. Any name. Yours is nearest.
+
+You could run. You could give her what she reaches for. Or you could try to show her something she will recognize.
+* Let her take your name -> own_name
+* {ledger} Hold up the founders' ledger -> hesk_talk
+* Turn and flee back across the causeway -> flee_marsh
+
+# flee_marsh
+You run. The causeway softens under your feet, and the Fog follows you all the way back to Quillmarrow like a dog that thinks it is being led home.
+
+By the time you reach the Lantern House, a dozen more lamps have gone dark. From the street come the sounds of confused voices, people knocking on the wrong doors, asking strangers if they know where they live.
+
+Your heart is pounding. Running did not fix anything. It only bought a little time.
+* Wake Registrar Venn and demand answers -> venn
+* Gather your courage and go back to the chapel -> chapel
+
+# hesk_talk
+Her voice pours into you, vast and tired. Somehow you understand her now.
+
+"Two hundred years we have held back the Fog," she says. "Each year your town gave us one name, freely. It is not death, keeper. A given name becomes one of my children, a guardian at the edge of the white. But a gift must be given. We cannot simply take, or we become the Fog ourselves."
+
+She sinks a little. "Thirty years without a gift. I am nearly gone. And when I am gone, nothing will stand between your town and the white."
+* Offer her your own name, freely -> own_name
+* Promise to restore the tithe at the Fair -> hesk_promise
+* {ledger} Open the ledger and propose a new pact -> new_pact
+
+# new_pact
+You open the founders' ledger on the altar, its pages damp but legible. "The old pact asked for one whole name," you say. "A child's, sometimes. That is why it broke. Let us write a new one. Every household gives one memory each year, freely. Many small gifts instead of one terrible one."
+
+The Mother studies the page for a long time. "Many small lights," she murmurs. "It could hold. But words on paper do not feed me tonight. Someone must give the first memory now, keeper. And it must cost something."
+* Give her your dearest memory -> end_new_pact
+* Refuse until the town agrees to pay first -> hesk_angry
+
+# hesk_angry
+"No," you say. "I'm not paying for Venn's mistake out of my own head. The town should give first."
+
+The Mother of Moths goes very still. All around you, the wings on the walls stop moving at once, and the silence is enormous.
+
+"Then the town will give," she says, "whether it means to or not." Across the mere, you see the far glow of Quillmarrow begin to dim, lamp by lamp. She is taking, now. Something in her is changing, going grey and soft at the edges, like Fog.
+* Wait! Take my memory instead -> end_new_pact
+* Offer her Venn's name in your place -> end_venn_marsh
+
+# end_venn_marsh
+"Take Venn," you say. "It was his debt."
+
+But a name can only be given by the one who owns it. The Mother takes it anyway, because she is too hungry now to tell the difference, and in the taking she unravels. Her wings come loose and drift up, white and endless, into a Fog that is no longer held back by anything.
+
+The town survives, mostly. The Fog settles over the lower streets and never leaves, and every year a few more people forget their way home. Venn forgets himself entirely. You remember everything, which is its own kind of punishment.
+END neutral
+
+# end_new_pact
+You close your eyes and give her the oldest thing you own: your mother singing to you in a kitchen full of steam, a song whose words you never knew. It leaves you gently, like a ribbon slipping loose.
+
+The Mother of Moths brightens. Her edges knit together, and across the mere every lamp in Quillmarrow flares back to life.
+
+In spring, the town signs the new pact. Every Lantern Fair now ends with a thousand small memories tied to a thousand ribbons, and the moths dance over the square like falling stars. You still don't remember that song. But sometimes, at the Fair, a pale moth lands on your shoulder and hums it to you.
+END good
+
+# own_name
+"Take mine," you say. "Freely."
+
+It doesn't hurt. Your name lifts out of you like warmth leaving a stone. The Mother of Moths grows bright and whole, and the Fog draws back across the mere, and far away every lamp in Quillmarrow flares golden at once.
+
+You find you have wings, small and pale. You find you do not mind. You fly with your new siblings along the edge of the white, keeping it back. Sometimes you visit the Lantern House and sit on the glass of a lamp. The new keeper never shoos you away. She doesn't know why.
+END neutral
+
+# hesk_pledge
+You hold out the lantern, and its soft many-colored light spills across the water. A hundred memories, freely given: Tamsin's ribbon, Pell's, the baker's, even Venn's.
+
+The Mother of Moths makes a sound like a whole meadow sighing. She drinks the light slowly, gratefully, and as she does, her frayed edges grow whole and shining. The Fog withdraws to the far end of the mere.
+
+When you walk home at dawn, every lamp in the Lantern House is burning, and the square is full of people who know each other's names. Every year after, the Lantern Fair ends with ribbons. Nobody ever draws a lot again.
+END good
+
+# hesk_promise
+"I'll make them pay it," you say. "At the Lantern Fair. I promise."
+
+"Promises," the Mother sighs, and the word rustles through ten thousand wings. "The last keeper promised too." But she bows her great head. "Three nights. I can hold that long. After that, I will take what I must, and I will not be able to choose whose."
+
+The Reedman lights your way back across the causeway. The lamps of Quillmarrow are dim smudges in the dark, and you have three nights to save them.
+* Run straight to Registrar Venn -> venn_final
+* Walk slowly, thinking about who owes this -> venn_final
+
+# venn_final
+You find Venn sitting among the lamps, watching another one gutter. You tell him what the Mother said: three nights, and then she will take whoever she can reach.
+
+"Then hold the lottery," he says hoarsely. "Let the lot fall where it falls." But you both know that in thirty years, the lot has never been honest in this house.
+
+He looks up at Ilse's lamp, still burning in the city row. "Or," he says, very quietly, "someone could give freely. Someone who owes it."
+* Ask him to give his own name, freely -> venn_sacrifice
+* {oath} Keep your oath and run his rigged lottery -> end_rigged
+* Ring the bell and tell the whole town -> town_square
+
+# venn_sacrifice
+"It has to be freely given," you say. "She can't take it. You have to choose it."
+
+Venn sits with that for a long while. Then he writes a letter to Ilse, seals it, and gives it to you to post. "Tell her I loved her," he says. "Tell her this was mine to pay, not hers."
+
+At the edge of the mere he gives his name to the Mother of Moths, and he goes smiling. A new moth, larger than the rest and grey at the edges, joins the guard along the Fog. Every lamp in Quillmarrow blazes. Ilse writes back in the spring, and you read her letter aloud to the moths.
+END good
+
+# end_rigged
+You keep your oath. You carve the tokens at Venn's desk while he watches, and you make sure that Ilse's name, and Venn's, and your own, are not among them.
+
+At the Lantern Fair the lot falls on Pell Morrow, six years old, the girl who cried the night the first lamp died. Her mother screams, but the town holds her back and calls it the price of the pact. The lamps all flare bright.
+
+The town is saved. Venn thanks you. Every night after, you trim the Morrow lamp, and it burns with one name missing, and you know exactly whose.
+END bad
