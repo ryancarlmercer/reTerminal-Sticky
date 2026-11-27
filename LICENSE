@@ -22,8 +22,3 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org/>
-
-Exception: StickyOS/gt911_config.h contains a 186-byte touch-controller
-configuration table copied from Seeed Studio's official reTerminal Sticky
-factory firmware. That table remains Seeed's; it is included only so the
-touch panel can be configured if its own stored configuration is missing.

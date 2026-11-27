@@ -187,7 +187,7 @@ The USB-serial chip is wired to UART1 (GPIO43/44), so the log goes there at 1152
 
 ## License
 
-Public domain under **The Unlicense** (see `LICENSE`): copy it, remix it, expand it, sell it, with no permission or credit needed.
+Public domain under **The Unlicense** (see `LICENSE`; the one exception is described in `NOTICE`): copy it, remix it, expand it, sell it, with no permission or credit needed.
 
 The one exception is `StickyOS/gt911_config.h`, a 186-byte touch-controller table copied from Seeed Studio's factory firmware, which remains Seeed's.
 
